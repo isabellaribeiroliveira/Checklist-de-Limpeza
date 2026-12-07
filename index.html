@@ -972,11 +972,38 @@ main { overflow-wrap: break-word; }
 .aud-card.programada { cursor: default; border-style: dashed; opacity: .95; }
 .pessoa.sem-usuario { background: var(--i-claro) !important; color: var(--i) !important; border: 1px solid var(--i); }
 
+
+/* ============ v51 · várias fotos por item, cada uma com a sua descrição ============ */
+.evidencia.opcional { background: var(--b-claro, var(--o-claro)); border-color: color-mix(in srgb, var(--b) 45%, transparent); }
+.fotos-item { display: grid; gap: .6rem; }
+.foto-cartao { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: .75rem; align-items: start; padding: .55rem; border-radius: 12px; background: var(--superficie); border: 1px solid var(--linha); }
+.foto-cartao img { width: 110px; height: 84px; object-fit: cover; border-radius: 9px; cursor: zoom-in; display: block; }
+.foto-cartao-txt { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.foto-cartao-txt .campo { margin: 0; }
+.foto-cartao-txt input { width: 100%; min-width: 0; }
+.foto-cartao-txt .link { align-self: flex-start; display: inline-flex; align-items: center; gap: .3em; font-size: .85rem; }
+.foto-cartao-txt .link .ic { width: 14px; height: 14px; }
+.evidencia .foto-btn { justify-self: start; display: inline-flex; align-items: center; gap: .4em; }
+.fotos-conta { margin-top: -.3rem; }
+.fotos-desc { margin: .35rem 0 .2rem; padding-left: 1.2rem; font-size: .86rem; color: var(--tinta-2); }
+.fotos-desc li { margin: .1rem 0; }
+.galeria-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: .8rem; }
+.galeria-fotos figure { margin: 0; display: flex; flex-direction: column; gap: .35rem; }
+.galeria-fotos .foto-lazy { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; padding: 0; background: var(--superficie-2); }
+.galeria-fotos .foto-abrir, .galeria-fotos .foto-abrir img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeria-fotos figcaption { font-size: .86rem; color: var(--tinta-2); }
+.foto-cheia figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.foto-cheia figure img { max-height: calc(100vh - 6rem); }
+.foto-cheia figcaption { color: #fff; font-size: .95rem; text-align: center; max-width: 720px; }
+@media (max-width: 560px) { .foto-cartao { grid-template-columns: 88px minmax(0, 1fr); } .foto-cartao img { width: 88px; height: 70px; } }
+
+/* a barra fixa "Enviar checklist" não cobre o campo em uso: a página reserva o espaço dela ao rolar */
+html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scroll-padding-bottom: 120px; }
   </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 50)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 51)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
@@ -997,12 +1024,12 @@ main { overflow-wrap: break-word; }
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 3947, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4015, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>50</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>51</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1151,7 +1178,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '50';
+  const VERSAO_SITE = '51';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1160,7 +1187,7 @@ window.CHECKLISTS = {
     }
   } catch (e) {}
 
-  const state = { sessao: lerSessao(), rota: null, form: null, charts: [], chartsModal: [], fotos: new Map(),
+  const state = { sessao: lerSessao(), rota: null, form: null, charts: [], chartsModal: [], fotos: new Map(), legendas: new Map(),
     semestre: null, filial: '', anoCrono: null, crono: null, auditorias: new Map(), usuarios: [], filiais: [] };
 
   const uid = () => Math.random().toString(36).slice(2, 10);
@@ -1175,9 +1202,13 @@ window.CHECKLISTS = {
   const rotaPainel = () => (ehGestor() ? 'resultados' : 'painel');
   const categoria = (item) => /uniforme/i.test(item) ? 'uniforme' : (/\bEPI/i.test(item) ? 'epi' : 'limpeza');
   const catItem = (it) => (it && it.categoria) || categoria(it && it.nome !== undefined ? it.nome : it);
-  const exigeEvidencia = (item, nota, it) => nota === 'R' || nota === 'I' || (nota === 'B' && (it ? catItem(it) : categoria(item)) !== 'limpeza');
-  // foto obrigatória junto com o motivo, menos em Uniforme (opcional)
-  const exigeFoto = (item, nota, it) => exigeEvidencia(item, nota, it) && (it ? catItem(it) : categoria(item)) !== 'uniforme';
+  // Regular ou Insatisfatório: motivo e pelo menos uma foto obrigatórios. Bom: motivo e fotos opcionais.
+  // Cada foto tem a sua descrição (obrigatória para a foto anexada).
+  const MAX_FOTOS_ITEM = 10;
+  const exigeEvidencia = (item, nota) => nota === 'R' || nota === 'I';
+  const exigeFoto = exigeEvidencia;
+  const aceitaEvidencia = (nota) => nota === 'B' || nota === 'R' || nota === 'I';
+  const fotosR = (r) => { if (!r.fotos && r.foto) { r.fotos = [{ src: r.foto, desc: '' }]; delete r.foto; } return r.fotos || (r.fotos = []); };
   const TEMAS = { auto: ['Automático', 'monitor'], claro: ['Claro', 'sun'], escuro: ['Escuro', 'moon'] };
   const temaAtual = () => { try { return localStorage.getItem('ck_tema') || 'auto'; } catch (e) { return 'auto'; } };
   function aplicarTema(t, redesenhar) {
@@ -1241,7 +1272,7 @@ window.CHECKLISTS = {
   function salvarSessao(s) { state.sessao = s; try { s ? localStorage.setItem('ck_sessao', JSON.stringify(s)) : localStorage.removeItem('ck_sessao'); } catch (e) {} }
 
   /* ---------- API ---------- */
-  const VERSAO_API_MIN = 47; // versão do Code.gs que este site espera
+  const VERSAO_API_MIN = 48; // versão do Code.gs que este site espera
   let avisouVersao = false;
   function avisoVersao() {
     if (avisouVersao || !ehQualidade()) return; // só a Qualidade, que publica o script, recebe o aviso
@@ -1265,7 +1296,7 @@ window.CHECKLISTS = {
           .api(JSON.stringify(pacote));
         return;
       }
-      const url = (window.CONFIG && CONFIG.API_URL || 'https://script.google.com/macros/s/AKfycbyTmvZmGexrpiAgxZYi52PV32_AUvkyWjz2hqWTmsZi07F4Dc0g4jNwzSWj1ab-MfUg/exec').trim();
+      const url = (window.CONFIG && CONFIG.API_URL || '').trim();
       if (!url) { clearTimeout(t); reject(new Error('Abra o sistema pelo link do Apps Script, ou preencha API_URL no topo do index.html.')); return; }
       fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(pacote) })
         .then((res) => res.text())
@@ -1489,7 +1520,7 @@ window.CHECKLISTS = {
       <div class="acoes" style="justify-content:flex-start"><button class="btn sec" data-acao="refazerDiag">Testar de novo</button><button class="btn primario" data-rota="login">Voltar ao site</button></div></main>`;
     const itens = [linha(true, 'Site carregado', `Versão do site ${VERSAO_SITE} · ${NO_APPS_SCRIPT ? 'aberto pelo link do Apps Script' : 'aberto fora do Apps Script (GitHub)'}`)];
     if (!NO_APPS_SCRIPT) {
-      const url = (window.CONFIG && CONFIG.API_URL || 'https://script.google.com/macros/s/AKfycbyTmvZmGexrpiAgxZYi52PV32_AUvkyWjz2hqWTmsZi07F4Dc0g4jNwzSWj1ab-MfUg/exec').trim();
+      const url = (window.CONFIG && CONFIG.API_URL || '').trim();
       if (!url) itens.push(linha(false, 'API_URL vazia', 'Fora do Apps Script, preencha API_URL no topo do index.html com o link da implantação (termina em /exec). Ou simplesmente use o link do Apps Script.'));
       else if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) itens.push(linha(false, 'API_URL parece errada', `Está assim: <code>${esc(url)}</code>. Ela deve terminar em <b>/exec</b>.`));
       else itens.push(linha(true, 'API_URL configurada', `<code>${esc(url)}</code>`));
@@ -1573,6 +1604,17 @@ window.CHECKLISTS = {
   };
 
   /* ---------- AUDITORIAS DO AVALIADOR ---------- */
+  // banco do aparelho (IndexedDB): "envios" = fila sem internet; "rascunhos" = rascunho completo com as fotos
+  const banco = (() => {
+    let db = null;
+    const abrir = () => db ? Promise.resolve(db) : new Promise((res, rej) => { const r = indexedDB.open('checklist-limpeza', 2);
+      r.onupgradeneeded = () => { const b = r.result; if (!b.objectStoreNames.contains('envios')) b.createObjectStore('envios', { keyPath: 'uid' }); if (!b.objectStoreNames.contains('rascunhos')) b.createObjectStore('rascunhos', { keyPath: 'chave' }); };
+      r.onsuccess = () => { db = r.result; res(db); }; r.onerror = () => rej(r.error); });
+    const op = async (loja, modo, fn) => { const d = await abrir(); return new Promise((res, rej) => { const tx = d.transaction(loja, modo), st = tx.objectStore(loja); const r = fn(st);
+      tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); }); };
+    return { gravar: (loja, v) => op(loja, 'readwrite', (st) => st.put(v)), apagar: (loja, k) => op(loja, 'readwrite', (st) => st.delete(k)),
+      ler: (loja, k) => op(loja, 'readonly', (st) => st.get(k)), todos: (loja) => op(loja, 'readonly', (st) => st.getAll()) };
+  })();
   const chaveRascunho = (cid, k) => `ck_rascunho_${state.sessao.login}_${cid}_${k}`;
   function lerRascunho(cid, k) { try { return JSON.parse(localStorage.getItem(chaveRascunho(cid, k))); } catch (e) { return null; } }
 
@@ -1690,14 +1732,16 @@ window.CHECKLISTS = {
     if (prazoEncerrado(state.auditorias.get(cid), k)) { toast('O prazo deste checklist terminou. Fale com a Qualidade para prorrogar.', 'erro'); return; }
     carregando('Abrindo o checklist…'); await carregarFormulario(true); carregando();
     let r = lerRascunho(cid, k);
+    if (r && r.temFotosNoBanco) { const cheio = await banco.ler('rascunhos', chaveRascunho(cid, k)).catch(() => null); if (cheio && cheio.f) r = cheio.f; }
+    if (r && r.respostas) Object.values(r.respostas).forEach((col) => Object.values(col).forEach((x) => { if (x && (x.foto || x.fotos)) { fotosR(x); x.fotos = x.fotos.filter((ft) => ft.src); } }));
     if (r && r.assinatura && r.assinatura !== assinaturaForm(k)) { // o formulário mudou desde o rascunho
-      localStorage.removeItem(chaveRascunho(cid, k)); r = null;
+      localStorage.removeItem(chaveRascunho(cid, k)); banco.apagar('rascunhos', chaveRascunho(cid, k)).catch(() => {}); r = null;
       toast('O formulário foi atualizado pela Qualidade; o rascunho antigo foi descartado.', 'aviso');
     }
     if (r && await confirmar('Continuar rascunho?', `Há um rascunho salvo em ${fmtData(r.salvoEm)}. Deseja continuar de onde parou?`, 'Continuar rascunho')) {
       state.form = r;
     } else {
-      if (r) localStorage.removeItem(chaveRascunho(cid, k));
+      if (r) { localStorage.removeItem(chaveRascunho(cid, k)); banco.apagar('rascunhos', chaveRascunho(cid, k)).catch(() => {}); }
       state.form = novoForm(state.auditorias.get(cid), k);
     }
     rota('form');
@@ -1726,14 +1770,13 @@ window.CHECKLISTS = {
       const f = state.form; if (!f) return;
       f.salvoEm = new Date().toISOString().slice(0, 16);
       const chave = chaveRascunho(f.cronogramaId, f.chave);
-      try { localStorage.setItem(chave, JSON.stringify(f)); }
-      catch (e) { // sem espaço para as fotos: guarda só as respostas
-        try {
-          const leve = JSON.parse(JSON.stringify(f));
-          Object.values(leve.respostas).forEach((col) => Object.values(col).forEach((r) => { delete r.foto; }));
-          localStorage.setItem(chave, JSON.stringify(leve));
-        } catch (e2) {}
-      }
+      // fotos podem ser muitas: o rascunho completo vai para o banco do aparelho; aqui fica uma cópia leve, sem as imagens
+      banco.gravar('rascunhos', { chave, f }).catch(() => {});
+      try {
+        const leve = JSON.parse(JSON.stringify(f)); leve.temFotosNoBanco = true;
+        Object.values(leve.respostas).forEach((col) => Object.values(col).forEach((r) => { delete r.foto; if (r.fotos) r.fotos = r.fotos.map((x) => ({ src: '', desc: x.desc })); }));
+        localStorage.setItem(chave, JSON.stringify(leve));
+      } catch (e2) {}
     }, 400);
   }
 
@@ -1754,7 +1797,8 @@ window.CHECKLISTS = {
     ck.secoes.forEach((s, si) => s.itens.forEach((it, ii) => {
       if (!itemVale(it, c)) return;
       const r = state.form.respostas[c.id][`${si}-${ii}`];
-      if (r && r.nota) { feitos++; if (exigeEvidencia(it.nome, r.nota, it) && (!r.justificativa || (exigeFoto(it.nome, r.nota, it) && !r.foto))) pend++; }
+      if (r && r.nota) { feitos++; const fs = aceitaEvidencia(r.nota) ? fotosR(r) : [];
+        if ((exigeEvidencia(it.nome, r.nota, it) && (!String(r.justificativa || '').trim() || !fs.length)) || fs.some((x) => !String(x.desc || '').trim())) pend++; }
     }));
     return { feitos, pend, total: itensDaColuna(c) };
   }
@@ -1818,16 +1862,20 @@ window.CHECKLISTS = {
   function itemHTML(colId, si, ii) {
     const it = ckAtual().secoes[si].itens[ii]; const key = `${si}-${ii}`;
     const r = state.form.respostas[colId][key] || {};
-    const precisa = r.nota && exigeEvidencia(it.nome, r.nota, it), fotoOpc = precisa && !exigeFoto(it.nome, r.nota, it);
+    const mostra = r.nota && aceitaEvidencia(r.nota), obrig = mostra && exigeEvidencia(it.nome, r.nota, it), fs = mostra ? fotosR(r) : [];
     return `<div class="item ${r.nota ? 'feito' : ''}" id="it-${colId}-${key}" data-col="${colId}" data-key="${key}">
       <div class="item-nome">${esc(it.nome)}</div>${it.detalhe ? `<div class="item-detalhe">${esc(it.detalhe)}</div>` : ''}
       <div class="notas" role="radiogroup" aria-label="${esc(it.nome)}">${ORDEM.map((n) => `<button type="button" role="radio" aria-checked="${r.nota === n}" class="nota n-${n} ${r.nota === n ? 'sel' : ''}" data-nota="${n}" title="${NOMES[n]}"><b>${n}</b><span>${NOMES[n]}</span></button>`).join('')}</div>
       ${it.outros && r.nota && r.nota !== 'NA' ? `<label class="campo">Qual item foi avaliado?<input data-campo="descricao" value="${esc(r.descricao || '')}" placeholder="Descreva o item"></label>` : ''}
-      ${precisa ? `<div class="evidencia">
-        <p><b class="chip n-${r.nota}">${r.nota}</b> Explique o motivo da nota ${NOMES[r.nota]}${fotoOpc ? '. A foto é opcional.' : ' e anexe uma foto do que foi pontuado.'}</p>
-        <label class="campo">Motivo da classificação<textarea data-campo="justificativa" rows="2" placeholder="O que foi encontrado e onde">${esc(r.justificativa || '')}</textarea></label>
-        <div class="foto">${r.foto ? `<img src="${r.foto}" alt="Foto anexada de ${esc(it.nome)}"><button type="button" class="link perigo" data-acao="tirarFoto">Remover foto</button>`
-          : `<label class="btn sec foto-btn">${fotoOpc ? 'Anexar foto (opcional)' : 'Tirar ou escolher foto'}<input type="file" accept="image/*" data-campo="foto" hidden></label>`}</div>
+      ${mostra ? `<div class="evidencia ${obrig ? '' : 'opcional'}">
+        <p><b class="chip n-${r.nota}">${r.nota}</b> ${obrig ? `Explique o motivo da nota ${NOMES[r.nota]} e anexe pelo menos uma foto.` : 'Se quiser, registre um comentário e fotos (opcional).'} Cada foto tem a sua descrição.</p>
+        <label class="campo">Motivo da classificação${obrig ? '' : ' (opcional)'}<textarea data-campo="justificativa" rows="2" placeholder="O que foi encontrado e onde">${esc(r.justificativa || '')}</textarea></label>
+        ${fs.length ? `<div class="fotos-item">${fs.map((f, i) => `<div class="foto-cartao">
+          <img src="${f.src}" alt="Foto ${i + 1} de ${esc(it.nome)}" data-ver-foto-form="${i}">
+          <div class="foto-cartao-txt"><label class="campo">Descrição da foto ${i + 1}<input data-campo="fotodesc" data-fi="${i}" value="${esc(f.desc || '')}" placeholder="O que esta foto mostra" maxlength="300"></label>
+            <button type="button" class="link perigo" data-acao="tirarFoto" data-fi="${i}">${ic('trash-2')} Remover foto</button></div></div>`).join('')}</div>` : ''}
+        ${fs.length < MAX_FOTOS_ITEM ? `<label class="btn sec foto-btn">${ic('camera')} ${fs.length ? 'Adicionar outra foto' : obrig ? 'Tirar ou escolher foto' : 'Anexar foto (opcional)'}<input type="file" accept="image/*" data-campo="foto" multiple hidden></label>` : ''}
+        ${fs.length ? `<small class="suave fotos-conta">${fs.length} foto${fs.length > 1 ? 's' : ''}${fs.length >= MAX_FOTOS_ITEM ? ' · limite de ' + MAX_FOTOS_ITEM + ' por item' : ''}</small>` : ''}
       </div>` : ''}
     </div>`;
   }
@@ -1878,10 +1926,13 @@ window.CHECKLISTS = {
           if (!itemVale(it, c)) continue;
           if (!r.nota) return { c, key, msg: `Avalie o item ${onde}.` };
           if (it.outros && r.nota !== 'NA' && !(r.descricao || '').trim()) return { c, key, msg: `Descreva qual item foi avaliado em ${onde}.` };
+          const fs = aceitaEvidencia(r.nota) ? fotosR(r) : [];
           if (exigeEvidencia(it.nome, r.nota, it)) {
             if (!(r.justificativa || '').trim()) return { c, key, msg: `Escreva o motivo da classificação de ${onde}.` };
-            if (exigeFoto(it.nome, r.nota, it) && !r.foto) return { c, key, msg: `Anexe a foto de ${onde}.` };
+            if (!fs.length) return { c, key, msg: `Anexe pelo menos uma foto de ${onde}.` };
           }
+          const semDesc = fs.findIndex((x) => !String(x.desc || '').trim());
+          if (semDesc >= 0) return { c, key, msg: `Escreva a descrição da foto ${semDesc + 1} de ${onde}.` };
         }
       }
     }
@@ -1905,16 +1956,16 @@ window.CHECKLISTS = {
       colunas: f.colunas.map((c) => ({ id: c.id, grupo: c.grupo, nome: c.nome.trim() })), respostas: [] };
     f.colunas.forEach((c) => ck.secoes.forEach((s, si) => s.itens.forEach((it, ii) => {
       if (!itemVale(it, c)) return;
-      const r = f.respostas[c.id][`${si}-${ii}`]; const precisa = exigeEvidencia(it.nome, r.nota, it);
+      const r = f.respostas[c.id][`${si}-${ii}`]; const ev = aceitaEvidencia(r.nota);
       dados.respostas.push({ colunaId: c.id, grupo: c.grupo, coluna: c.nome.trim(), secao: s.nome, item: it.nome, outros: !!it.outros,
-        descricao: it.outros ? (r.descricao || '') : '', nota: r.nota, justificativa: precisa ? r.justificativa.trim() : '',
-        foto: precisa && r.foto ? { mime: 'image/jpeg', base64: r.foto.split(',')[1] } : null });
+        descricao: it.outros ? (r.descricao || '') : '', nota: r.nota, justificativa: ev ? String(r.justificativa || '').trim() : '',
+        fotos: ev ? fotosR(r).map((x) => ({ mime: 'image/jpeg', base64: x.src.split(',')[1], desc: String(x.desc || '').trim() })) : [] });
     })));
     const cid = f.cronogramaId;
     const item = { uid: f.envioUid, dados, titulo: ck.titulo, filial: f.filial, ciclo: f.ciclo, cid, chave: f.chave, criado: new Date().toISOString(), tentativas: 0 };
     // 1º guarda no aparelho; só sai da fila quando o servidor confirmar o recebimento
     try { await fila.guardar(item); } catch (e) { toast('Não foi possível guardar no aparelho: ' + e.message, 'erro'); return; }
-    localStorage.removeItem(chaveRascunho(cid, f.chave));
+    localStorage.removeItem(chaveRascunho(cid, f.chave)); banco.apagar('rascunhos', chaveRascunho(cid, f.chave)).catch(() => {});
     carregando(navigator.onLine === false ? 'Sem internet: guardando no aparelho…' : 'Enviando checklist e fotos…');
     const r = await enviarDaFila(item);
     carregando(); state.form = null; atualizarFaixaFila();
@@ -1926,13 +1977,7 @@ window.CHECKLISTS = {
   /* ---------- FILA DE ENVIO NO APARELHO (sem internet) ----------
      O checklist fica guardado no aparelho (IndexedDB) até o servidor confirmar o recebimento.
      Cada envio tem um código único: se chegar duas vezes, o servidor guarda só uma. */
-  const fila = (() => {
-    const abrir = () => new Promise((res, rej) => { const r = indexedDB.open('checklist-limpeza', 1);
-      r.onupgradeneeded = () => r.result.createObjectStore('envios', { keyPath: 'uid' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-    const op = async (modo, fn) => { const db = await abrir(); return new Promise((res, rej) => { const tx = db.transaction('envios', modo), st = tx.objectStore('envios'); const r = fn(st);
-      tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); }); };
-    return { guardar: (it) => op('readwrite', (st) => st.put(it)), remover: (uid) => op('readwrite', (st) => st.delete(uid)), todos: () => op('readonly', (st) => st.getAll()) };
-  })();
+  const fila = { guardar: (it) => banco.gravar('envios', it), remover: (uid) => banco.apagar('envios', uid), todos: () => banco.todos('envios') };
   let enviandoFila = false;
   async function enviarDaFila(item) {
     try {
@@ -2150,7 +2195,8 @@ window.CHECKLISTS = {
       <div><h4>${esc(it.item)}</h4><span class="suave" style="font-size:.84rem">${esc(nomeCk(it.checklist))} · ${esc(it.locais.join(', '))}</span>
         ${comparacaoCritico(it)}
         ${it.motivos.map((m) => `<p>“${esc(m)}”</p>`).join('')}
-        ${it.fotos && it.fotos.length ? `<div class="critico-fotos">${it.fotos.map((id) => `<div class="foto-lazy" data-foto="${esc(id)}"><span>foto</span></div>`).join('')}</div>` : ''}</div>
+        ${it.fotos && it.fotos.length ? `<div class="critico-fotos">${it.fotos.map((id, fi) => { const dsc = (it.fotosDesc || [])[fi]; if (dsc || !state.legendas.has(id)) state.legendas.set(id, `${dsc || it.item} — ${(it.fotosOnde || [])[fi] || ''}`);
+          return `<div class="foto-lazy" data-foto="${esc(id)}" title="${esc(dsc || '')}"><span>foto</span></div>`; }).join('')}</div>` : ''}</div>
       <div class="contagens">${it.I ? `<b class="chip n-I">I ×${it.I}</b>` : ''}${it.R ? `<b class="chip n-R">R ×${it.R}</b>` : ''}</div></article>`).join('')}</div>`;
   }
 
@@ -2530,6 +2576,16 @@ window.CHECKLISTS = {
 
   function obsHTML(o, mostrarFilial) {
     const ck = CHECKLISTS[o.checklist] ? CHECKLISTS[o.checklist].titulo : o.checklist;
+    const fs = (o.fotos && o.fotos.length ? o.fotos : o.foto_id ? [{ id: o.foto_id, desc: '' }] : []).filter((x) => x && x.id);
+    fs.forEach((x, i) => state.legendas.set(x.id, `Foto ${i + 1}${x.desc ? ' · ' + x.desc : ''} — ${o.item} · ${o.coluna}`));
+    if (fs.length) return `<article class="obs">
+      <div class="obs-foto"><div class="foto-lazy" data-foto="${esc(fs[0].id)}"><span>Carregando foto…</span></div>${fs.length > 1 ? `<span class="mais-fotos">+${fs.length - 1}</span>` : ''}</div>
+      <div class="obs-texto"><p class="obs-topo"><b class="chip n-${o.nota}">${o.nota}</b><strong>${esc(o.item)}${o.descricao ? ' · ' + esc(o.descricao) : ''}</strong></p>
+        <p class="suave">${mostrarFilial && o.filial_nome ? esc(o.filial_nome) + ' · ' : ''}${esc(ck)} · ${esc(o.coluna)}${o.data_inspecao ? ' · ' + fmtData(o.data_inspecao) : ''}</p>
+        <p>${esc(o.justificativa || '—')}</p>
+        <ol class="fotos-desc">${fs.map((x) => `<li>${esc(x.desc || 'sem descrição')}</li>`).join('')}</ol>
+        ${fs.length > 1 ? `<button class="link" data-fotos-obs="${esc(fs.map((x) => x.id).join(','))}" data-obs-local="${esc(o.item + ' · ' + o.coluna)}">${ic('camera')} Ver as ${fs.length} fotos</button>` : ''}
+        ${o.avaliacao_id ? `<button class="link" data-detalhe="${esc(o.avaliacao_id)}">Ver avaliação completa</button>` : ''}</div></article>`;
     return `<article class="obs">
       <div class="obs-foto">${o.foto_id ? `<div class="foto-lazy" data-foto="${esc(o.foto_id)}"><span>Carregando foto…</span></div>`
         : (o.fotos_obs || []).length ? `<div class="foto-lazy" data-foto="${esc(o.fotos_obs[0])}"><span>Carregando foto…</span></div>${o.fotos_obs.length > 1 ? `<span class="mais-fotos">+${o.fotos_obs.length - 1}</span>` : ''}`
@@ -2594,11 +2650,12 @@ window.CHECKLISTS = {
       el.innerHTML = `<button class="foto-abrir" data-ampliar="${esc(id)}"><img src="${src}" alt="Foto da evidência"></button>`;
     } catch (e) { el.innerHTML = `<span>${esc(e.message)}</span>`; }
   }
-  function ampliarFoto(id) {
-    const src = state.fotos.get(id); if (!src) return;
-    const fundo = document.createElement('div'); fundo.className = 'foto-cheia'; fundo.innerHTML = `<img src="${src}" alt="Foto ampliada"><button aria-label="Fechar">×</button>`;
+  function mostrarFotoCheia(src, legenda) {
+    const fundo = document.createElement('div'); fundo.className = 'foto-cheia';
+    fundo.innerHTML = `<figure><img src="${src}" alt="${esc(legenda || 'Foto ampliada')}">${legenda ? `<figcaption>${esc(legenda)}</figcaption>` : ''}</figure><button aria-label="Fechar">×</button>`;
     fundo.addEventListener('click', () => fundo.remove()); document.body.appendChild(fundo);
   }
+  function ampliarFoto(id) { const src = state.fotos.get(id); if (src) mostrarFotoCheia(src, state.legendas.get(id)); }
 
 
   /* ==========================================================================
@@ -2781,7 +2838,7 @@ window.CHECKLISTS = {
         const nf_ = (it.fotos || []).length;
         if (!pg || pg.itens.length >= 4 || (nf_ && pg.fotos.length >= 4)) { pg = { itens: [], fotos: [] }; paginas.push(pg); }
         pg.itens.push(it);
-        (it.fotos || []).forEach((id, fi) => { if (pg.fotos.length < 4) pg.fotos.push({ id, item: it.item, local: (it.fotosOnde && it.fotosOnde[fi]) || it.locais[0] || '' }); });
+        (it.fotos || []).forEach((id, fi) => { if (pg.fotos.length < 4) pg.fotos.push({ id, item: it.item, desc: (it.fotosDesc || [])[fi] || '', local: (it.fotosOnde && it.fotosOnde[fi]) || it.locais[0] || '' }); });
       });
       for (let pi = 0; pi < paginas.length; pi++) {
         const pag = paginas[pi];
@@ -2815,7 +2872,7 @@ window.CHECKLISTS = {
               const src = await fotoBase64(fotos[i].id);
               const x = 6.55 + (i % cols) * (fw + 0.16), y = 0.55 + Math.floor(i / cols) * (fh + 0.42);
               sl.addImage({ data: src, x, y, w: fw, h: fh, sizing: { type: 'cover', w: fw, h: fh } });
-              txt(sl, `${fotos[i].item}${fotos[i].local ? ' · ' + fotos[i].local : ''}`, { x, y: y + fh + 0.05, w: fw, h: 0.3, fontSize: 10, color: C.menta });
+              txt(sl, `${fotos[i].desc || fotos[i].item}${fotos[i].local ? ' · ' + fotos[i].local : ''}`, { x, y: y + fh + 0.05, w: fw, h: 0.3, fontSize: 10, color: C.menta, fit: 'shrink' });
             } catch (e) { /* foto indisponível: segue */ }
           }
         } else {
@@ -3191,7 +3248,9 @@ window.CHECKLISTS = {
       if (a.obs_gerais) { const l = pdf.splitTextToSize(a.obs_gerais, CW - 6); precisa(l.length * 4.5 + 12); pdf.setTextColor(...COR.esc); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.text('Observações gerais', M, y + 4); y += 7;
         pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9); pdf.setTextColor(...COR.tinta); pdf.text(l, M, y + 3); y += l.length * 4.5 + 4; }
       // evidências com fotos
-      const evid = d.respostas.filter((r) => r.foto_id);
+      const evid = [];
+      d.respostas.forEach((r) => { const fs = r.fotos && r.fotos.length ? r.fotos : r.foto_id ? [{ id: r.foto_id, desc: '' }] : [];
+        fs.forEach((x, k) => evid.push(Object.assign({}, r, { foto_id: x.id, fotoDesc: x.desc, fotoN: fs.length > 1 ? k + 1 : 0 }))); });
       if (evid.length) {
         const fw = (CW - 6) / 2, fh = fw * 0.72;
         precisa(9 + fh + 16); pdf.setTextColor(...COR.esc); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(12); pdf.text('Evidências', M, y + 5); y += 9;
@@ -3201,8 +3260,8 @@ window.CHECKLISTS = {
           const x = M + col * (fw + 6);
           try { const src = await fotoBase64(r.foto_id); pdf.addImage(src, src.indexOf('image/png') >= 0 ? 'PNG' : 'JPEG', x, y, fw, fh, undefined, 'FAST'); }
           catch (e) { pdf.setFillColor(...COR.menta); pdf.rect(x, y, fw, fh, 'F'); pdf.setTextColor(...COR.suave); pdf.setFontSize(8); pdf.text('Foto indisponível', x + fw / 2, y + fh / 2, { align: 'center' }); }
-          pdf.setTextColor(...COR.tinta); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.text(pdf.splitTextToSize(`${r.nota} · ${r.item} · ${r.coluna}`, fw)[0], x, y + fh + 4.5);
-          pdf.setFont('helvetica', 'normal'); pdf.setTextColor(...COR.suave); pdf.setFontSize(8); pdf.text(pdf.splitTextToSize(r.justificativa || '', fw).slice(0, 2), x, y + fh + 8.5);
+          pdf.setTextColor(...COR.tinta); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.text(pdf.splitTextToSize(`${r.nota} · ${r.item} · ${r.coluna}${r.fotoN ? ' · foto ' + r.fotoN : ''}`, fw)[0], x, y + fh + 4.5);
+          pdf.setFont('helvetica', 'normal'); pdf.setTextColor(...COR.suave); pdf.setFontSize(8); pdf.text(pdf.splitTextToSize(r.fotoDesc || r.justificativa || '', fw).slice(0, 2), x, y + fh + 8.5);
           if (col === 1 || i === evid.length - 1) y += fh + 15;
         }
       }
@@ -3797,8 +3856,9 @@ window.CHECKLISTS = {
     if (el('[data-fe]')) { acaoEditorForm(el('[data-fe]')); return; }
     if (el('[data-onde]')) { const [si, ii] = el('[data-onde]').dataset.onde.split('-').map(Number); modalOnde(si, ii); return; }
     if (el('[data-fotos-obs]')) { const b = el('[data-fotos-obs]'), ids = b.dataset.fotosObs.split(',');
-      const corpo = modal(`<h2>${ic('camera')} Fotos da observação</h2><p class="suave">${esc(b.dataset.obsLocal || '')}</p>
-        <div class="obs-fotos n${Math.min(ids.length, 4)}" style="min-height:420px">${ids.map((id) => `<div class="foto-lazy" data-foto="${esc(id)}"><span>foto</span></div>`).join('')}</div>`, true);
+      const leg = (id) => { const t = state.legendas.get(id) || ''; return t.split(' — ')[0]; };
+      const corpo = modal(`<h2>${ic('camera')} Fotos</h2><p class="suave">${esc(b.dataset.obsLocal || '')}</p>
+        <div class="galeria-fotos">${ids.map((id) => `<figure><div class="foto-lazy" data-foto="${esc(id)}"><span>foto</span></div>${leg(id) ? `<figcaption>${esc(leg(id))}</figcaption>` : ''}</figure>`).join('')}</div>`, true);
       observarFotos(corpo); return; }
     if (el('[data-prorrogar]')) { const id = el('[data-prorrogar]').dataset.prorrogar;
       const e = (state.crono && state.crono.entradas.find((x) => x.id === id)) || (state.testeDados && state.testeDados.entradas.find((x) => x.id === id));
@@ -3878,7 +3938,9 @@ window.CHECKLISTS = {
     const r = f.respostas[item.dataset.col][item.dataset.key] || (f.respostas[item.dataset.col][item.dataset.key] = {});
     const notaBtn = el('[data-nota]');
     if (notaBtn) { r.nota = notaBtn.dataset.nota; atualizarItem(item.dataset.col, item.dataset.key); renderAbas(); atualizarProgresso(); salvarRascunho(); return; }
-    if (acao === 'tirarFoto') { delete r.foto; atualizarItem(item.dataset.col, item.dataset.key); renderAbas(); salvarRascunho(); }
+    if (acao === 'tirarFoto') { const fi = Number(el('[data-acao=tirarFoto]').dataset.fi || 0); fotosR(r).splice(fi, 1); atualizarItem(item.dataset.col, item.dataset.key); renderAbas(); atualizarProgresso(); salvarRascunho(); return; }
+    const verF = el('[data-ver-foto-form]');
+    if (verF) { const fo = fotosR(r)[Number(verF.dataset.verFotoForm)]; if (fo) mostrarFotoCheia(fo.src, fo.desc); return; }
   });
 
   document.addEventListener('input', (e) => {
@@ -3888,7 +3950,9 @@ window.CHECKLISTS = {
     if (t.id === 'fObs') { f.obs = t.value; salvarRascunho(); return; }
     if (t.id === 'fPrefixo') { colAtiva().nome = t.value.toUpperCase(); renderAbas(); salvarRascunho(); return; }
     const item = t.closest('.item'); if (!item || !t.dataset.campo || t.dataset.campo === 'foto') return;
-    f.respostas[item.dataset.col][item.dataset.key][t.dataset.campo] = t.value;
+    const rr = f.respostas[item.dataset.col][item.dataset.key];
+    if (t.dataset.campo === 'fotodesc') { const fo = fotosR(rr)[Number(t.dataset.fi)]; if (fo) fo.desc = t.value; }
+    else rr[t.dataset.campo] = t.value;
     item.classList.remove('erro'); salvarRascunho();
   });
 
@@ -3907,11 +3971,18 @@ window.CHECKLISTS = {
     if (state.rota !== 'form' || !state.form) return;
     if (t.id === 'fData') { state.form.dataInspecao = t.value; salvarRascunho(); return; }
     if (t.id === 'fSemAcomp') { state.form.semAcompanhante = t.checked; const i = $('#fAcomp'); if (i) { i.disabled = t.checked; if (t.checked) i.value = ''; } salvarRascunho(); return; }
-    if (t.dataset.campo === 'foto' && t.files && t.files[0]) {
-      const item = t.closest('.item'); const r = state.form.respostas[item.dataset.col][item.dataset.key];
-      try { carregando('Preparando foto…'); r.foto = await comprimirFoto(t.files[0]); carregando(); atualizarItem(item.dataset.col, item.dataset.key); renderAbas(); salvarRascunho(); }
-      catch (err) { carregando(); toast(err.message, 'erro'); }
+    if (t.dataset.campo === 'foto' && t.files && t.files.length) {
+      const item = t.closest('.item'); const r = state.form.respostas[item.dataset.col][item.dataset.key], fs = fotosR(r);
+      const arqs = [...t.files], cabe = Math.max(0, MAX_FOTOS_ITEM - fs.length), usar = arqs.slice(0, cabe), antes = fs.length;
+      try {
+        for (let i = 0; i < usar.length; i++) { carregando(usar.length > 1 ? `Preparando fotos (${i + 1}/${usar.length})…` : 'Preparando foto…'); fs.push({ src: await comprimirFoto(usar[i]), desc: '' }); }
+        carregando(); if (arqs.length > cabe) toast(`Limite de ${MAX_FOTOS_ITEM} fotos por item: ${arqs.length - cabe} não foram adicionadas.`, 'aviso');
+        atualizarItem(item.dataset.col, item.dataset.key); renderAbas(); atualizarProgresso(); salvarRascunho();
+        const campo = document.querySelector(`#it-${item.dataset.col}-${item.dataset.key} [data-campo=fotodesc][data-fi="${antes}"]`); if (campo) campo.focus({ preventScroll: true });
+      } catch (err) { carregando(); toast(err.message, 'erro'); atualizarItem(item.dataset.col, item.dataset.key); salvarRascunho(); }
+      return;
     }
+    if ((t.dataset.campo === 'fotodesc' || t.dataset.campo === 'justificativa') && t.closest('.item')) { renderAbas(); atualizarProgresso(); return; }
   });
 
   document.addEventListener('keydown', (e) => {
