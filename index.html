@@ -1022,12 +1022,12 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 53)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 54)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbz0puezz1emHxg71hyXcOHmBwVP4C7KWEN9CuP7N9ees1D-Sr_QjPD6BI9Ia3vgDKal/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1040,15 +1040,15 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
       if (!app || app.innerHTML.trim()) return;
       var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
       // diagnóstico: onde está aberto, tamanho do arquivo no ar e o texto da linha com problema
-      var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : //.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
+      var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4092, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4096, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>53</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>54</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1197,7 +1197,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '53';
+  const VERSAO_SITE = '54';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1291,7 +1291,7 @@ window.CHECKLISTS = {
   function salvarSessao(s) { state.sessao = s; try { s ? localStorage.setItem('ck_sessao', JSON.stringify(s)) : localStorage.removeItem('ck_sessao'); } catch (e) {} }
 
   /* ---------- API ---------- */
-  const VERSAO_API_MIN = 51; // versão do Code.gs que este site espera
+  const VERSAO_API_MIN = 52; // versão do Code.gs que este site espera
   let avisouVersao = false;
   function avisoVersao() {
     if (avisouVersao || !ehQualidade()) return; // só a Qualidade, que publica o script, recebe o aviso
@@ -1301,7 +1301,7 @@ window.CHECKLISTS = {
     b.querySelector('button').addEventListener('click', () => b.remove());
     document.body.prepend(b);
   }
-  // Dentro do Apps Script o site chama o servidor direto (.script.run); no GitHub usa a URL de CONFIG.API_URL.
+  // Dentro do Apps Script o site chama o servidor direto (google.script.run); no GitHub usa a URL de CONFIG.API_URL.
   const NO_APPS_SCRIPT = !!(window.google && google.script && google.script.run);
   function chamarServidor(pacote, limiteMs) {
     return new Promise((resolve, reject) => {
@@ -1328,7 +1328,11 @@ window.CHECKLISTS = {
     const pacote = Object.assign({ action, token: state.sessao && state.sessao.token }, dados);
     const data = await chamarServidor(pacote, ['enviarChecklist', 'salvarApresentacao', 'salvarPdf', 'baixarApresentacao'].includes(action) ? 180000 : (action === 'login' || action === 'ping' ? 240000 : 90000));
     if ((data.v || 0) < VERSAO_API_MIN) avisoVersao();
+    // o servidor renova o login enquanto a pessoa usa o sistema
+    if (data.tk && state.sessao && state.sessao.token === pacote.token) salvarSessao(Object.assign({}, state.sessao, { token: data.tk }));
     if (!data.ok) {
+      // resposta atrasada de um login antigo não derruba o login atual
+      if (data.erro === 'SESSAO' && state.sessao && pacote.token && state.sessao.token !== pacote.token) { const er = new Error('Tente de novo.'); er.servidor = true; throw er; }
       if (data.erro === 'SESSAO') { salvarSessao(null); limparC(); rota('login'); throw new Error('Sua sessão expirou. Entre de novo.'); }
       if (data.erro === 'TROCAR_SENHA') { salvarSessao(Object.assign({}, state.sessao, { deveTrocar: true })); rota('primeiraSenha'); throw new Error('Crie sua senha para continuar.'); }
       const er = new Error(data.erro || 'Erro no servidor.'); er.servidor = true; throw er;
