@@ -1027,7 +1027,7 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: '' };
+    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbz0puezz1emHxg71hyXcOHmBwVP4C7KWEN9CuP7N9ees1D-Sr_QjPD6BI9Ia3vgDKal/exec' };
   </script>
 
   <div id="app"></div>
@@ -1040,7 +1040,7 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
       if (!app || app.innerHTML.trim()) return;
       var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
       // diagnóstico: onde está aberto, tamanho do arquivo no ar e o texto da linha com problema
-      var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
+      var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : //.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
       var esperado = 4092, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
@@ -1301,7 +1301,7 @@ window.CHECKLISTS = {
     b.querySelector('button').addEventListener('click', () => b.remove());
     document.body.prepend(b);
   }
-  // Dentro do Apps Script o site chama o servidor direto (google.script.run); no GitHub usa a URL de CONFIG.API_URL.
+  // Dentro do Apps Script o site chama o servidor direto (.script.run); no GitHub usa a URL de CONFIG.API_URL.
   const NO_APPS_SCRIPT = !!(window.google && google.script && google.script.run);
   function chamarServidor(pacote, limiteMs) {
     return new Promise((resolve, reject) => {
