@@ -1051,12 +1051,12 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 55)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 56)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbzD1Gj9ljhf8_3zaT8Oq8UtqHSA32Nf2p2yl0dw0U2v6d6ZaXdoyAdTkolj3y1k7TMm/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1077,7 +1077,7 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>55</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>56</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1226,7 +1226,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '55';
+  const VERSAO_SITE = '56';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -2189,7 +2189,7 @@ window.CHECKLISTS = {
     }
     if (window.Chart && $('#gAcum')) {
       animarNumeros(el);
-      const semsF = d.acumuladoFiliais.slice(-4), tons = tonsSemestres(semsF.length);
+      const semsF = d.acumuladoFiliais.slice(-3), tons = tonsSemestres(semsF.length);
       state.charts.push(new Chart($('#gAcum'), { type: 'bar',
         data: { labels: d.filiais.map((f) => f.nome), datasets: semsF.map((a, i) => ({ label: a.semestre.replace(' Semestre/', 'º sem. 20').replace('ºº', 'º'), data: d.filiais.map((f) => a.finais[f.id] === undefined ? null : a.finais[f.id]), backgroundColor: tons[i], borderRadius: 6, maxBarThickness: 34, categoryPercentage: .78, barPercentage: .92 })) },
         options: { maintainAspectRatio: false, animation: { duration: 900, easing: 'easeOutQuart' }, layout: { padding: { top: 20 } },
@@ -2688,7 +2688,7 @@ window.CHECKLISTS = {
 
   function graficoAcumulado(ac) {
     const cv = $('#gAcum'); if (!cv || !window.Chart) return;
-    const sems = ac.slice(-4), tons = tonsSemestres(sems.length);
+    const sems = ac.slice(-3), tons = tonsSemestres(sems.length);
     const ind = [['Geral', (a) => a.checklists.geral], ['Predial Garagem', (a) => a.checklists.predial_garagem], ['Predial Ponto de Apoio', (a) => a.checklists.predial_pa],
       ['Parcial', (a) => a.checklists.parcial], ['Uniforme', (a) => a.uniforme], ['EPI', (a) => a.epi], ['Nota final', (a) => a.final]];
     const valores = sems.flatMap((a) => ind.map(([, fn]) => fn(a)));
@@ -3044,7 +3044,7 @@ window.CHECKLISTS = {
 
     /* 8. Acumulado */
     secao('Acumulado', 'Visão consolidada do período');
-    const ac = (d.acumulado || []).filter((x) => x.final !== null && x.final !== undefined).slice(-4);
+    const ac = (d.acumulado || []).filter((x) => x.final !== null && x.final !== undefined).slice(-3);
     if (ac.length) {
       sl = pptx.addSlide(); sl.background = { color: C.esc };
       txt(sl, [{ text: 'Acumulado', options: { fontSize: 32, breakLine: true } }, { text: 'Visão consolidada do período', options: { fontSize: 18, bold: true, color: C.teal } }], { x: 0.5, y: 0.5, w: 3.8, h: 1.4 });
