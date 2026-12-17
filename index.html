@@ -1047,16 +1047,71 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
 .tab-lista .badge { margin-left: .4rem; vertical-align: middle; }
 .linha-anulada td { color: var(--suave); }
 .btn.perigo { background: var(--i); color: #fff; border-color: var(--i); }
+
+/* ============ v57 · círculos meio apagados (como nas apresentações) e animações leves ============ */
+/* fundo do site: dois círculos grandes e translúcidos que flutuam devagar */
+body::before, body::after { content: ""; position: fixed; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform; }
+body::before { width: 520px; height: 520px; right: -170px; top: 90px; background: color-mix(in srgb, var(--petroleo) 9%, transparent); animation: flutuar 26s ease-in-out infinite alternate; }
+body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; background: color-mix(in srgb, var(--aqua, #1CCFC9) 10%, transparent); animation: flutuar 32s ease-in-out -9s infinite alternate-reverse; }
+@keyframes flutuar { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-26px, 18px) scale(1.04); } 100% { transform: translate(14px, -22px) scale(.98); } }
+
+/* blocos escuros: círculos claros transparentes no canto, como nos slides */
+.nota-final, .kpi.destaque, .login-lado, .faixa-fila, .senha-gerada { position: relative; overflow: hidden; isolation: isolate; }
+.nota-final::before, .kpi.destaque::before { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  width: 190px; height: 190px; right: -60px; bottom: -80px; background: rgba(255, 255, 255, .08); box-shadow: -150px -150px 0 -40px rgba(28, 207, 201, .10); animation: flutuar 18s ease-in-out infinite alternate; }
+.kpi.destaque::before { width: 120px; height: 120px; right: -40px; bottom: -55px; box-shadow: -90px -70px 0 -30px rgba(28, 207, 201, .10); }
+.nota-final > *, .kpi.destaque > * { position: relative; }
+.login-lado::after { animation: flutuar 24s ease-in-out infinite alternate; }
+.login-lado::before { animation: flutuar 30s ease-in-out -8s infinite alternate-reverse; }
+.login-lado .bola-extra { position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; width: 120px; height: 120px; left: -30px; top: 30%; background: rgba(28, 207, 201, .10); animation: flutuar 20s ease-in-out -4s infinite alternate; }
+
+/* cartões claros: círculo grande e bem apagado atrás + grade de pontinhos suave (como na referência) */
+.card, .kpi:not(.destaque), .painel-sec, .card-grafico { position: relative; overflow: hidden; isolation: isolate; }
+.card::before, .kpi:not(.destaque)::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--petroleo) 16%, transparent) 1px, transparent 1.2px); background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(var(--pa, 105deg), transparent var(--pt, 35%), #000 100%); mask-image: linear-gradient(var(--pa, 105deg), transparent var(--pt, 35%), #000 100%); opacity: var(--po, .55); }
+/* cada cartão com o círculo num lugar e tamanho diferentes (padrões que não se repetem lado a lado) */
+.card:nth-child(7n+2), .kpi:nth-child(5n+2) { --bw: 62%; --br: auto; --bl: -22%; --bt: auto; --bb: -30%; --pa: 250deg; --pt: 45%; }
+.card:nth-child(7n+3), .kpi:nth-child(5n+3) { --bw: 95%; --br: -48%; --bt: 32%; --pa: 160deg; --pt: 30%; --po: .45; }
+.card:nth-child(7n+4), .kpi:nth-child(5n+4) { --bw: 54%; --br: 18%; --bt: -34%; --pa: 200deg; --pt: 50%; }
+.card:nth-child(7n+5), .kpi:nth-child(5n+5) { --bw: 84%; --br: auto; --bl: -38%; --bt: -42%; --pa: 300deg; --pt: 40%; --po: .5; }
+.card:nth-child(7n+6) { --bw: 70%; --br: -18%; --bt: auto; --bb: -46%; --pa: 20deg; --pt: 35%; }
+.card:nth-child(7n+7) { --bw: 46%; --br: 30%; --bt: auto; --bb: -26%; --pa: 135deg; --pt: 55%; --po: .4; }
+.card::after, .kpi:not(.destaque)::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+  width: var(--bw, 78%); aspect-ratio: 1; right: var(--br, -26%); top: var(--bt, -18%); left: var(--bl, auto); bottom: var(--bb, auto);
+  background: radial-gradient(circle at 35% 40%, color-mix(in srgb, var(--petroleo) 7%, transparent), color-mix(in srgb, var(--petroleo) 3%, transparent) 70%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--petroleo) 8%, transparent); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.kpi:not(.destaque)::after { width: 120%; right: -60%; top: -55%; }
+.card.sem-dados::after { background: color-mix(in srgb, var(--suave) 5%, transparent); }
+
+/* animações leves */
+.cards > *, .filiais-grid > *, .kpis > *, .resultado > * { animation: entrar .45s cubic-bezier(.2, .7, .2, 1) both; }
+.cards > :nth-child(2), .filiais-grid > :nth-child(2), .kpis > :nth-child(2), .resultado > :nth-child(2) { animation-delay: .05s; }
+.cards > :nth-child(3), .filiais-grid > :nth-child(3), .kpis > :nth-child(3) { animation-delay: .1s; }
+.cards > :nth-child(4), .filiais-grid > :nth-child(4), .kpis > :nth-child(4) { animation-delay: .15s; }
+.cards > :nth-child(5), .filiais-grid > :nth-child(5), .kpis > :nth-child(5) { animation-delay: .2s; }
+.cards > :nth-child(n+6), .filiais-grid > :nth-child(n+6), .kpis > :nth-child(n+6) { animation-delay: .25s; }
+.card, .kpi, .btn, .icone-btn, .cartao-aud, [data-auditoria] { transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, background-color .2s, border-color .2s; }
+@media (hover: hover) {
+  .card.clicavel:hover, .card:hover, [data-auditoria]:hover { transform: translateY(-3px); box-shadow: var(--sombra-forte); }
+  .card:hover::after { transform: scale(1.08) translate(-10px, 6px); }
+  .btn:hover { transform: translateY(-1px); }
+}
+.btn:active, .icone-btn:active, .card.clicavel:active { transform: scale(.97); transition-duration: .08s; }
+.nota-final strong { animation: aparecerNota .7s cubic-bezier(.2, .8, .2, 1) .1s both; }
+@keyframes aparecerNota { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+.modal-fundo .modal { animation-duration: .28s; }
+@media (prefers-reduced-motion: reduce) { body::before, body::after, .nota-final::before, .kpi.destaque::before, .login-lado::before, .login-lado::after, .login-lado .bola-extra { animation: none !important; } }
   </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 56)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 57)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbzD1Gj9ljhf8_3zaT8Oq8UtqHSA32Nf2p2yl0dw0U2v6d6ZaXdoyAdTkolj3y1k7TMm/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1072,12 +1127,12 @@ html:has(.barra-envio) { scroll-padding-top: calc(var(--topo, 64px) + 70px); scr
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4227, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4282, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>56</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>57</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1226,7 +1281,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '56';
+  const VERSAO_SITE = '57';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1521,7 +1576,7 @@ window.CHECKLISTS = {
   /* ---------- LOGIN ---------- */
   VIEWS.login = function () {
     app.innerHTML = `<main class="login">
-      <section class="login-lado">
+      <section class="login-lado"><span class="bola-extra" aria-hidden="true"></span>
         <div class="login-topo"><span class="marca-ic grande">${ic('clipboard-check')}</span><img class="logo-login" src="${LOGO_BRANCA}" alt="Univale"></div>
         <h1>Checklist de limpeza</h1>
         <p>Inspeção de veículos, garagens e pontos de apoio.</p>
