@@ -1107,16 +1107,19 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
 .aviso-dup { display: flex; gap: .6rem; align-items: flex-start; }
 .aviso-dup > svg { flex: none; margin-top: .2rem; }
 .aviso-dup .acoes-inline { margin-top: .6rem; }
+
+/* v59 · rascunho em outro aparelho */
+.escolha-item em svg { width: .95em; height: .95em; vertical-align: -.12em; margin: 0 .1rem; }
   </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 58)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 59)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycby0f0FBoj2TxY34bveULRqb8aknw0biuRLyX_vlxZu7t5DQ1jltE3JNN5vf4Nb5iQ5v/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1132,12 +1135,12 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4303, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4395, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>58</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>59</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1286,7 +1289,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '58';
+  const VERSAO_SITE = '59';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1380,7 +1383,7 @@ window.CHECKLISTS = {
   function salvarSessao(s) { state.sessao = s; try { s ? localStorage.setItem('ck_sessao', JSON.stringify(s)) : localStorage.removeItem('ck_sessao'); } catch (e) {} }
 
   /* ---------- API ---------- */
-  const VERSAO_API_MIN = 54; // versão do Code.gs que este site espera
+  const VERSAO_API_MIN = 55; // versão do Code.gs que este site espera
   let avisouVersao = false;
   function avisoVersao() {
     if (avisouVersao || !ehQualidade()) return; // só a Qualidade, que publica o script, recebe o aviso
@@ -1522,9 +1525,9 @@ window.CHECKLISTS = {
     state.chartsModal.forEach((c) => c.destroy()); state.chartsModal = [];
     const m = $('#modal'); if (m) m.remove(); document.body.classList.remove('sem-rolagem');
   }
-  function confirmar(titulo, texto, ok = 'Confirmar') {
+  function confirmar(titulo, texto, ok = 'Confirmar', cancelar = 'Cancelar') {
     return new Promise((resolve) => {
-      const corpo = modal(`<h2>${esc(titulo)}</h2><p>${esc(texto)}</p><div class="acoes"><button class="btn sec" data-r="0">Cancelar</button><button class="btn primario" data-r="1">${esc(ok)}</button></div>`);
+      const corpo = modal(`<h2>${esc(titulo)}</h2><p>${esc(texto)}</p><div class="acoes"><button class="btn sec" data-r="0">${esc(cancelar)}</button><button class="btn primario" data-r="1">${esc(ok)}</button></div>`);
       corpo.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { fecharModal(); resolve(b.dataset.r === '1'); } });
       $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal' || e.target.dataset.acao === 'fecharModal') resolve(false); });
     });
@@ -1727,6 +1730,16 @@ window.CHECKLISTS = {
     return { gravar: (loja, v) => op(loja, 'readwrite', (st) => st.put(v)), apagar: (loja, k) => op(loja, 'readwrite', (st) => st.delete(k)),
       ler: (loja, k) => op(loja, 'readonly', (st) => st.get(k)), todos: (loja) => op(loja, 'readonly', (st) => st.getAll()) };
   })();
+  // identifica este aparelho, para saber de onde veio cada rascunho
+  function meuAparelho() {
+    let id = localStorage.getItem('ck_aparelho');
+    if (!id) { id = Math.random().toString(36).slice(2, 10) + ' · ' + (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'celular' : 'computador'); localStorage.setItem('ck_aparelho', id); }
+    return id;
+  }
+  // horários de rascunho são gravados em UTC: mostra no horário do aparelho
+  const fmtLocal = (iso) => { if (!iso) return ''; const d = new Date(iso.length <= 16 ? iso + ':00Z' : iso); if (isNaN(d)) return fmtData(iso);
+    const z = (n) => String(n).padStart(2, '0'); return fmtData(`${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`); };
+  const nomeAparelho = (a) => /celular/.test(a || '') ? 'celular' : /computador/.test(a || '') ? 'computador' : 'outro aparelho';
   const chaveRascunho = (cid, k) => `ck_rascunho_${state.sessao.login}_${cid}_${k}`;
   function lerRascunho(cid, k) { try { return JSON.parse(localStorage.getItem(chaveRascunho(cid, k))); } catch (e) { return null; } }
 
@@ -1789,7 +1802,8 @@ window.CHECKLISTS = {
         ${statusResultado(a)}
         ${a.sem_checklists ? '' : '<h2 class="titulo-sec">Checklists desta auditoria</h2>'}
         <div class="escolha">${a.sem_checklists ? '' : a.aplicaveis.map((k) => {
-          const c = CHECKLISTS[k]; const env = a.enviados.includes(k); const r = !env && lerRascunho(a.id, k);
+          const c = CHECKLISTS[k]; const env = a.enviados.includes(k); const rl = !env && lerRascunho(a.id, k), rs = !env && a.rascunhos && a.rascunhos[k];
+          const r = rs && (!rl || rs.em > (rl.servidorEm || '')) ? { salvoEm: rs.em, outro: rs.aparelho !== meuAparelho() ? nomeAparelho(rs.aparelho) : '', progresso: rs.progresso } : rl;
           const fechado = !env && (a.finalizada || prazoEncerrado(a, k));
           const prorrogado = !env && a.prazos && a.prazos[k] && a.prazo_original && a.prazos[k] > a.prazo_original;
           if (fechado) return `<div class="escolha-item fechado"><span class="escolha-tipo">${c.tipo === 'veiculo' ? 'Veículos' : 'Predial'}</span>
@@ -1800,7 +1814,7 @@ window.CHECKLISTS = {
           return `<${tag} class="escolha-item ${env ? 'ja-enviado' : ''}" ${env ? (idEnvio ? `data-ver-envio="${esc(idEnvio)}"` : '') : `data-abrir="${k}"`}>
             <span class="escolha-tipo">${c.tipo === 'veiculo' ? 'Veículos' : 'Predial'}</span>
             <strong>${esc(c.titulo)}</strong><small>${esc(cols.join(' · '))}</small>
-            ${env ? `<span class="rodape-card"><em class="ok">Enviado</em>${idEnvio ? '<span class="ver">Ver respostas</span>' : ''}</span>` : r ? `<em>Rascunho de ${fmtData(r.salvoEm)}</em>` : ''}
+            ${env ? `<span class="rodape-card"><em class="ok">Enviado</em>${idEnvio ? '<span class="ver">Ver respostas</span>' : ''}</span>` : r ? `<em>Rascunho de ${fmtLocal(r.salvoEm)}${r.outro ? ` · ${ic(r.outro === 'celular' ? 'smartphone' : 'monitor')} salvo no ${r.outro}` : ''}${r.progresso ? ` · ${esc(r.progresso)}` : ''}</em>` : ''}
             ${prorrogado ? `<em class="prorrogado">${ic('clock')}Prazo prorrogado até ${fmtData(a.prazos[k])}</em>` : ''}
           </${tag}>`; }).join('')}</div>`;
       marcarFila(a.id);
@@ -1856,16 +1870,35 @@ window.CHECKLISTS = {
     }
     let r = lerRascunho(cid, k);
     if (r && r.temFotosNoBanco) { const cheio = await banco.ler('rascunhos', chaveRascunho(cid, k)).catch(() => null); if (cheio && cheio.f) r = cheio.f; }
+    const srv = aud && aud.rascunhos && aud.rascunhos[k];
+    let deOnde = 'neste aparelho';
+    // o servidor tem uma versão mais nova do que a última que este aparelho conhece?
+    if (srv && (!r || srv.em > (r.servidorEm || ''))) {
+      const outro = srv.aparelho === meuAparelho() ? 'neste aparelho' : `no ${nomeAparelho(srv.aparelho)}`;
+      const localMudou = r && (r.mudou || !r.servidorEm);
+      let usarServidor = true;
+      if (localMudou) usarServidor = await confirmar('Dois rascunhos deste checklist',
+        `Há um rascunho salvo ${outro} em ${fmtLocal(srv.em)}${srv.progresso ? ' (' + srv.progresso + ')' : ''} e outro neste aparelho, de ${fmtLocal(r.salvoEm)}, com alterações que não chegaram ao servidor. Qual você quer continuar?`,
+        `Usar o ${outro.replace(/^no /, 'do ')}`, 'Usar o deste aparelho');
+      if (usarServidor) {
+        try { const tr = await trazerRascunho(cid, k); if (tr) { r = tr; deOnde = outro; if (localMudou) r.jaEscolhido = true; } }
+        catch (err) { toast('Não consegui trazer o rascunho do outro aparelho: ' + err.message, 'erro'); }
+      } else r.jaEscolhido = true;
+    }
+    if (r && srv) r.servidorEm = r.servidorEm && r.servidorEm > srv.em ? r.servidorEm : srv.em;
     if (r && r.respostas) Object.values(r.respostas).forEach((col) => Object.values(col).forEach((x) => { if (x && (x.foto || x.fotos)) { fotosR(x); x.fotos = x.fotos.filter((ft) => ft.src); } }));
     if (r && r.assinatura && r.assinatura !== assinaturaForm(k)) { // o formulário mudou desde o rascunho
       localStorage.removeItem(chaveRascunho(cid, k)); banco.apagar('rascunhos', chaveRascunho(cid, k)).catch(() => {}); r = null;
       toast('O formulário foi atualizado pela Qualidade; o rascunho antigo foi descartado.', 'aviso');
     }
-    if (r && await confirmar('Continuar rascunho?', `Há um rascunho salvo em ${fmtData(r.salvoEm)}. Deseja continuar de onde parou?`, 'Continuar rascunho')) {
+    if (r && (r.jaEscolhido || await confirmar('Continuar rascunho?', `Há um rascunho salvo em ${fmtLocal(r.salvoEm)} ${deOnde}. Deseja continuar de onde parou?`, 'Continuar rascunho'))) {
+      delete r.jaEscolhido;
       state.form = r;
     } else {
       if (r) { localStorage.removeItem(chaveRascunho(cid, k)); banco.apagar('rascunhos', chaveRascunho(cid, k)).catch(() => {}); }
+      if (srv) api('apagarRascunho', { cid, chave: k }).catch(() => {});
       state.form = novoForm(state.auditorias.get(cid), k);
+      state.form.servidorEm = srv ? srv.em : '';
     }
     rota('form');
   }
@@ -1885,22 +1918,80 @@ window.CHECKLISTS = {
     return { cronogramaId: a.id, filial: a.filial_nome, filialId: a.filial_id, ciclo: ciclo(a), chave: k, dataInspecao: hojeISO(), obs: '', colunas, respostas, ativa: colunas[0].id, assinatura: assinaturaForm(k) };
   }
 
+  /* ---------- RASCUNHO NO SERVIDOR (continuar em outro aparelho) ---------- */
+  async function trazerRascunho(cid, k) {
+    carregando('Trazendo o rascunho do outro aparelho…');
+    try {
+      const r = await api('lerRascunho', { cid, chave: k }); if (!r.rascunho) return null;
+      const f = r.rascunho, fotos = [];
+      Object.values(f.respostas || {}).forEach((col) => Object.values(col || {}).forEach((x) => (x && x.fotos || []).forEach((ft) => fotos.push(ft))));
+      const rids = fotos.map((ft) => ft.rid).filter(Boolean), srcs = {};
+      for (let i = 0; i < rids.length; i += 6) {
+        carregando(`Trazendo as fotos do rascunho (${Math.min(i + 6, rids.length)}/${rids.length})…`);
+        Object.assign(srcs, (await api('fotosRascunho', { cid, chave: k, rids: rids.slice(i, i + 6) })).fotos || {});
+      }
+      fotos.forEach((ft) => { ft.src = srcs[ft.rid] || ''; });
+      f.servidorEm = r.em; f.ridsNoServidor = rids.filter((x) => srcs[x]); f.salvoEm = r.em.slice(0, 16); f.mudou = 0;
+      return f;
+    } finally { carregando(); }
+  }
+  let syncTimer, sincronizando = false, sincronizarDeNovo = false;
+  function agendarSync(ms) { clearTimeout(syncTimer); syncTimer = setTimeout(sincronizarRascunho, ms === undefined ? 4000 : ms); }
+  async function sincronizarRascunho(fForm) {
+    const f = fForm || state.form; if (!f || f.conflito || navigator.onLine === false || !state.sessao) return;
+    if (sincronizando) { sincronizarDeNovo = true; return; }
+    sincronizando = true; sincronizarDeNovo = false;
+    try {
+      const subiu = new Set(f.ridsNoServidor || []), novas = [], marca = f.mudou;
+      const leve = JSON.parse(JSON.stringify(f, (key, v) => (['servidorEm', 'ridsNoServidor', 'conflito', 'temFotosNoBanco', 'mudou'].includes(key) ? undefined : v)));
+      Object.values(f.respostas).forEach((col) => Object.values(col).forEach((x) => (x && x.fotos || []).forEach((ft) => { if (!ft.rid) ft.rid = uid(); })));
+      Object.entries(leve.respostas).forEach(([c, col]) => Object.entries(col).forEach(([k, x]) => { if (!x || !x.fotos) return; delete x.foto;
+        x.fotos = f.respostas[c][k].fotos.filter((ft) => ft.src).map((ft) => { if (!subiu.has(ft.rid) && novas.length < 6) novas.push({ rid: ft.rid, mime: (ft.src.match(/^data:([^;]+)/) || [])[1] || 'image/jpeg', base64: ft.src.split(',')[1] }); return { rid: ft.rid, desc: ft.desc || '' }; }); }));
+      let feitos = 0; f.colunas.forEach((c) => { feitos += statusColuna(c).feitos; });
+      const r = await api('salvarRascunho', { dados: { cid: f.cronogramaId, chave: f.chave, rascunho: leve, novasFotos: novas, baseEm: f.servidorEm || '', aparelho: meuAparelho(), progresso: `${feitos}/${totalItens()} itens` } });
+      if (r.conflito) { f.conflito = true; if (state.form !== f) return;
+        modal(`<h2>Rascunho alterado em outro aparelho</h2><p>Este checklist foi salvo no ${nomeAparelho(r.aparelho)} em ${fmtData(r.em.slice(0, 16))}, depois que você abriu aqui. Para não apagar o que foi feito lá, o que você fizer neste aparelho fica guardado só aqui.</p>
+          <p class="suave">Para juntar tudo: volte, abra o checklist de novo e escolha continuar o rascunho mais recente.</p><div class="acoes"><button class="btn primario" data-acao="fecharModal">Entendi</button></div>`); return; }
+      if (r.em) f.servidorEm = r.em;
+      novas.forEach((n) => subiu.add(n.rid)); f.ridsNoServidor = [...subiu];
+      if (f.mudou === marca && !(r.faltam && r.faltam.length)) f.mudou = 0; // tudo o que mudou aqui já está no servidor
+      gravarLocal(f);
+      if (state.form !== f) { // já saiu do formulário
+        if (r.faltam && r.faltam.length) setTimeout(() => sincronizarRascunho(f), 300); return; }
+      if (r.faltam && r.faltam.length) agendarSync(300);
+    } catch (err) { /* sem internet ou servidor ocupado: tenta de novo na próxima alteração */ }
+    finally { sincronizando = false; if (sincronizarDeNovo && state.form) agendarSync(500); }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && state.form) sincronizarRascunho(); });
+
   /* ---------- FORMULÁRIO ---------- */
   let rascunhoTimer;
+  let rascunhoPendente = null;
+  // grava na hora a alteração que ainda esperava os 400 ms (ao sair do formulário)
+  function gravarPendente() { if (rascunhoPendente) { clearTimeout(rascunhoTimer); const fn = rascunhoPendente; rascunhoPendente = null; fn(); } }
   function salvarRascunho() {
     clearTimeout(rascunhoTimer);
-    rascunhoTimer = setTimeout(() => {
-      const f = state.form; if (!f) return;
-      f.salvoEm = new Date().toISOString().slice(0, 16);
+    const f0 = state.form;
+    rascunhoPendente = () => {
+      rascunhoPendente = null;
+      const f = f0; if (!f) return;
+      f.salvoEm = new Date().toISOString().slice(0, 16); f.mudou = (f.mudou || 0) + 1;
+      gravarLocal(f);
+      if (state.form === f) agendarSync();
+    };
+    rascunhoTimer = setTimeout(() => rascunhoPendente && rascunhoPendente(), 400);
+  }
+  function gravarLocal(f) {
+    {
       const chave = chaveRascunho(f.cronogramaId, f.chave);
       // fotos podem ser muitas: o rascunho completo vai para o banco do aparelho; aqui fica uma cópia leve, sem as imagens
       banco.gravar('rascunhos', { chave, f }).catch(() => {});
       try {
         const leve = JSON.parse(JSON.stringify(f)); leve.temFotosNoBanco = true;
-        Object.values(leve.respostas).forEach((col) => Object.values(col).forEach((r) => { delete r.foto; if (r.fotos) r.fotos = r.fotos.map((x) => ({ src: '', desc: x.desc })); }));
+        Object.values(leve.respostas).forEach((col) => Object.values(col).forEach((r) => { delete r.foto; if (r.fotos) r.fotos = r.fotos.map((x) => ({ src: '', desc: x.desc, rid: x.rid })); }));
         localStorage.setItem(chave, JSON.stringify(leve));
       } catch (e2) {}
-    }, 400);
+    }
   }
 
   const ckAtual = () => CHECKLISTS[state.form.chave];
@@ -2070,6 +2161,7 @@ window.CHECKLISTS = {
   }
 
   async function enviarChecklist() {
+    clearTimeout(syncTimer); gravarPendente(); // grava o que faltava; o rascunho do servidor é apagado no envio
     const erro = validar(); if (erro) return irParaErro(erro);
     const f = state.form, ck = ckAtual();
     if (!await confirmar('Enviar checklist?', 'Depois do envio as respostas não podem ser alteradas pelo avaliador (só a Qualidade pode corrigir, com justificativa). Se estiver sem internet, o checklist fica guardado no aparelho e é enviado sozinho quando a conexão voltar.', 'Enviar checklist')) return;
@@ -4202,7 +4294,7 @@ window.CHECKLISTS = {
 
     if (state.rota !== 'form' || !state.form) return;
     const f = state.form;
-    if (acao === 'voltar') { salvarRascunho(); rota('auditoria', f.cronogramaId); return; }
+    if (acao === 'voltar') { gravarPendente(); gravarLocal(f); clearTimeout(syncTimer); if (f.mudou) sincronizarRascunho(f); rota('auditoria', f.cronogramaId); return; }
     if (acao === 'enviar') { enviarChecklist(); return; }
 
     const tab = el('[data-coluna]');
@@ -4260,7 +4352,7 @@ window.CHECKLISTS = {
       const item = t.closest('.item'); const r = state.form.respostas[item.dataset.col][item.dataset.key], fs = fotosR(r);
       const arqs = [...t.files], cabe = Math.max(0, MAX_FOTOS_ITEM - fs.length), usar = arqs.slice(0, cabe), antes = fs.length;
       try {
-        for (let i = 0; i < usar.length; i++) { carregando(usar.length > 1 ? `Preparando fotos (${i + 1}/${usar.length})…` : 'Preparando foto…'); fs.push({ src: await comprimirFoto(usar[i]), desc: '' }); }
+        for (let i = 0; i < usar.length; i++) { carregando(usar.length > 1 ? `Preparando fotos (${i + 1}/${usar.length})…` : 'Preparando foto…'); fs.push({ src: await comprimirFoto(usar[i]), desc: '', rid: uid() }); }
         carregando(); if (arqs.length > cabe) toast(`Limite de ${MAX_FOTOS_ITEM} fotos por item: ${arqs.length - cabe} não foram adicionadas.`, 'aviso');
         atualizarItem(item.dataset.col, item.dataset.key); renderAbas(); atualizarProgresso(); salvarRascunho();
         const campo = document.querySelector(`#it-${item.dataset.col}-${item.dataset.key} [data-campo=fotodesc][data-fi="${antes}"]`); if (campo) campo.focus({ preventScroll: true });
