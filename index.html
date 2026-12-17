@@ -1102,16 +1102,21 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
 @keyframes aparecerNota { from { opacity: 0; transform: translateY(8px) scale(.94); } }
 .modal-fundo .modal { animation-duration: .28s; }
 @media (prefers-reduced-motion: reduce) { body::before, body::after, .nota-final::before, .kpi.destaque::before, .login-lado::before, .login-lado::after, .login-lado .bola-extra { animation: none !important; } }
+
+/* v58 · duplicados */
+.aviso-dup { display: flex; gap: .6rem; align-items: flex-start; }
+.aviso-dup > svg { flex: none; margin-top: .2rem; }
+.aviso-dup .acoes-inline { margin-top: .6rem; }
   </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 57)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 58)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbzD1Gj9ljhf8_3zaT8Oq8UtqHSA32Nf2p2yl0dw0U2v6d6ZaXdoyAdTkolj3y1k7TMm/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1127,12 +1132,12 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4282, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4303, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>57</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>58</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1281,7 +1286,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '57';
+  const VERSAO_SITE = '58';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1375,7 +1380,7 @@ window.CHECKLISTS = {
   function salvarSessao(s) { state.sessao = s; try { s ? localStorage.setItem('ck_sessao', JSON.stringify(s)) : localStorage.removeItem('ck_sessao'); } catch (e) {} }
 
   /* ---------- API ---------- */
-  const VERSAO_API_MIN = 53; // versão do Code.gs que este site espera
+  const VERSAO_API_MIN = 54; // versão do Code.gs que este site espera
   let avisouVersao = false;
   function avisoVersao() {
     if (avisouVersao || !ehQualidade()) return; // só a Qualidade, que publica o script, recebe o aviso
@@ -2087,7 +2092,7 @@ window.CHECKLISTS = {
     carregando(navigator.onLine === false ? 'Sem internet: guardando no aparelho…' : 'Enviando checklist e fotos…');
     const r = await enviarDaFila(item);
     carregando(); state.form = null; atualizarFaixaFila();
-    if (r === 'ok') rota('enviado', { titulo: ck.titulo, cid });
+    if (r === 'ok' || r === 'andamento') rota('enviado', { titulo: ck.titulo, cid, pendente: r === 'andamento' });
     else if (r === 'rede') rota('enviado', { titulo: ck.titulo, cid, pendente: true });
     else if (r === 'repetido') { rota('auditoria', cid); avisoJaEnviado(state.repetido.msg, state.repetido.titulo); }
     else { rota('auditoria', cid); }
@@ -2098,7 +2103,18 @@ window.CHECKLISTS = {
      Cada envio tem um código único: se chegar duas vezes, o servidor guarda só uma. */
   const fila = { guardar: (it) => banco.gravar('envios', it), remover: (uid) => banco.apagar('envios', uid), todos: () => banco.todos('envios') };
   let enviandoFila = false;
+  // o mesmo envio nunca sai duas vezes ao mesmo tempo: nem nesta aba (toque + envio automático) nem em outra aba
+  const enviandoAgora = new Set();
   async function enviarDaFila(item) {
+    if (enviandoAgora.has(item.uid)) return 'andamento';
+    enviandoAgora.add(item.uid);
+    try {
+      if (navigator.locks && navigator.locks.request)
+        return await navigator.locks.request('envio-' + item.uid, { ifAvailable: true }, (lk) => (lk ? enviarDaFilaJa(item) : 'andamento'));
+      return await enviarDaFilaJa(item);
+    } finally { enviandoAgora.delete(item.uid); }
+  }
+  async function enviarDaFilaJa(item) {
     try {
       const r = await api('enviarChecklist', { dados: item.dados });
       await fila.remover(item.uid);
@@ -3490,7 +3506,9 @@ window.CHECKLISTS = {
             <td>${esc(a.colunas.join(', '))}</td><td class="num">${a.positivo === null ? '—' : fmt(a.positivo, 1) + '%'}</td><td class="num"><b>${fmt(a.nota)}</b></td>
             <td><button class="btn sec pequeno" data-detalhe="${esc(a.id)}">Abrir</button></td></tr>`).join('')}
         </tbody></table></div>` : d.historico ? tabelaHistorico(d) : `<div class="vazio"><p>Nenhum checklist enviado em ${esc(d.semestre)}.</p></div>`}
-        ${d.avaliacoes.some((a) => a.duplicado) ? `<p class="aviso-hist">${ic('copy')} Há checklists enviados mais de uma vez na mesma rodada (linhas em destaque). Os dois estão somando na nota: abra o que não vale e use <b>Desconsiderar</b>.</p>` : ''}
+        ${d.avaliacoes.some((a) => a.duplicado) ? `<div class="aviso-hist aviso-dup">${ic('copy')}<div>Há checklists enviados mais de uma vez na mesma rodada (linhas em destaque), e todos estão somando na nota.
+          <b>Cópias iguais gravadas pelo sistema</b> podem ser resolvidas de uma vez: fica o primeiro envio e as cópias saem da nota, com registro. Se os preenchimentos forem diferentes, abra o que não vale e use <b>Desconsiderar</b>.
+          <div class="acoes-inline"><button class="btn primario pequeno" data-limpar-dup>${ic('copy')} Resolver cópias do sistema</button></div></div></div>` : ''}
         ${(d.anuladas || []).length ? `<h2 class="titulo-sec">Desconsiderados e excluídos</h2><div class="rolagem"><table class="tab-lista"><thead><tr><th>Filial</th><th>Checklist</th><th>Avaliador</th><th>Enviado em</th><th>Situação</th><th>Motivo</th><th></th></tr></thead><tbody>
           ${d.anuladas.map((a) => `<tr class="linha-anulada"><td>${esc(a.filial_nome)}</td><td>${esc(a.checklist_nome)}</td><td>${esc(a.nome)}</td><td>${fmtData(a.enviado_em)}</td>
             <td><span class="badge ${a.situacao === 'Excluído' ? 'nivel-i' : 'nivel-r'}">${esc(a.situacao)}</span><small>${esc(a.por)} · ${fmtData(a.em)}</small></td><td>${esc(a.motivo)}</td>
@@ -4093,6 +4111,9 @@ window.CHECKLISTS = {
     if (el('[data-auditoria]')) { rota('auditoria', el('[data-auditoria]').dataset.auditoria); return; }
     if (el('[data-abrir]')) { abrirForm(state.rotaArg, el('[data-abrir]').dataset.abrir); return; }
     if (el('[data-detalhe]')) { abrirDetalhe(el('[data-detalhe]').dataset.detalhe); return; }
+    if (el('[data-limpar-dup]')) { const t = el('[data-limpar-dup]'); t.disabled = true;
+      try { const r = await api('limparDuplicados', {}); toast(r.mensagem + (r.removidos ? '' : ' Os que sobraram têm preenchimentos diferentes: abra e escolha qual desconsiderar.'), r.removidos ? 'ok' : 'aviso'); limparC(); rota(state.rota, state.rotaArg); }
+      catch (err) { toast(err.message, 'erro'); t.disabled = false; } return; }
     if (el('[data-ajuste]')) { ajustarEnvio(el('[data-ajuste]').dataset.ajuste); return; }
     if (el('[data-ver-envio]')) { abrirDetalhe(el('[data-ver-envio]').dataset.verEnvio); return; }
     if (el('[data-ver-resultado]')) { rota('resultado', el('[data-ver-resultado]').dataset.verResultado); return; }
