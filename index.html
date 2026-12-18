@@ -1110,16 +1110,31 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
 
 /* v59 · rascunho em outro aparelho */
 .escolha-item em svg { width: .95em; height: .95em; vertical-align: -.12em; margin: 0 .1rem; }
+
+/* v60 · fotos na correção */
+.cor-item { border: 1px solid var(--linha); border-radius: 14px; padding: .8rem .9rem; margin: 0 0 .7rem; background: var(--superficie); }
+.cor-item.mudou { border-color: var(--petroleo); box-shadow: inset 3px 0 0 var(--petroleo); }
+.cor-item-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .7rem; margin-bottom: .5rem; }
+.cor-item-cab .badge { margin-left: auto; }
+.cor-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; margin: .4rem 0 .6rem; }
+.cor-foto { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: .4rem; border-radius: 12px; background: var(--superficie-2); }
+.cor-foto img, .cor-foto .foto-lazy { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; display: grid; place-items: center; overflow: hidden; }
+.cor-foto .foto-lazy img { width: 100%; height: 100%; object-fit: cover; }
+.cor-foto .foto-abrir { width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+.cor-foto input { width: 100%; font-size: .85rem; padding: .35rem .5rem; }
+.cor-foto.tirada { opacity: .45; } .cor-foto.tirada img { filter: grayscale(1); }
+.cor-foto.nova .badge { position: absolute; top: .7rem; left: .7rem; }
+.cor-add { cursor: pointer; display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .4rem; width: auto !important; }
   </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 59)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 60)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycby3KIbZyiLFCZhqreOsgmbybjSQLWZ2gxEi3jbg0EugqkVTCIguC66Y2WBlmEVRUVTh/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1135,12 +1150,12 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4395, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4454, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>59</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>60</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1289,7 +1304,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '59';
+  const VERSAO_SITE = '60';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1383,7 +1398,7 @@ window.CHECKLISTS = {
   function salvarSessao(s) { state.sessao = s; try { s ? localStorage.setItem('ck_sessao', JSON.stringify(s)) : localStorage.removeItem('ck_sessao'); } catch (e) {} }
 
   /* ---------- API ---------- */
-  const VERSAO_API_MIN = 55; // versão do Code.gs que este site espera
+  const VERSAO_API_MIN = 56; // versão do Code.gs que este site espera
   let avisouVersao = false;
   function avisoVersao() {
     if (avisouVersao || !ehQualidade()) return; // só a Qualidade, que publica o script, recebe o aviso
@@ -3633,7 +3648,7 @@ window.CHECKLISTS = {
       const total = cont.O + cont.B + cont.R + cont.I;
       const notaCol = (cid) => { const c = { O: 0, B: 0, R: 0, I: 0 }; d.respostas.forEach((r) => { if (r.coluna_id === cid && r.categoria === 'limpeza' && c[r.nota] !== undefined) c[r.nota]++; });
         const t = c.O + c.B + c.R + c.I; return t ? (c.O * 5 + c.B * 4.5 + c.R * 3 + c.I * 2) / (t * 5) * 100 : null; };
-      const evid = d.respostas.filter((r) => r.justificativa || r.nota === 'R' || r.nota === 'I');
+      const evid = d.respostas.filter((r) => r.justificativa || r.nota === 'R' || r.nota === 'I' || (r.fotos && r.fotos.length) || r.foto_id);
 
       corpo.innerHTML = `<div class="det-cab"><div>${ehQualidade() ? '' : '<span class="aud-ciclo">Seu preenchimento</span>'}<h2>${esc(a.filial_nome)} · ${esc(a.checklist_nome)}</h2>
           <p class="suave">Inspeção ${fmtData(a.data_inspecao)} · ${esc(a.nome)} · enviado ${fmtData(a.enviado_em)} · ${esc(a.id)}</p>
@@ -3696,7 +3711,8 @@ window.CHECKLISTS = {
     const a = d.avaliacao;
     const colunas = a.colunas.length ? a.colunas : [...new Map(d.respostas.map((r) => [r.coluna_id, { id: r.coluna_id, nome: r.coluna, grupo: r.grupo }])).values()];
     const secoes = [...new Set(d.respostas.map((r) => r.secao))], mapa = {}; d.respostas.forEach((r, i) => { r._i = i; mapa[`${r.coluna_id}|${r.secao}|${r.item}`] = r; });
-    const novo = d.respostas.map((r) => ({ nota: r.nota, justificativa: r.justificativa || '' }));
+    const novo = d.respostas.map((r) => ({ nota: r.nota, justificativa: r.justificativa || '', fotos: (r.fotos || []).map((ft) => ({ id: ft.id, desc: ft.desc || '', descOrig: ft.desc || '', tirar: false })), novas: [], mostrar: false }));
+    const itensLista = d.respostas.map((r) => `<option value="${r._i}">${esc(r.secao)} · ${esc(r.item)}${colunas.length > 1 ? ' · ' + esc(r.coluna) : ''}</option>`).join('');
     const corpo = modal(`<h2>${ic('pen-line')} Corrigir respostas</h2><p class="suave">${esc(a.filial_nome)} · ${esc(a.checklist_nome)} · ${esc(a.nome)}. Troque as notas que precisar; a nota da aba é recalculada. Tudo fica registrado com a sua justificativa.</p>
       <div class="cor-cab"><label class="campo"><span>Data da inspeção</span><input type="date" id="corData" value="${esc(a.data_inspecao)}"></label>
         <label class="campo"><span>Acompanhado por</span><input id="corAcomp" value="${esc(a.acompanhante || '')}"></label></div>
@@ -3706,28 +3722,71 @@ window.CHECKLISTS = {
           [...new Set(d.respostas.filter((r) => r.secao === s).map((r) => r.item))].map((item) => `<tr><td>${esc(item)}</td>${colunas.map((c) => { const r = mapa[`${c.id}|${s}|${item}`];
             return `<td class="cel">${r ? `<select class="sel-nota n-${r.nota}" data-cor="${r._i}" aria-label="${esc(item)} · ${esc(c.nome)}">${['O', 'B', 'R', 'I', 'NA'].map((n) => `<option value="${n}"${n === r.nota ? ' selected' : ''}>${n}</option>`).join('')}</select>` : ''}</td>`; }).join('')}</tr>`).join('')).join('')}
       </tbody></table></div>
+      <h3>${ic('camera')} Motivos e fotos</h3>
+      <p class="suave">Aparecem aqui os itens Bom, Regular ou Insatisfatório e os que têm foto. Para pôr foto em outro item, escolha abaixo.</p>
       <div id="corMotivos"></div>
+      <label class="campo"><span>Pôr foto ou motivo em outro item</span><select id="corOutro"><option value="">Escolha o item…</option>${itensLista}</select></label>
       <label class="campo"><span>Justificativa da correção (obrigatória)</span><textarea id="corJust" rows="3" placeholder="Ex.: avaliador marcou Ótimo por engano; a foto mostra sujeira no piso"></textarea></label>
       <p class="erro-msg" id="corErro" hidden></p>
       <div class="acoes"><button class="btn sec" data-acao="fecharModal">Cancelar</button><button class="btn primario" id="corOk">${ic('check')} Salvar correção</button></div>`, true);
-    const motivos = () => { // pede o motivo dos itens que passaram a Regular/Insatisfatório ou que já tinham motivo e mudaram de nota
-      const alt = d.respostas.filter((r, i) => novo[i].nota !== r.nota && ['B', 'R', 'I'].includes(novo[i].nota));
-      $('#corMotivos', corpo).innerHTML = alt.length ? `<h3>Motivo dos itens alterados</h3>${alt.map((r) => `<label class="campo"><span>${esc(r.item)} · ${esc(r.coluna)} → <b>${NOMES[novo[r._i].nota]}</b>${['R', 'I'].includes(novo[r._i].nota) ? ' (obrigatório)' : ''}</span>
-        <input data-mot="${r._i}" value="${esc(novo[r._i].justificativa)}"></label>`).join('')}` : '';
+    // um cartão por item: motivo, fotos atuais (tirar / mudar descrição) e fotos novas da Qualidade
+    const motivos = () => {
+      const vis = d.respostas.filter((r) => { const n = novo[r._i]; return n.mostrar || ['B', 'R', 'I'].includes(n.nota) || n.fotos.length || n.novas.length; });
+      $('#corMotivos', corpo).innerHTML = vis.length ? vis.map((r) => { const n = novo[r._i], i = r._i, obrig = ['R', 'I'].includes(n.nota), total = n.fotos.filter((f) => !f.tirar).length + n.novas.length;
+        return `<div class="cor-item${n.nota !== r.nota || n.novas.length || n.fotos.some((f) => f.tirar) ? ' mudou' : ''}">
+          <div class="cor-item-cab"><b>${esc(r.item)}</b><span class="suave">${esc(r.secao)}${colunas.length > 1 ? ' · ' + esc(r.coluna) : ''}</span>
+            <span class="badge nivel-${n.nota.toLowerCase()}">${NOMES[n.nota]}${n.nota !== r.nota ? ` <small>(era ${NOMES[r.nota]})</small>` : ''}</span></div>
+          ${['B', 'R', 'I'].includes(n.nota) ? `<label class="campo"><span>Motivo${obrig ? ' (obrigatório)' : ''}</span><input data-mot="${i}" value="${esc(n.justificativa)}"></label>` : ''}
+          <div class="cor-fotos">
+            ${n.fotos.map((f, j) => `<div class="cor-foto${f.tirar ? ' tirada' : ''}"><div class="foto-lazy" data-foto="${esc(f.id)}"><span class="suave">carregando…</span></div>
+              <input data-fdesc="${i}" data-fj="${j}" value="${esc(f.desc)}" placeholder="Descrição" ${f.tirar ? 'disabled' : ''}>
+              <button class="btn sec pequeno" data-ftirar="${i}" data-fj="${j}">${f.tirar ? `${ic('rotate-ccw')} Manter` : `${ic('trash-2')} Tirar`}</button></div>`).join('')}
+            ${n.novas.map((f, j) => `<div class="cor-foto nova"><img src="${f.src}" alt="Foto nova"><span class="badge nivel-b">Nova</span>
+              <input data-ndesc="${i}" data-fj="${j}" value="${esc(f.desc)}" placeholder="Descrição da foto (obrigatória)">
+              <button class="btn sec pequeno" data-ntirar="${i}" data-fj="${j}">${ic('trash-2')} Tirar</button></div>`).join('')}
+          </div>
+          ${total < 10 ? `<label class="btn sec pequeno cor-add">${ic('camera')} Adicionar foto<input type="file" accept="image/*" multiple data-fadd="${i}" hidden></label>` : '<span class="suave">Limite de 10 fotos.</span>'}
+        </div>`; }).join('') : '<p class="suave">Nenhum item com motivo ou foto.</p>';
+      observarFotos($('#corMotivos', corpo));
     };
-    corpo.addEventListener('change', (e) => { const s2 = e.target.closest('[data-cor]'); if (!s2) return; const i = +s2.dataset.cor; novo[i].nota = s2.value; s2.className = 'sel-nota n-' + s2.value + (s2.value !== d.respostas[i].nota ? ' mudou' : ''); motivos(); });
-    corpo.addEventListener('input', (e) => { const m = e.target.closest('[data-mot]'); if (m) novo[+m.dataset.mot].justificativa = m.value; });
+    motivos();
+    corpo.addEventListener('change', async (e) => {
+      const s2 = e.target.closest('[data-cor]');
+      if (s2) { const i = +s2.dataset.cor; novo[i].nota = s2.value; s2.className = 'sel-nota n-' + s2.value + (s2.value !== d.respostas[i].nota ? ' mudou' : ''); motivos(); return; }
+      if (e.target.id === 'corOutro' && e.target.value !== '') { const i = +e.target.value; novo[i].mostrar = true; e.target.value = ''; motivos();
+        const el = $(`[data-fadd="${i}"]`, corpo); if (el) el.closest('.cor-item').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      const add = e.target.closest('[data-fadd]');
+      if (add) { const i = +add.dataset.fadd, n = novo[i], livres = 10 - n.fotos.filter((f) => !f.tirar).length - n.novas.length;
+        const arqs = [...add.files].slice(0, livres); if (add.files.length > livres) toast('Limite de 10 fotos por item.', 'aviso');
+        for (const arq of arqs) n.novas.push({ src: await comprimirFoto(arq), desc: '' });
+        motivos(); const ult = $$(`[data-ndesc="${i}"]`, corpo).pop(); if (ult) ult.focus(); }
+    });
+    corpo.addEventListener('input', (e) => { const t = e.target;
+      if (t.dataset.mot !== undefined) novo[+t.dataset.mot].justificativa = t.value;
+      if (t.dataset.fdesc !== undefined) novo[+t.dataset.fdesc].fotos[+t.dataset.fj].desc = t.value;
+      if (t.dataset.ndesc !== undefined) novo[+t.dataset.ndesc].novas[+t.dataset.fj].desc = t.value; });
+    corpo.addEventListener('click', (e) => {
+      const b1 = e.target.closest('[data-ftirar]'); if (b1) { const f = novo[+b1.dataset.ftirar].fotos[+b1.dataset.fj]; f.tirar = !f.tirar; motivos(); return; }
+      const b2 = e.target.closest('[data-ntirar]'); if (b2) { novo[+b2.dataset.ntirar].novas.splice(+b2.dataset.fj, 1); motivos(); }
+    });
     $('#corOk', corpo).onclick = async () => {
       const err = $('#corErro', corpo), just = $('#corJust', corpo).value.trim(); err.hidden = true;
-      const alteracoes = d.respostas.map((r, i) => ({ r, n: novo[i] })).filter(({ r, n }) => n.nota !== r.nota || n.justificativa !== (r.justificativa || ''))
-        .map(({ r, n }) => ({ coluna_id: r.coluna_id, secao: r.secao, item: r.item, nota: n.nota, justificativa: n.justificativa }));
+      const fotosMudaram = (n) => n.novas.length || n.fotos.some((f) => f.tirar || f.desc.trim() !== f.descOrig);
+      const semDesc = d.respostas.find((r) => novo[r._i].novas.some((f) => !f.desc.trim()));
+      if (semDesc) { err.textContent = `Escreva a descrição da foto nova de "${semDesc.item}".`; err.hidden = false; return; }
+      const alteracoes = d.respostas.map((r, i) => ({ r, n: novo[i] })).filter(({ r, n }) => n.nota !== r.nota || n.justificativa !== (r.justificativa || '') || fotosMudaram(n))
+        .map(({ r, n }) => ({ coluna_id: r.coluna_id, secao: r.secao, item: r.item, nota: n.nota, justificativa: n.justificativa,
+          fotosRemover: n.fotos.filter((f) => f.tirar).map((f) => f.id),
+          fotosDesc: Object.fromEntries(n.fotos.filter((f) => !f.tirar && f.desc.trim() !== f.descOrig).map((f) => [f.id, f.desc.trim()])),
+          fotosNovas: n.novas.map((f) => ({ mime: (f.src.match(/^data:([^;]+)/) || [])[1] || 'image/jpeg', base64: f.src.split(',')[1], desc: f.desc.trim() })) }));
       const dados = { data_inspecao: $('#corData', corpo).value, acompanhante: $('#corAcomp', corpo).value, obs_gerais: $('#corObs', corpo).value };
       const falta = alteracoes.find((x) => ['R', 'I'].includes(x.nota) && !x.justificativa.trim());
       if (falta) { err.textContent = `Informe o motivo de "${falta.item}".`; err.hidden = false; return; }
       if (just.length < 10) { err.textContent = 'Escreva a justificativa da correção (pelo menos 10 letras).'; err.hidden = false; $('#corJust', corpo).focus(); return; }
       $('#corOk', corpo).disabled = true;
-      try { const r = await api('corrigirEnvio', { id: a.id, alteracoes, dados, motivo: just }); depoisDoAjuste(a.id, r.mensagem); }
-      catch (e) { err.textContent = e.message; err.hidden = false; $('#corOk', corpo).disabled = false; }
+      if (alteracoes.some((x) => x.fotosNovas.length)) carregando('Enviando as fotos da correção…');
+      try { const r = await api('corrigirEnvio', { id: a.id, alteracoes, dados, motivo: just }); carregando(); d.respostas.forEach((r2) => (r2.fotos || []).forEach((f) => state.fotos.delete(f.id))); depoisDoAjuste(a.id, r.mensagem); }
+      catch (e) { carregando(); err.textContent = e.message; err.hidden = false; $('#corOk', corpo).disabled = false; }
     };
   }
 
