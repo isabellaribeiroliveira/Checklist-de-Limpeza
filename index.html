@@ -1397,16 +1397,47 @@ th, td { border-bottom-color: color-mix(in srgb, var(--linha) 70%, transparent);
 
 html:has(.login), html:has(.login) body { background: #01302D !important; }
 .login { min-height: 100vh; min-height: 100dvh; }
+
+/* itens com nota Bom: lista compacta, detalhes numa janela */
+.bons-lista { gap: 0; }
+.bons-lista > li { border-top: 1px solid color-mix(in srgb, var(--linha) 70%, transparent); }
+.bons-lista > li:first-child { border-top: 0; }
+.bom-linha { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; padding: .55rem .5rem; margin: 0 -.5rem; width: calc(100% + 1rem);
+  background: none; border: 0; border-radius: 10px; font: inherit; color: inherit; text-align: left; }
+li.bom-linha { border-top: 1px solid color-mix(in srgb, var(--linha) 70%, transparent); }
+li.bom-linha:first-child { border-top: 0; }
+.bom-linha.abre { cursor: pointer; }
+.bom-linha.abre:hover { background: color-mix(in srgb, var(--menta) 40%, var(--superficie)); }
+.bom-nome { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.bom-nome b { font-size: .93rem; }
+.bom-nome small { color: var(--suave); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bom-sinais { display: flex; align-items: center; gap: .4rem; flex: none; color: var(--suave); font-size: .8rem; font-weight: 700; }
+.bom-sinal { display: inline-flex; align-items: center; gap: .2rem; }
+.bom-sinal .ic { width: 15px; height: 15px; }
+.bom-sinais > .ic { width: 18px; height: 18px; color: var(--petroleo-txt); }
+.bom-det { display: grid; gap: .7rem; }
+.bom-det .bom-obs { flex-direction: column; margin: 0; }
+.bom-det .bom-fotos { flex-wrap: wrap; }
+.bom-det .bom-fotos .foto-lazy { width: 120px; height: 120px; }
+
+/* um cartão só, itens distribuídos em colunas que se equilibram: sem espaço vazio */
+.bons-unico { display: block !important; padding: 1rem 1.2rem; margin-bottom: 1.4rem; columns: 2 300px; column-gap: 2rem; column-rule: 1px solid color-mix(in srgb, var(--linha) 60%, transparent); }
+.bons-grupo { break-inside: auto; }
+.bons-grupo h4 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .35rem; padding-top: .4rem; break-after: avoid; }
+.bons-grupo + .bons-grupo { margin-top: .8rem; }
+.bons-unico .bons-lista > li, .bons-unico li.bom-linha { break-inside: avoid; }
+.bons-unico .bons-lista > li, .bons-unico li.bom-linha { border-top: 0 !important; }
+.bons-unico .bom-linha { padding: .5rem .5rem; }
 </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 68)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 69)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbzViljTAP1dDDcfjQ6Tj3LbUQb8wbHStpLpRB78mIWiL4QMgMWHWX-SdX2lutoRezCq/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1422,12 +1453,12 @@ html:has(.login), html:has(.login) body { background: #01302D !important; }
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4973, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 5012, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>68</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>69</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1576,7 +1607,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '68';
+  const VERSAO_SITE = '69';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -2717,21 +2748,28 @@ window.CHECKLISTS = {
     const obsB = (d.observacoes || []).filter((o) => o.nota === 'B');
     const por = new Map(); its.forEach((it) => { if (!por.has(it.checklist)) por.set(it.checklist, []); por.get(it.checklist).push(it); });
     const fotosDe = (o) => (o.fotos && o.fotos.length ? o.fotos : o.foto_id ? [{ id: o.foto_id, desc: '' }] : []).filter((x) => x && x.id);
+    state.bonsDet = [];
     const itemHTML = (x) => {
       const obs = obsB.filter((o) => o.checklist === x.checklist && o.item === x.item);
-      return `<li class="bom-item"><div class="bom-cab"><b>${esc(x.item)}</b>${x.B > 1 ? ` <span class="badge nivel-b">×${x.B}</span>` : ''}
-          <span class="suave">${esc(listaBR(x.locais.map((l) => l.replace(/^Garagem [^·]*· /, ''))))}</span></div>
-        ${obs.map((o) => { const fs = fotosDe(o); fs.forEach((f, i) => state.legendas.set(f.id, `${o.item} · ${o.coluna}${f.desc ? ' — ' + f.desc : ''}`));
-          return `<div class="bom-obs">${fs.length ? `<div class="bom-fotos">${fs.slice(0, 3).map((f) => `<div class="foto-lazy" data-foto="${esc(f.id)}" title="${esc(f.desc || '')}"><span>foto</span></div>`).join('')}${fs.length > 3 ? `<button class="link mais" data-fotos-obs="${esc(fs.map((f) => f.id).join(','))}" data-obs-local="${esc(o.item + ' · ' + o.coluna)}">+${fs.length - 3}</button>` : ''}</div>` : ''}
+      const nF = obs.reduce((t, o) => t + fotosDe(o).length, 0), temTxt = obs.some((o) => o.justificativa) || !!x.motivos[0];
+      const det = obs.map((o) => { const fs = fotosDe(o); fs.forEach((f) => state.legendas.set(f.id, `${o.item} · ${o.coluna}${f.desc ? ' — ' + f.desc : ''}`));
+          return `<div class="bom-obs">${fs.length ? `<div class="bom-fotos">${fs.map((f) => `<div class="foto-lazy" data-foto="${esc(f.id)}" title="${esc(f.desc || '')}"><span>foto</span></div>`).join('')}</div>` : ''}
             <div class="bom-txt">${o.justificativa ? `<p>“${esc(o.justificativa)}”</p>` : ''}${fs.some((f) => f.desc) ? `<ol class="fotos-desc">${fs.map((f) => `<li>${esc(f.desc || 'sem descrição')}</li>`).join('')}</ol>` : ''}
-              <small class="suave">${esc(o.coluna)}${o.data_inspecao ? ' · ' + fmtData(o.data_inspecao) : ''}</small>${o.avaliacao_id ? ` <button class="link" data-detalhe="${esc(o.avaliacao_id)}">Ver avaliação</button>` : ''}</div></div>`; }).join('')}
-        ${!obs.length && x.motivos[0] ? `<small class="suave">“${esc(x.motivos[0])}”</small>` : ''}</li>`;
+              <small class="suave">${esc(o.coluna)}${o.data_inspecao ? ' · ' + fmtData(o.data_inspecao) : ''}</small>${o.avaliacao_id ? ` <button class="link" data-detalhe="${esc(o.avaliacao_id)}">Ver avaliação</button>` : ''}</div></div>`; }).join('')
+        || (x.motivos[0] ? `<div class="bom-obs"><div class="bom-txt"><p>“${esc(x.motivos[0])}”</p></div></div>` : '');
+      const locais = listaBR(x.locais.map((l) => l.replace(/^Garagem [^·]*· /, '')));
+      const sinais = `${x.B > 1 ? `<span class="badge nivel-b">×${x.B}</span>` : ''}${nF ? `<span class="bom-sinal" title="${nF} foto(s)">${ic('camera')}${nF}</span>` : ''}${temTxt ? `<span class="bom-sinal" title="Tem comentário">${ic('message-square')}</span>` : ''}`;
+      if (!det) return `<li class="bom-linha"><span class="bom-nome"><b>${esc(x.item)}</b><small>${esc(locais)}</small></span><span class="bom-sinais">${sinais}</span></li>`;
+      const k = state.bonsDet.push({ titulo: x.item, sub: `${nomeCk(x.checklist)} · ${locais} · nota Bom${x.B > 1 ? ' ×' + x.B : ''}`, html: det }) - 1;
+      return `<li><button type="button" class="bom-linha abre" data-bom="${k}"><span class="bom-nome"><b>${esc(x.item)}</b><small>${esc(locais)}</small></span><span class="bom-sinais">${sinais}${ic('chevron-right')}</span></button></li>`;
     };
     return `<h2 class="titulo-sec">${ic('eye')}Atenção: itens com nota Bom</h2>
-      <p class="suave" style="margin-top:-.4rem">Não chegaram ao Ótimo e podem cair para Regular ou Insatisfatório. Com os comentários e as fotos dos avaliadores. Entram na sugestão do plano de ação e na apresentação.</p>
-      <div class="bons-grid">${[...por.entries()].map(([k, l]) => `<article class="card bons-card"><h4>${esc(nomeCk(k))} <span class="badge nivel-b">${l.reduce((t, x) => t + x.B, 0)} Bom</span></h4>
-        <ul class="bons-lista">${l.map(itemHTML).join('')}</ul></article>`).join('')}</div>`;
+      <p class="suave" style="margin-top:-.4rem">Não chegaram ao Ótimo e podem cair para Regular ou Insatisfatório. Toque num item para ver os comentários e as fotos. Cada um vira uma ação na sugestão do plano.</p>
+      <article class="card bons-unico">${[...por.entries()].map(([k, l]) => `<section class="bons-grupo"><h4>${esc(nomeCk(k))} <span class="badge nivel-b">${l.reduce((t, x) => t + x.B, 0)} Bom</span></h4>
+        <ul class="bons-lista">${l.map(itemHTML).join('')}</ul></section>`).join('')}</article>`;
   }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-bom]'); if (!b) return; const x = (state.bonsDet || [])[Number(b.dataset.bom)]; if (!x) return;
+    const corpo = modal(`<h3 style="margin-bottom:.2rem">${esc(x.titulo)}</h3><p class="suave" style="margin-top:0">${esc(x.sub)}</p><div class="bom-det">${x.html}</div>`); observarFotos(corpo); });
   function criticosHTML(its, titulo) {
     if (!its || !its.length) return '';
     const rec = state.painelAtual && state.painelAtual.recorrentes;
@@ -2839,13 +2877,11 @@ window.CHECKLISTS = {
       <input data-c="prazo" type="date" value="${esc(a.prazo || '')}" aria-label="Prazo">
       <button type="button" class="icone-btn" data-pl-tira="${i}" title="Remover ação">${ic('trash-2')}</button></div>`).join('');
   }
-  // agrupa os itens com nota Bom por checklist: "Dar atenção aos itens com nota Bom em Predial Garagem (8): Pátio (Garagem X), ..."
+  // itens com nota Bom: uma ação para cada item (nunca juntar vários itens numa ação só)
   function acoesBons(bons) {
-    const por = new Map(); bons.forEach((it) => { if (!por.has(it.checklist)) por.set(it.checklist, []); por.get(it.checklist).push(it); });
-    return [...por.entries()].map(([k, its]) => ({ item: `Itens com nota Bom · ${nomeCk(k)}`, responsavel: '', prazo: '',
-      acao: `Dar atenção aos itens com nota Bom em ${nomeCk(k)} (${its.reduce((t, x) => t + x.B, 0)}): ` +
-        its.map((x) => `${x.item}${x.B > 1 ? ' ×' + x.B : ''} (${listaBR(x.locais.map((l) => l.replace(/^Garagem [^·]*· /, '')))}${x.motivos[0] ? ': ' + x.motivos[0].replace(/\.$/, '') : ''})`).join('; ') +
-        '. Verificar o que falta para chegar ao Ótimo e evitar que caiam para Regular ou Insatisfatório.' }));
+    return bons.map((x) => ({ item: x.item, responsavel: '', prazo: '',
+      acao: `Melhorar ${x.item} (${nomeCk(x.checklist)}) em ${listaBR(x.locais.map((l) => l.replace(/^Garagem [^·]*· /, '')))}: ficou com nota Bom${x.B > 1 ? ' ' + x.B + ' vezes' : ''}` +
+        `${x.motivos[0] ? ' (' + x.motivos[0].replace(/\.$/, '') + ')' : ''}. Verificar o que falta para chegar ao Ótimo e evitar que caia para Regular ou Insatisfatório.` }));
   }
   function lerPlanoTela(d) { $$('#planoEdit .plano-linha').forEach((el) => { const a = d.plano[Number(el.dataset.i)]; if (a) $$('[data-c]', el).forEach((x) => { a[x.dataset.c] = x.value; }); }); }
   function planoMudou(texto) { const b = $('#planoSalvar'); if (b) b.disabled = false; const st = $('#planoStatus'); if (st) st.textContent = texto || 'Alterações não salvas'; }
@@ -2857,9 +2893,12 @@ window.CHECKLISTS = {
       const ja = d.plano.map((a) => (a.item || '').toLowerCase()); let n = 0;
       ((d.estratificado && d.estratificado.itensCriticos) || []).forEach((it) => { if (ja.includes(it.item.toLowerCase())) return; n++;
         d.plano.push({ acao: `Tratar ${it.item} em ${it.locais.join(', ')}${it.motivos[0] ? ': ' + it.motivos[0].replace(/\.$/, '') : ''}`, item: it.item, responsavel: '', prazo: '' }); });
-      // itens com nota Bom: todos citados (uma ação por checklist), pois podem cair para Regular/Insatisfatório
+      // itens com nota Bom: todos citados, uma ação para cada item, pois podem cair para Regular/Insatisfatório
       let nb = 0;
-      acoesBons((d.estratificado && d.estratificado.itensBons) || []).forEach((a) => { if (d.plano.some((x) => x.item === a.item)) return; nb++; d.plano.push(a); });
+      // planos antigos juntavam todos os Bons de um checklist numa ação só: separa em uma ação por item (mantém responsável e prazo)
+      const antigos = d.plano.filter((x) => /^Itens com nota Bom/.test(x.item || '')); d.plano = d.plano.filter((x) => !antigos.includes(x));
+      const herda = (a) => { const v = antigos.find((x) => x.item.indexOf(a.acao.match(/\(([^)]+)\) em /) ? a.acao.match(/\(([^)]+)\) em /)[1] : '§') >= 0) || antigos[0]; if (v) { a.responsavel = v.responsavel || ''; a.prazo = v.prazo || ''; } return a; };
+      acoesBons((d.estratificado && d.estratificado.itensBons) || []).forEach((a) => { if (d.plano.some((x) => (x.item || '').toLowerCase() === a.item.toLowerCase())) return; nb++; d.plano.push(antigos.length ? herda(a) : a); });
       $('#planoEdit').innerHTML = linhasPlano(d.plano);
       planoMudou(n || nb ? `${n ? n + ' ação(ões) para itens críticos' : ''}${n && nb ? ' e ' : ''}${nb ? nb + ' de atenção aos itens com nota Bom' : ''}: complete responsável e prazo` : 'Os itens críticos e os itens com nota Bom já estão no plano'); return;
     }
