@@ -1065,23 +1065,20 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
 .login-lado::before { animation: flutuar 30s ease-in-out -8s infinite alternate-reverse; }
 .login-lado .bola-extra { position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; width: 120px; height: 120px; left: -30px; top: 30%; background: rgba(28, 207, 201, .10); animation: flutuar 20s ease-in-out -4s infinite alternate; }
 
-/* cartões claros: círculo grande e bem apagado atrás + grade de pontinhos suave (como na referência) */
-.card, .kpi:not(.destaque), .painel-sec, .card-grafico { position: relative; overflow: hidden; isolation: isolate; }
-.card::before, .kpi:not(.destaque)::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background-image: radial-gradient(color-mix(in srgb, var(--petroleo) 16%, transparent) 1px, transparent 1.2px); background-size: 16px 16px;
-  -webkit-mask-image: linear-gradient(var(--pa, 105deg), transparent var(--pt, 35%), #000 100%); mask-image: linear-gradient(var(--pa, 105deg), transparent var(--pt, 35%), #000 100%); opacity: var(--po, .55); }
-/* cada cartão com o círculo num lugar e tamanho diferentes (padrões que não se repetem lado a lado) */
-.card:nth-child(7n+2), .kpi:nth-child(5n+2) { --bw: 62%; --br: auto; --bl: -22%; --bt: auto; --bb: -30%; --pa: 250deg; --pt: 45%; }
-.card:nth-child(7n+3), .kpi:nth-child(5n+3) { --bw: 95%; --br: -48%; --bt: 32%; --pa: 160deg; --pt: 30%; --po: .45; }
-.card:nth-child(7n+4), .kpi:nth-child(5n+4) { --bw: 54%; --br: 18%; --bt: -34%; --pa: 200deg; --pt: 50%; }
-.card:nth-child(7n+5), .kpi:nth-child(5n+5) { --bw: 84%; --br: auto; --bl: -38%; --bt: -42%; --pa: 300deg; --pt: 40%; --po: .5; }
-.card:nth-child(7n+6) { --bw: 70%; --br: -18%; --bt: auto; --bb: -46%; --pa: 20deg; --pt: 35%; }
-.card:nth-child(7n+7) { --bw: 46%; --br: 30%; --bt: auto; --bb: -26%; --pa: 135deg; --pt: 55%; --po: .4; }
+/* cartões claros: círculo bem apagado + grade de pontinhos, encaixados no canto de baixo à direita,
+   que fica vazio em todos os cartões: nada passa por trás de texto ou número. Tamanho e posição variam. */
+.card, .kpi:not(.destaque) { position: relative; overflow: hidden; isolation: isolate; }
+.card::before, .kpi:not(.destaque)::before { content: ""; position: absolute; right: 0; bottom: 0; width: 46%; height: 42%; z-index: -2; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--petroleo) 18%, transparent) 1px, transparent 1.2px); background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 72%); mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 72%); opacity: .6; }
 .card::after, .kpi:not(.destaque)::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
-  width: var(--bw, 78%); aspect-ratio: 1; right: var(--br, -26%); top: var(--bt, -18%); left: var(--bl, auto); bottom: var(--bb, auto);
-  background: radial-gradient(circle at 35% 40%, color-mix(in srgb, var(--petroleo) 7%, transparent), color-mix(in srgb, var(--petroleo) 3%, transparent) 70%);
+  width: var(--bw, 190px); aspect-ratio: 1; right: var(--br, -70px); bottom: var(--bb, -80px);
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--petroleo) 8%, transparent), color-mix(in srgb, var(--petroleo) 3%, transparent) 70%);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--petroleo) 8%, transparent); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.kpi:not(.destaque)::after { width: 120%; right: -60%; top: -55%; }
+.kpi:not(.destaque)::after { --bw: 120px; --br: -42px; --bb: -52px; }
+.card:nth-child(4n+2), .kpi:nth-child(4n+2) { --bw: 150px; --br: -30px; --bb: -95px; }
+.card:nth-child(4n+3), .kpi:nth-child(4n+3) { --bw: 200px; --br: -105px; --bb: -100px; }
+.card:nth-child(4n+4), .kpi:nth-child(4n+4) { --bw: 120px; --br: -20px; --bb: -60px; }
 .card.sem-dados::after { background: color-mix(in srgb, var(--suave) 5%, transparent); }
 
 /* animações leves */
@@ -1094,7 +1091,7 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
 .card, .kpi, .btn, .icone-btn, .cartao-aud, [data-auditoria] { transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, background-color .2s, border-color .2s; }
 @media (hover: hover) {
   .card.clicavel:hover, .card:hover, [data-auditoria]:hover { transform: translateY(-3px); box-shadow: var(--sombra-forte); }
-  .card:hover::after { transform: scale(1.08) translate(-10px, 6px); }
+  .card:hover::after { transform: scale(1.1); }
   .btn:hover { transform: translateY(-1px); }
 }
 .btn:active, .icone-btn:active, .card.clicavel:active { transform: scale(.97); transition-duration: .08s; }
@@ -1126,21 +1123,37 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
 .cor-foto.nova .badge { position: absolute; top: .7rem; left: .7rem; }
 .cor-add { cursor: pointer; display: inline-flex !important; flex-direction: row !important; align-items: center; gap: .4rem; width: auto !important; }
 
-/* v61 · itens com nota Bom */
-.bons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .8rem; margin-bottom: 1.4rem; }
-.bons-card h4 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; }
-.bons-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .92rem; }
-.bons-card small { color: var(--suave); }
+/* v61/v64 · itens com nota Bom (com comentários e fotos) */
+.bons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: .9rem; margin-bottom: 1.4rem; align-items: start; }
+.bons-card h4 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; }
+.bons-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.bom-item { padding: .55rem 0; border-top: 1px solid var(--linha); }
+.bom-item:first-child { border-top: 0; padding-top: 0; }
+.bom-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .45rem; font-size: .94rem; }
+.bom-cab .suave { font-size: .86rem; }
+.bom-obs { display: flex; gap: .7rem; align-items: flex-start; margin-top: .45rem; padding: .5rem; border-radius: 12px; background: var(--superficie-2); }
+.bom-fotos { display: flex; gap: .35rem; flex: none; align-items: center; }
+.bom-fotos .foto-lazy { width: 64px; height: 64px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: var(--superficie); font-size: .7rem; color: var(--suave); }
+.bom-fotos .foto-lazy img, .bom-fotos .foto-lazy button { width: 100%; height: 100%; object-fit: cover; padding: 0; border: 0; }
+.bom-fotos .mais { font-weight: 700; }
+.bom-txt { min-width: 0; font-size: .88rem; }
+.bom-txt p { margin: 0 0 .2rem; }
+.bom-txt .fotos-desc { margin: .1rem 0 .25rem; padding-left: 1.1rem; font-size: .82rem; }
+.bom-txt small { font-size: .8rem; }
+
+/* v63 · tema da apresentação */
+.tema-apres { margin: 0; }
+.tema-apres button { padding: .35rem .8rem; }
   </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 62)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 64)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwOdrGjL00qr9aLKtOyClkDWdiA0_AdqvuiFEop-y8NI0D8AsSxpI7iSrT-jmMQKyI/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1156,12 +1169,12 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4494, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4568, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>62</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>64</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1310,7 +1323,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '62';
+  const VERSAO_SITE = '64';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -2441,14 +2454,27 @@ window.CHECKLISTS = {
     return `<div class="comparacao"><span class="badge nivel-${nv[1]}">${nv[0]}</span><span class="comp-texto">${esc(texto)}</span>
       <span class="linha-tempo">${r.historico.map((h) => `<i class="${h.ocorreu ? 'sim' : 'nao'}" title="${esc(h.semestre)}${h.ocorreu ? ': ' + esc(h.locais.join(', ')) : ': sem falha'}">${esc(curto(h.semestre))}</i>`).join('')}</span></div>`;
   }
-  // itens com nota Bom: não são descartados, pedem atenção
-  function bonsHTML(its) {
-    if (!its || !its.length) return '';
+  // itens com nota Bom: não são descartados, pedem atenção. Junta aqui os comentários e as fotos dos avaliadores.
+  function bonsHTML(d) {
+    const its = (d.estratificado && d.estratificado.itensBons) || [];
+    if (!its.length) return '';
+    const obsB = (d.observacoes || []).filter((o) => o.nota === 'B');
     const por = new Map(); its.forEach((it) => { if (!por.has(it.checklist)) por.set(it.checklist, []); por.get(it.checklist).push(it); });
+    const fotosDe = (o) => (o.fotos && o.fotos.length ? o.fotos : o.foto_id ? [{ id: o.foto_id, desc: '' }] : []).filter((x) => x && x.id);
+    const itemHTML = (x) => {
+      const obs = obsB.filter((o) => o.checklist === x.checklist && o.item === x.item);
+      return `<li class="bom-item"><div class="bom-cab"><b>${esc(x.item)}</b>${x.B > 1 ? ` <span class="badge nivel-b">×${x.B}</span>` : ''}
+          <span class="suave">${esc(listaBR(x.locais.map((l) => l.replace(/^Garagem [^·]*· /, ''))))}</span></div>
+        ${obs.map((o) => { const fs = fotosDe(o); fs.forEach((f, i) => state.legendas.set(f.id, `${o.item} · ${o.coluna}${f.desc ? ' — ' + f.desc : ''}`));
+          return `<div class="bom-obs">${fs.length ? `<div class="bom-fotos">${fs.slice(0, 3).map((f) => `<div class="foto-lazy" data-foto="${esc(f.id)}" title="${esc(f.desc || '')}"><span>foto</span></div>`).join('')}${fs.length > 3 ? `<button class="link mais" data-fotos-obs="${esc(fs.map((f) => f.id).join(','))}" data-obs-local="${esc(o.item + ' · ' + o.coluna)}">+${fs.length - 3}</button>` : ''}</div>` : ''}
+            <div class="bom-txt">${o.justificativa ? `<p>“${esc(o.justificativa)}”</p>` : ''}${fs.some((f) => f.desc) ? `<ol class="fotos-desc">${fs.map((f) => `<li>${esc(f.desc || 'sem descrição')}</li>`).join('')}</ol>` : ''}
+              <small class="suave">${esc(o.coluna)}${o.data_inspecao ? ' · ' + fmtData(o.data_inspecao) : ''}</small>${o.avaliacao_id ? ` <button class="link" data-detalhe="${esc(o.avaliacao_id)}">Ver avaliação</button>` : ''}</div></div>`; }).join('')}
+        ${!obs.length && x.motivos[0] ? `<small class="suave">“${esc(x.motivos[0])}”</small>` : ''}</li>`;
+    };
     return `<h2 class="titulo-sec">${ic('eye')}Atenção: itens com nota Bom</h2>
-      <p class="suave" style="margin-top:-.4rem">Não chegaram ao Ótimo e podem cair para Regular ou Insatisfatório. Entram na sugestão do plano de ação e na apresentação.</p>
+      <p class="suave" style="margin-top:-.4rem">Não chegaram ao Ótimo e podem cair para Regular ou Insatisfatório. Com os comentários e as fotos dos avaliadores. Entram na sugestão do plano de ação e na apresentação.</p>
       <div class="bons-grid">${[...por.entries()].map(([k, l]) => `<article class="card bons-card"><h4>${esc(nomeCk(k))} <span class="badge nivel-b">${l.reduce((t, x) => t + x.B, 0)} Bom</span></h4>
-        <ul>${l.map((x) => `<li><b>${esc(x.item)}</b>${x.B > 1 ? ` <span class="badge nivel-b">×${x.B}</span>` : ''} <span class="suave">${esc(listaBR(x.locais))}</span>${x.motivos[0] ? `<br><small>“${esc(x.motivos[0])}”</small>` : ''}</li>`).join('')}</ul></article>`).join('')}</div>`;
+        <ul class="bons-lista">${l.map(itemHTML).join('')}</ul></article>`).join('')}</div>`;
   }
   function criticosHTML(its, titulo) {
     if (!its || !its.length) return '';
@@ -2469,6 +2495,10 @@ window.CHECKLISTS = {
   }
 
   // Qualidade: gera o rascunho → ajusta no Drive → publica a versão oficial (é a que os gestores baixam)
+  const temaApres = () => { try { return localStorage.getItem('ck_tema_apres') === 'claro' ? 'claro' : 'escuro'; } catch (e) { return 'escuro'; } };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-tema-apres]'); if (!b) return;
+    try { localStorage.setItem('ck_tema_apres', b.dataset.temaApres); } catch (x) {}
+    $$('[data-tema-apres]').forEach((x) => x.classList.toggle('ativo', x === b)); });
   function barraApresentacaoQualidade(d) {
     const a = d.apresentacao, of = a && a.oficial;
     const etapas = `<ol class="etapas-apres"><li class="${a ? 'feito' : 'atual'}">${ic('presentation')}<span>Gerar</span></li><li class="${a ? (of && of.igualRascunho ? 'feito' : 'atual') : ''}">${ic('pen-line')}<span>Ajustar no Drive</span></li><li class="${of && of.igualRascunho ? 'feito' : a ? 'atual' : ''}">${ic('send')}<span>Publicar para gestores</span></li></ol>`;
@@ -2478,7 +2508,8 @@ window.CHECKLISTS = {
       : `Rascunho gerado em ${fmtData(a.atualizado_em)}${a.por ? ' por ' + esc(a.por) : ''}. Abra no Drive, ajuste o que precisar e publique para os gestores.`;
     return `<div class="barra-planilha apresentacao"><span class="barra-ic">${ic('presentation')}</span><div><strong>Apresentação do semestre</strong>
         <span class="suave">${status}</span>${etapas}</div>
-      <div class="acoes-inline"><button class="btn ${a ? 'sec' : 'primario'}" data-acao="gerarApresentacao">${ic('presentation')} ${a ? 'Gerar de novo' : 'Gerar apresentação'}</button>
+      <div class="acoes-inline"><div class="seg-abas tema-apres" role="group" aria-label="Tema da apresentação">${[['escuro', 'Escura'], ['claro', 'Clara']].map(([v, n]) => `<button type="button" class="${temaApres() === v ? 'ativo' : ''}" data-tema-apres="${v}">${n}</button>`).join('')}</div>
+        <button class="btn ${a ? 'sec' : 'primario'}" data-acao="gerarApresentacao">${ic('presentation')} ${a ? 'Gerar de novo' : 'Gerar apresentação'}</button>
         ${a ? `<a class="btn sec" href="${esc(a.url)}" target="_blank" rel="noopener">${ic('external-link')} Abrir no Drive</a>` : ''}
         ${a && !(of && of.igualRascunho) ? `<button class="btn primario" data-acao="publicarApresentacao">${ic('send')} Publicar para gestores</button>` : ''}
         ${of ? `<button class="btn sec" data-acao="baixarOficial">${ic('download')} Baixar oficial</button>` : ''}</div></div>`;
@@ -2661,11 +2692,11 @@ window.CHECKLISTS = {
         ${cardSimples('Uniforme e higiene pessoal', r.uniforme, 'uniforme')}${cardSimples('Uso de EPIs', r.epi, 'epi')}</section>
       ${estratificadoHTML(d)}
       ${criticosHTML(d.estratificado && d.estratificado.itensCriticos)}
-      ${bonsHTML(d.estratificado && d.estratificado.itensBons)}
+      ${bonsHTML(d)}
       ${resolvidosHTML(d.recorrentes)}
       ${observacoesHTML(d)}
       ${planoHTML(d)}
-      ${(() => { const outros = d.observacoes.filter((o) => o.nota !== 'R' && o.nota !== 'I'); return outros.length ? `<details class="mapa bloco" style="margin-top:1.5rem"><summary>Outros comentários dos avaliadores (${outros.length})</summary><div style="margin-top:1rem">${listaObservacoes(outros, false)}</div></details>` : ''; })()}`}
+      ${(() => { const outros = d.observacoes.filter((o) => o.nota !== 'R' && o.nota !== 'I' && !(o.nota === 'B' && ((d.estratificado && d.estratificado.itensBons) || []).some((x) => x.checklist === o.checklist && x.item === o.item))); return outros.length ? `<details class="mapa bloco" style="margin-top:1.5rem"><summary>Outros comentários dos avaliadores (${outros.length})</summary><div style="margin-top:1rem">${listaObservacoes(outros, false)}</div></details>` : ''; })()}`}
       <h2 class="titulo-sec">${ic('history')}Acumulado</h2>
       <section class="bloco">${tabelaAcumulado(d)}<div class="grafico-linha"><canvas id="gAcum"></canvas></div></section>`;
     ORDEM_CK.forEach((k) => { const c = r.checklists[k]; if (c.total) state.charts.push(donut($('#g-' + k), c.contagem)); });
@@ -2964,7 +2995,7 @@ window.CHECKLISTS = {
   const nf = (n, d = 2) => (n === null || n === undefined || isNaN(n)) ? '—' : Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const listaBR = (arr) => arr.length <= 1 ? (arr[0] || '') : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1];
 
-  async function montarPptx(d) {
+  async function montarPptx(d, tema) {
     const C = { esc: '023D3A', verde: '007A6E', teal: '00A19B', aqua: '1CCFC9', menta: 'D6F0ED', claro: 'F2FAFA', cinza: '5E7D7A', branco: 'FFFFFF', verm: 'E6062E', tinta: '12232A' };
     const CN = { O: '007A6E', B: '3FB8AE', R: 'E39A1E', I: 'D7263D' };
     const FT = 'Segoe UI', FB = 'Segoe UI Semibold';
@@ -2973,13 +3004,50 @@ window.CHECKLISTS = {
     const locais = [f.garagem].concat(ro.pontos || []).filter(Boolean);
     const geradaEm = new Date().toLocaleDateString('pt-BR'), geradaPor = (state.sessao && state.sessao.nome) || 'Qualidade';
     const pptx = new window.PptxGenJS();
+    /* Tema claro: os slides de fundo verde-escuro viram bege off-white, com texto verde-escuro; painéis, faixas e
+       destaques continuam no verde institucional (texto branco). Cada texto é ajustado conforme o que está atrás dele. */
+    const CLARO = tema === 'claro', BEGE = 'F7F2E8';
+    if (CLARO) {
+      const corDe = (c) => String(c || '').toUpperCase().replace('#', '');
+      const ESCUROS = new Set(['023D3A', '007A6E', '00A19B', '0B3B3C', '12232A', 'D7263D', 'E39A1E', '3FB8AE', '5E7D7A', 'E6062E']);
+      const TROCA = { FFFFFF: '023D3A', E3F6F3: '2C5450', BFEDE8: '2C6B65', D6F0ED: '2C6B65', D9F3EF: '2C5450', '1CCFC9': '007A6E', FFB3BC: 'C8102E', FFD58A: '9A5B00', F2FAFA: '2C5450', C8E0DD: '2C6B65' };
+      const troca = (c) => TROCA[corDe(c)] || c;
+      const novoSlide = pptx.addSlide.bind(pptx);
+      pptx.addSlide = (...a) => {
+        const sl = novoSlide(...a), zonas = []; let bege = false;
+        const escuroEm = (x, y) => { for (let i = zonas.length - 1; i >= 0; i--) { const z = zonas[i]; if (x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h) return z.escuro; } return false; };
+        const naZonaEscura = (o) => !bege || escuroEm((+o.x || 0) + (+o.w || 0) / 2, (+o.y || 0) + Math.min(+o.h || 0, 0.6) / 2);
+        return new Proxy(sl, {
+          set(t, k, v) { if (k === 'background' && v && corDe(v.color) === '023D3A') { bege = true; v = { color: BEGE }; } t[k] = v; return true; },
+          get(t, k) {
+            if (k === '__bege') return bege; if (k === '__escuroEm') return escuroEm;
+            const fn = t[k]; if (typeof fn !== 'function') return fn;
+            if (k === 'addShape') return (tp, o) => { if (bege && o && o.fill && (o.fill.transparency || 0) < 50) zonas.push({ x: +o.x, y: +o.y, w: +o.w, h: +o.h, escuro: ESCUROS.has(corDe(o.fill.color)) }); return fn.call(t, tp, o); };
+            if (k === 'addImage') return (o) => { if (bege && o && o.w > 1) zonas.push({ x: +o.x, y: +o.y, w: +o.w, h: +o.h, escuro: true }); return fn.call(t, o); };
+            if (k === 'addText') return (tx, o) => {
+              o = o || {}; if (naZonaEscura(o)) return fn.call(t, tx, o);
+              const o2 = Object.assign({}, o, { color: troca(o.color || 'FFFFFF') });
+              const tx2 = Array.isArray(tx) ? tx.map((p) => (p && p.options && p.options.color ? Object.assign({}, p, { options: Object.assign({}, p.options, { color: troca(p.options.color) }) }) : p)) : tx;
+              return fn.call(t, tx2, o2);
+            };
+            if (k === 'addChart') return (tp, dados, o) => {
+              if (bege && o && !naZonaEscura(o)) { o = Object.assign({}, o);
+                ['catAxisLabelColor', 'valAxisLabelColor', 'dataLabelColor', 'legendColor', 'titleColor'].forEach((c) => { if (o[c]) o[c] = troca(o[c]); });
+                if (o.dataBorder && corDe(o.dataBorder.color) === '023D3A') o.dataBorder = Object.assign({}, o.dataBorder, { color: BEGE });
+                if (o.valGridLine && o.valGridLine.color) o.valGridLine = Object.assign({}, o.valGridLine, { color: 'D9CFBD' }); }
+              return fn.call(t, tp, dados, o);
+            };
+            return fn.bind(t);
+          } });
+      };
+    }
     pptx.layout = 'LAYOUT_WIDE'; pptx.author = 'Qualidade · Univale'; pptx.company = 'Univale'; pptx.title = `Avaliação de Limpeza ${f.nome} ${sem}`;
     const W = 13.333, H = 7.5;
     const S = pptx.ShapeType;
     const bola = (sl, x, y, dd, cor, tr) => sl.addShape(S.ellipse, { x, y, w: dd, h: dd, fill: { color: cor, transparency: tr }, line: { color: cor, transparency: 100 } });
     const ret = (sl, x, y, w, h, cor, extra) => sl.addShape(S.rect, Object.assign({ x, y, w, h, fill: { color: cor }, line: { color: cor, transparency: 100 } }, extra || {}));
     const txt = (sl, t, o) => sl.addText(t, Object.assign({ fontFace: FT, color: C.branco, margin: 0, valign: 'top' }, o));
-    const logo = (sl, branca, x = W - 1.75, y = H - 0.62, w = 1.35) => { const src = branca ? LOGO_BRANCA : LOGO_COR; if (src) sl.addImage({ data: src, x, y, w, h: w * (branca ? 118 / 310 : 140 / 360) }); };
+    const logo = (sl, branca, x = W - 1.75, y = H - 0.62, w = 1.35) => { if (branca && sl.__bege && !sl.__escuroEm(x + w / 2, y + 0.2)) branca = false; const src = branca ? LOGO_BRANCA : LOGO_COR; if (src) sl.addImage({ data: src, x, y, w, h: w * (branca ? 118 / 310 : 140 / 360) }); };
     const titulo2 = (sl, a, b, x, y, w, corB) => txt(sl, [{ text: a, options: { fontSize: 34, color: C.branco, breakLine: true } }, { text: b, options: { fontSize: 30, bold: true, color: corB || C.esc } }], { x, y, w, h: 1.6 });
 
     // fotos da apresentação da Qualidade (ônibus e frota), guardadas no servidor
@@ -3024,17 +3092,20 @@ window.CHECKLISTS = {
     sl = pptx.addSlide(); sl.background = { color: C.teal }; fundoFoto(sl, fundoLeve, C.teal, 14);
     bola(sl, -1.4, -1.4, 4.4, C.esc, 80); bola(sl, 10.4, 4.4, 4.2, C.aqua, 70);
     const quem = (ro.avaliadores && ro.avaliadores.length ? ro.avaliadores : ro.enviaram) || [];
-    const bloco = (x, y, rot, val, sub) => {
-      sl.addShape(S.roundRect, { x, y, w: 5.85, h: 2.75, rectRadius: 0.2, fill: { color: C.branco, transparency: 88 }, line: { color: C.branco, transparency: 70, width: 1 } });
-      bola(sl, x + 0.4, y + 0.42, 0.22, C.aqua, 0);
-      txt(sl, rot, { x: x + 0.8, y: y + 0.3, w: 4.8, h: 0.55, fontSize: 28, bold: true, fontFace: FB });
-      txt(sl, val, { x: x + 0.4, y: y + 1.0, w: 5.15, h: 1.05, fontSize: 21, valign: 'middle' });
-      if (sub) txt(sl, sub, { x: x + 0.4, y: y + 2.12, w: 5.15, h: 0.45, fontSize: 13, color: C.esc, bold: true });
+    // três quadros lado a lado: quem avaliou, onde e quando (o resultado vem mais à frente)
+    const bloco = (x, rot, val, sub) => {
+      const y = 1.0, w = 3.78, h = 5.3;
+      sl.addShape(S.roundRect, { x, y, w, h, rectRadius: 0.22, fill: { color: C.branco, transparency: 88 }, line: { color: C.branco, transparency: 70, width: 1 } });
+      bola(sl, x + 0.4, y + 0.5, 0.24, C.aqua, 0);
+      txt(sl, rot, { x: x + 0.82, y: y + 0.34, w: w - 1.0, h: 0.6, fontSize: 26, bold: true, fontFace: FB, fit: 'shrink' });
+      sl.addShape(S.line, { x: x + 0.4, y: y + 1.15, w: w - 0.8, h: 0, line: { color: C.branco, transparency: 60, width: 1 } });
+      txt(sl, val, { x: x + 0.4, y: y + 1.4, w: w - 0.8, h: 2.5, fontSize: 20, valign: 'top', fit: 'shrink' });
+      if (sub) txt(sl, sub, { x: x + 0.4, y: y + h - 1.15, w: w - 0.8, h: 0.85, fontSize: 13, color: C.esc, bold: true, valign: 'bottom', fit: 'shrink' });
     };
-    bloco(0.7, 0.75, quem.length > 1 ? 'Avaliadores' : 'Avaliador', listaBR(quem) || '—', ro.checklists ? `${ro.checklists} checklist(s) enviado(s)` : '');
-    bloco(6.78, 0.75, 'Local', listaBR(locais), (ro.pontos || []).length ? `${ro.pontos.length} ponto(s) de apoio nesta rodada` : 'Somente a garagem nesta rodada');
-    bloco(0.7, 3.8, 'Inspeção', ro.datas && ro.datas.length ? ro.datas.map(fmtData).join(', ') : '—', ro.prazo ? `Escala liberada em ${fmtData(ro.liberacao)} · prazo ${fmtData(ro.prazo)}` : '');
-    bloco(6.78, 3.8, 'Resultado', `Nota final ${nf(r.final)}`, ro.liberado ? `Validado pela Qualidade em ${fmtData(ro.liberado_em)}` : 'Aguardando validação da Qualidade');
+    const g3 = 0.42, x0 = (W - (3 * 3.78 + 2 * g3)) / 2;
+    bloco(x0, quem.length > 1 ? 'Avaliadores' : 'Avaliador', listaBR(quem) || '—', ro.checklists ? `${ro.checklists} checklist(s) enviado(s)` : '');
+    bloco(x0 + 3.78 + g3, 'Local', listaBR(locais), (ro.pontos || []).length ? `${ro.pontos.length} ponto(s) de apoio nesta rodada` : 'Somente a garagem nesta rodada');
+    bloco(x0 + 2 * (3.78 + g3), 'Inspeção', ro.datas && ro.datas.length ? ro.datas.map(fmtData).join(', ') : '—', ro.prazo ? `Escala liberada em ${fmtData(ro.liberacao)} · prazo ${fmtData(ro.prazo)}` : '');
     logo(sl, true);
 
     /* 3. Um slide por checklist, com rosca e cartões */
@@ -3051,23 +3122,26 @@ window.CHECKLISTS = {
       const c = r.checklists[k]; if (!c.total) return;
       const ts = TIT[k], veics = est.veiculos.filter((v) => v.checklist === k), ehVeic = CHECKLISTS[k].tipo === 'veiculo';
       sl = pptx.addSlide(); sl.background = { color: C.esc };
-      ret(sl, 0, 0, 5.75, H, C.verde); bola(sl, 10.9, -0.9, 3.2, C.aqua, 88);
-      txt(sl, [{ text: ts[0], options: { fontSize: 32, breakLine: true } }].concat(ts[1] ? [{ text: ts[1], options: { fontSize: 30, bold: true, color: C.esc, breakLine: true } }] : [])
-        .concat([{ text: listaBR(locaisCk(k)) || f.nome, options: { fontSize: 18, bold: true, color: C.esc } }]), { x: 0.55, y: 0.45, w: 5, h: 1.8 });
+      ret(sl, 0, 0, 5.75, H, C.verde); bola(sl, 12.25, -1.25, 2.5, C.aqua, 88); // círculo no canto, sem tocar a rosca
+      txt(sl, [{ text: ts[0], options: { fontSize: 30, breakLine: true } }].concat(ts[1] ? [{ text: ts[1], options: { fontSize: 28, bold: true, color: C.esc, breakLine: true } }] : []),
+        { x: 0.55, y: 0.4, w: 5, h: ts[1] ? 1.15 : 0.6, fit: 'shrink' });
+      txt(sl, listaBR(locaisCk(k)) || f.nome, { x: 0.55, y: ts[1] ? 1.62 : 1.1, w: 5, h: 0.4, fontSize: 17, bold: true, color: C.esc, fit: 'shrink' });
       const nsCk = ['O', 'B', 'R', 'I'].filter((n) => c.contagem[n]);
+      // as faixas das notas ocupam o espaço entre o título e o rodapé, sem encostar no número de itens
+      const yIni = 2.3, yFim = 6.1, passo = Math.min(1.12, (yFim - yIni) / Math.max(nsCk.length, 1)), hC = passo - 0.12;
       nsCk.forEach((n, i) => {
-        const y = 2.4 + i * 1.12;
-        sl.addShape(S.roundRect, { x: 0.55, y, w: 4.75, h: 0.98, rectRadius: 0.12, fill: { color: C.menta }, line: { color: C.menta } });
-        bola(sl, 0.78, y + 0.18, 0.24, CN[n], 0);
-        txt(sl, NOMES[n], { x: 1.12, y: y + 0.13, w: 3, h: 0.3, fontSize: 12, color: C.cinza });
-        txt(sl, `${nf(c.contagem[n] / c.total * 100, 1)}%`, { x: 0.78, y: y + 0.42, w: 2.6, h: 0.5, fontSize: 26, bold: true, color: C.esc, fontFace: FB });
-        txt(sl, `${c.contagem[n]} itens`, { x: 3.5, y: y + 0.52, w: 1.6, h: 0.34, fontSize: 12, color: C.cinza, align: 'right' });
+        const y = yIni + i * passo;
+        sl.addShape(S.roundRect, { x: 0.55, y, w: 4.75, h: hC, rectRadius: 0.12, fill: { color: C.menta }, line: { color: C.menta } });
+        bola(sl, 0.78, y + hC * 0.18, 0.22, CN[n], 0);
+        txt(sl, NOMES[n], { x: 1.1, y: y + hC * 0.12, w: 3, h: 0.28, fontSize: 11.5, color: C.cinza });
+        txt(sl, `${nf(c.contagem[n] / c.total * 100, 1)}%`, { x: 0.78, y: y + hC * 0.42, w: 2.6, h: hC * 0.52, fontSize: hC < 0.85 ? 22 : 26, bold: true, color: C.esc, fontFace: FB, valign: 'middle' });
+        txt(sl, `${c.contagem[n]} ${c.contagem[n] === 1 ? 'item' : 'itens'}`, { x: 3.4, y: y + hC * 0.5, w: 1.7, h: 0.32, fontSize: 12, color: C.cinza, align: 'right' });
       });
       const locaisDoCk = est.locais.filter((l) => l.checklists[k]);
       if (locaisDoCk.length > 1 && nsCk.length <= 2) { // aproveita o espaço do painel com a nota de cada local
-        const y0 = 2.4 + nsCk.length * 1.12 + 0.1;
+        const y0 = yIni + nsCk.length * passo + 0.1;
         txt(sl, 'Nota por local', { x: 0.55, y: y0, w: 4.75, h: 0.3, fontSize: 12, bold: true, color: C.esc });
-        locaisDoCk.slice(0, 4).forEach((l, i) => {
+        locaisDoCk.slice(0, Math.max(1, Math.floor((6.15 - (y0 + 0.36)) / 0.4))).forEach((l, i) => { // só as linhas que cabem acima do rodapé
           const yy = y0 + 0.36 + i * 0.4, nota = l.checklists[k].nota;
           txt(sl, l.local.replace(/^Garagem /, ''), { x: 0.55, y: yy, w: 2.3, h: 0.3, fontSize: 11.5 });
           sl.addShape(S.roundRect, { x: 2.85, y: yy + 0.07, w: 1.6, h: 0.17, rectRadius: 0.08, fill: { color: C.esc, transparency: 60 }, line: { color: C.esc, transparency: 100 } });
@@ -3328,7 +3402,7 @@ window.CHECKLISTS = {
     try {
       await carregarScript(['https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js', 'https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js', 'https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js']);
       carregando('Preparando as fotos…');
-      const pptx = await montarPptx(d);
+      const pptx = await montarPptx(d, temaApres());
       carregando('Guardando a apresentação no Drive (pode levar alguns segundos)…');
       const base64 = await pptx.write({ outputType: 'base64' });
       let salvo = null;
