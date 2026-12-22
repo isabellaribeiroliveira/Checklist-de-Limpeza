@@ -1508,16 +1508,17 @@ summary:hover { color: var(--petroleo-txt); }
 .st-ok { color: var(--verde-marca); } .st-pend { color: #B06A00; }
 /* ícone da marca centralizado na barra lateral fechada */
 @media (min-width: 1100px) { .topo .marca-ic { margin-left: 7px; transition: margin .22s; } .topo:hover .marca-ic, .topo:focus-within .marca-ic { margin-left: 0; } }
+.pv-andando { color: var(--tinta-2); } .pv-andando .ic { color: #B06A00 !important; }
 </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 74)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 79)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwZQ9O6ZFV4blN1_zZNJ1UyAU9IeMeoL6bZrLm5ruT-wjPH8eaZFb09sC8bgEF5BZY/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1533,12 +1534,12 @@ summary:hover { color: var(--petroleo-txt); }
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 5132, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 5187, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>74</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>79</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1687,7 +1688,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '74';
+  const VERSAO_SITE = '79';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1783,7 +1784,7 @@ window.CHECKLISTS = {
   function salvarSessao(s) { state.sessao = s; try { s ? localStorage.setItem('ck_sessao', JSON.stringify(s)) : localStorage.removeItem('ck_sessao'); } catch (e) {} }
 
   /* ---------- API ---------- */
-  const VERSAO_API_MIN = 60; // versão do Code.gs que este site espera
+  const VERSAO_API_MIN = 61; // versão do Code.gs que este site espera
   let avisouVersao = false;
   function avisoVersao() {
     if (avisouVersao || !ehQualidade()) return; // só a Qualidade, que publica o script, recebe o aviso
@@ -2758,7 +2759,7 @@ window.CHECKLISTS = {
       </section>
       <h2 class="titulo-sec">${ic('table')}Comparação entre filiais</h2>
       <div class="rolagem"><table class="tab-lista tab-filiais"><thead><tr><th>Filial</th><th>Locais vistos na rodada</th>${ORDEM_CK.map((k) => `<th class="num">${esc(CHECKLISTS[k].titulo)}</th>`).join('')}<th class="num">Uniforme</th><th class="num">EPI</th><th class="num">Nota final</th><th></th></tr></thead><tbody>
-        ${d.porFilial.map((f) => `<tr class="${f.envios || f.historico ? '' : 'apagado'}"><td><strong>${esc(f.nome)}</strong><small>${f.aguardando ? 'resultado em análise' : f.envios && ehQualidade() && !f.historico ? `${f.envios} envio(s) · <b class="${f.liberado ? 'st-ok' : 'st-pend'}">${f.liberado ? 'validado' : 'a validar'}</b>` : f.envios ? f.envios + ' envio(s)' : f.historico ? 'histórico' : 'sem envios'}${(f.avaliadores || []).length ? ' · ' + esc(f.avaliadores.join(', ')) : ''}</small></td>
+        ${d.porFilial.map((f) => `<tr class="${f.envios || f.historico ? '' : 'apagado'}"><td><strong>${esc(f.nome)}</strong><small>${f.aguardando ? 'resultado em análise' : f.envios && ehQualidade() && !f.historico ? `${f.envios} envio(s) · <b class="${f.liberado ? 'st-ok' : 'st-pend'}">${f.liberado ? 'validado' : f.aplicaveis && f.enviados_ck < f.aplicaveis ? `preenchendo ${f.enviados_ck}/${f.aplicaveis}` : 'a validar'}</b>` : f.envios ? f.envios + ' envio(s)' : f.historico ? 'histórico' : 'sem envios'}${(f.avaliadores || []).length ? ' · ' + esc(f.avaliadores.join(', ')) : ''}</small></td>
           <td><ul class="locais"><li class="garagem">${esc((f.garagem || '').replace(/^Garagem /, ''))}</li>${(f.pontos || []).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></td>
           ${ORDEM_CK.map((k) => `<td class="num">${fmt(f.checklists[k])}</td>`).join('')}<td class="num">${fmt(f.uniforme)}</td><td class="num">${fmt(f.epi)}</td>
           <td class="num"><b>${fmt(f.final)}</b>${deltaHTML(f.final, f.anterior, d.semestreAnterior)}</td><td><button class="btn sec pequeno" data-ver-filial="${esc(f.id)}">Detalhar</button></td></tr>`).join('')}
@@ -3030,14 +3031,19 @@ window.CHECKLISTS = {
   // Qualidade: filiais com checklists enviados e resultado ainda não validado, com atalho direto para conferir
   function paraValidarHTML(d) {
     if (!ehQualidade() || d.historico) return '';
-    const fs = (d.porFilial || []).filter((f) => f.envios && !f.historico), pend = fs.filter((f) => !f.liberado), ok = fs.filter((f) => f.liberado);
+    const fs = (d.porFilial || []).filter((f) => f.envios && !f.historico), ok = fs.filter((f) => f.liberado);
+    // só vai para validar quando o avaliador enviou todos os checklists da rodada (ex.: 4 de 4)
+    const completo = (f) => f.aplicaveis === undefined || f.enviados_ck >= f.aplicaveis;
+    const pend = fs.filter((f) => !f.liberado && completo(f)), andando = fs.filter((f) => !f.liberado && !completo(f));
     if (!fs.length) return '';
     return `<section class="para-validar bloco">
-      <div class="pv-cab"><h2>${ic('badge-check')}${pend.length ? `Para validar <span class="pv-n">${pend.length}</span>` : 'Tudo validado'}</h2>
+      <div class="pv-cab"><h2>${ic('badge-check')}${pend.length ? `Para validar <span class="pv-n">${pend.length}</span>` : andando.length ? 'Para validar' : 'Tudo validado'}</h2>
         <span class="suave">${ok.length} de ${fs.length} filial(is) com envios já validada(s) em ${esc(d.semestre)}</span></div>
       ${pend.length ? `<ul class="pv-lista">${pend.map((f) => `<li><button type="button" class="pv-item" data-ver-filial="${esc(f.id)}">
-          <span class="pv-nome"><strong>${esc(f.nome)}</strong><small>${f.envios} checklist(s) enviado(s)${(f.avaliadores || []).length ? ' · ' + esc(f.avaliadores.join(', ')) : ''}</small></span>
+          <span class="pv-nome"><strong>${esc(f.nome)}</strong><small>${f.aplicaveis ? `${f.enviados_ck} de ${f.aplicaveis} checklists enviados` : f.envios + ' checklist(s) enviado(s)'}${(f.avaliadores || []).length ? ' · ' + esc(f.avaliadores.join(', ')) : ''}</small></span>
           <span class="pv-acao">Conferir e validar ${ic('chevron-right')}</span></button></li>`).join('')}</ul>` : ''}
+      ${!pend.length && andando.length ? '<p class="suave" style="margin:.6rem 0 0">Nenhuma filial pronta para validar ainda.</p>' : ''}
+      ${andando.length ? `<p class="pv-ok pv-andando">${ic('clock')}Ainda preenchendo (aparecem aqui quando enviarem todos): ${andando.map((f) => `${esc(f.nome)} <b>${f.enviados_ck} de ${f.aplicaveis}</b>`).join(' · ')}</p>` : ''}
       ${ok.length ? `<p class="pv-ok">${ic('check')}Validadas: ${esc(ok.map((f) => f.nome).join(', '))}</p>` : ''}
     </section>`;
   }
@@ -3421,7 +3427,7 @@ window.CHECKLISTS = {
     const pptx = new window.PptxGenJS();
     /* Tema claro: os slides de fundo verde-escuro viram bege off-white, com texto verde-escuro; painéis, faixas e
        destaques continuam no verde institucional (texto branco). Cada texto é ajustado conforme o que está atrás dele. */
-    const CLARO = tema === 'claro', BEGE = 'F7F2E8';
+    const CLARO = tema === 'claro', BEGE = 'F2F6F4'; // off-white neutro, puxado de leve para o verde (sem amarelar)
     if (CLARO) {
       const corDe = (c) => String(c || '').toUpperCase().replace('#', '');
       const ESCUROS = new Set(['023D3A', '007A6E', '00A19B', '0B3B3C', '12232A', 'D7263D', 'E39A1E', '3FB8AE', '5E7D7A', 'E6062E']);
@@ -3464,28 +3470,35 @@ window.CHECKLISTS = {
     const txt = (sl, t, o) => sl.addText(t, Object.assign({ fontFace: FT, color: C.branco, margin: 0, valign: 'top' }, o));
     const logo = (sl, branca, x = W - 1.75, y = H - 0.62, w = 1.35) => { if (branca && sl.__bege && !sl.__escuroEm(x + w / 2, y + 0.2)) branca = false; const src = branca ? LOGO_BRANCA : LOGO_COR; if (src) sl.addImage({ data: src, x, y, w, h: w * (branca ? 118 / 310 : 140 / 360) }); };
     // trilha de navegação no alto à direita: em que parte da apresentação o slide está
-    const ETAPAS = ['Rodada', 'Checklists', 'Observações', 'Resultados', 'Plano'];
-    const trilha = (s2, etapa, y = 0.16) => {
+    const ETAPAS = ['Rodada', 'Checklists', 'Resultados', 'Plano']; // as observações vêm junto de cada checklist
+    const trilha = (s2, etapa, y = 0.16, claro) => {
       const wP = 1.06, g = 0.07, x0 = W - 0.4 - ETAPAS.length * wP - (ETAPAS.length - 1) * g;
       ETAPAS.forEach((e, i) => {
         const x = x0 + i * (wP + g), at = e === etapa;
-        if (at) s2.addShape(S.roundRect, { x, y, w: wP, h: 0.26, rectRadius: 0.13, fill: { color: s2.__bege ? C.verde : C.aqua }, line: { color: s2.__bege ? C.verde : C.aqua } });
+        if (at) s2.addShape(S.roundRect, { x, y, w: wP, h: 0.26, rectRadius: 0.13, fill: { color: s2.__bege || claro ? C.verde : C.aqua }, line: { color: s2.__bege || claro ? C.verde : C.aqua } });
+        else if (claro) s2.addShape(S.roundRect, { x, y, w: wP, h: 0.26, rectRadius: 0.13, fill: { color: C.branco }, line: { color: 'CFE3DF', width: 0.75 } });
         else vidro(s2, x, y, wP, 0.26, 0.13);
-        txt(s2, `${i + 1}  ${e}`, { x, y, w: wP, h: 0.26, fontSize: 8, bold: at, align: 'center', valign: 'middle', color: at ? (s2.__bege ? C.branco : C.esc) : C.menta });
+        txt(s2, `${i + 1}  ${e}`, { x, y, w: wP, h: 0.26, fontSize: 8, bold: at, align: 'center', valign: 'middle', color: at ? (s2.__bege || claro ? C.branco : C.esc) : claro ? C.cinza : C.menta });
       });
     };
     // "vidro": no tema escuro um cartão translúcido; no claro um cartão branco com borda areia
     const vidro = (s2, x, y, w, h, raio = 0.14) => s2.__bege && !s2.__escuroEm(x + w / 2, y + h / 2)
-      ? s2.addShape(S.roundRect, { x, y, w, h, rectRadius: raio, fill: { color: 'FFFDF8' }, line: { color: 'DCCFB8', width: 0.75 } })
+      ? s2.addShape(S.roundRect, { x, y, w, h, rectRadius: raio, fill: { color: 'FFFFFF' }, line: { color: 'D3E3DF', width: 0.75 } })
       : s2.addShape(S.roundRect, { x, y, w, h, rectRadius: raio, fill: { color: C.branco, transparency: 90 }, line: { color: C.menta, transparency: 62, width: 0.75 } });
     // cartão claro com sombra atrás de tabelas e blocos
-    const cartao = (s2, x, y, w, h, cor = C.branco) => s2.addShape(S.roundRect, { x, y, w, h, rectRadius: 0.16, fill: { color: cor }, line: { color: 'D8E8E5', width: 0.75 },
+    // cores dos slides de conteúdo: no tema escuro, fundo verde-escuro com cartões um tom acima; no claro, off-white com cartões brancos
+    const T = CLARO
+      ? { bg: BEGE, card: 'FFFFFF', cardLinha: 'D6E6E2', txt: '12232A', tit: '023D3A', sub: '007A6E', rot: '5E7D7A', linha: 'DCEAE7', zebra: 'F6FAF9', grupo: 'EAF5F3', cab: '023D3A', deco: 'D6F0ED', decoT: 40,
+          ok: '007A6E', atn: '9A6A00', ruim: 'C8102E', vazio: 'F6FAF9', vazioLinha: 'B9CFCB', vazioTxt: '8AA5A1', escuroSerie: '023D3A', destaque: '00A19B' }
+      : { bg: '023D3A', card: '0A4B47', cardLinha: '17625C', txt: 'E3F6F3', tit: 'FFFFFF', sub: '1CCFC9', rot: '9FD9D3', linha: '1D605A', zebra: '0D524D', grupo: '0F5A54', cab: '00A19B', deco: '00A19B', decoT: 82,
+          ok: '4FD8C6', atn: 'F5B942', ruim: 'FF7A8A', vazio: '0D524D', vazioLinha: '3C8A83', vazioTxt: '8FC9C2', escuroSerie: 'E3F6F3', destaque: '00A19B' };
+    const cartao = (s2, x, y, w, h, cor = T.card) => s2.addShape(S.roundRect, { x, y, w, h, rectRadius: 0.16, fill: { color: cor }, line: { color: T.cardLinha, width: 0.75 },
       shadow: { type: 'outer', blur: 8, offset: 2, angle: 90, color: '0B3B3C', opacity: 0.18 } });
-    const corNota = (n) => n === null || n === undefined || isNaN(n) ? C.cinza : n >= 95 ? '007A6E' : n >= 90 ? '9A6A00' : 'C8102E';
+    const corNota = (n) => n === null || n === undefined || isNaN(n) ? T.rot : n >= 95 ? T.ok : n >= 90 ? T.atn : T.ruim;
     const deltaTxt = (n, ant) => (ant === null || ant === undefined || n === null || n === undefined) ? '' : n - ant > 0.004 ? `▲ ${nf(n - ant)}` : n - ant < -0.004 ? `▼ ${nf(ant - n)}` : '= 0,00';
-    const corDelta = (t) => /^▲/.test(t) ? '007A6E' : /^▼/.test(t) ? 'C8102E' : C.cinza;
+    const corDelta = (t) => /^▲/.test(t) ? T.ok : /^▼/.test(t) ? T.ruim : T.rot;
     // linhas de tabela: só divisórias horizontais finas (fica com cara de relatório, não de planilha colada)
-    const BORDA = [{ type: 'none' }, { type: 'none' }, { pt: 0.6, color: 'DCEAE7' }, { type: 'none' }];
+    const BORDA = [{ type: 'none' }, { type: 'none' }, { pt: 0.6, color: T.linha }, { type: 'none' }];
     const titulo2 = (sl, a, b, x, y, w, corB) => txt(sl, [{ text: a, options: { fontSize: 34, color: C.branco, breakLine: true } }, { text: b, options: { fontSize: 30, bold: true, color: corB || C.esc } }], { x, y, w, h: 1.6 });
 
     // fotos da apresentação da Qualidade (ônibus e frota), guardadas no servidor
@@ -3501,14 +3514,13 @@ window.CHECKLISTS = {
     const reduzir = (src, larg, q) => new Promise((ok) => { if (!src) return ok(src); const im = new Image(); im.onload = () => { const k = Math.min(1, larg / im.width), cv = document.createElement('canvas');
       cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL('image/jpeg', q)); }; im.onerror = () => ok(src); im.src = src; });
     // recorta a foto no formato exato do espaço (corta as sobras do centro para fora), para nunca esticar nem achatar
-    const cortar = (src, w, h, larg = 1400, q = 0.8) => new Promise((ok) => { if (!src) return ok(src); const im = new Image();
+    /* fx: onde fica o centro do corte na horizontal (0 = esquerda, 1 = direita) */ const cortar = (src, w, h, larg = 1400, q = 0.8, fx = 0.5) => new Promise((ok) => { if (!src) return ok(src); const im = new Image();
       im.onload = () => { const ar = w / h, iar = im.width / im.height; let sw = im.width, sh = im.height, sx = 0, sy = 0;
-        if (iar > ar) { sw = sh * ar; sx = (im.width - sw) / 2; } else { sh = sw / ar; sy = (im.height - sh) / 2; }
+        if (iar > ar) { sw = sh * ar; sx = (im.width - sw) * fx; } else { sh = sw / ar; sy = (im.height - sh) / 2; }
         const cv = document.createElement('canvas'); cv.width = Math.round(Math.min(larg, sw)); cv.height = Math.round(cv.width / ar);
         cv.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); ok(cv.toDataURL('image/jpeg', q)); };
       im.onerror = () => ok(src); im.src = src; });
     const fundoLeve = FOTO.onibus ? (state.fundoLeve || (state.fundoLeve = await cortar(FOTO.onibus, W, H, 960, 0.55))) : '';
-    const fotoSecao = (FOTO.frota || FOTO.onibus) ? (state.fotoSecao || (state.fotoSecao = await cortar(FOTO.frota || FOTO.onibus, W - 7.9, H, 900, 0.7))) : '';
     // fotos das evidências: busca várias ao mesmo tempo antes de montar os slides
     const obsRodada = d.observacoesRodada || [];
     const idsFotos = [...new Set((est.itensCriticos || []).flatMap((it) => it.fotos || []).concat(obsRodada.flatMap((o) => o.fotos))
@@ -3539,35 +3551,65 @@ window.CHECKLISTS = {
     txt(sl, `Gerada em ${geradaEm} por ${geradaPor}`, { x: 0.34, y: 6.85, w: 4.3, h: 0.3, fontSize: 8.5, color: C.menta });
     logo(sl, true, W - 1.75, H - 0.6, 1.35);
 
-    /* 2. Avaliador, locais e período */
-    sl = pptx.addSlide(); sl.background = { color: C.teal }; fundoFoto(sl, fundoLeve, C.teal, 14); trilha(sl, 'Rodada');
-    bola(sl, -1.4, -1.4, 4.4, C.esc, 80); bola(sl, 10.4, 4.4, 4.2, C.aqua, 70);
-    const quem = (ro.avaliadores && ro.avaliadores.length ? ro.avaliadores : ro.enviaram) || [];
-    // três quadros lado a lado: quem avaliou, onde e quando (o resultado vem mais à frente)
-    const bloco = (x, rot, val, sub) => {
-      const y = 1.0, w = 3.78, h = 5.3;
-      sl.addShape(S.roundRect, { x, y, w, h, rectRadius: 0.22, fill: { color: C.branco, transparency: CLARO ? 25 : 88 }, line: { color: CLARO ? 'B9D9D3' : C.branco, transparency: CLARO ? 0 : 70, width: 1 } });
-      bola(sl, x + 0.4, y + 0.5, 0.24, C.aqua, 0);
-      txt(sl, rot, { x: x + 0.82, y: y + 0.34, w: w - 1.0, h: 0.6, fontSize: 26, bold: true, fontFace: FB, fit: 'shrink' });
-      sl.addShape(S.line, { x: x + 0.4, y: y + 1.15, w: w - 0.8, h: 0, line: { color: CLARO ? 'B9D9D3' : C.branco, transparency: CLARO ? 0 : 60, width: 1 } });
-      txt(sl, val, { x: x + 0.4, y: y + 1.4, w: w - 0.8, h: 2.5, fontSize: 20, valign: 'top', fit: 'shrink' });
-      if (sub) txt(sl, sub, { x: x + 0.4, y: y + h - 1.15, w: w - 0.8, h: 0.85, fontSize: 13, color: C.esc, bold: true, valign: 'bottom', fit: 'shrink' });
+    /* Moldura comum dos slides de conteúdo (mesmo estilo do plano de ação): fundo claro, faixa verde à esquerda,
+       título no alto à esquerda, cartões brancos e rodapé com a data de geração */
+    const quadro = (titulo, sub, etapa) => {
+      const s2 = pptx.addSlide(); s2.__conteudo = true; s2.background = { color: CLARO ? BEGE : C.esc };
+      ret(s2, 0, 0, 0.16, H, CLARO ? C.verde : C.aqua); trilha(s2, etapa, 0.16, CLARO);
+      bola(s2, W - 2.2, H - 1.6, 3.2, T.deco, T.decoT);
+      txt(s2, [{ text: titulo, options: { fontSize: 28, fontFace: FB, color: T.tit, breakLine: true } }, { text: sub || '', options: { fontSize: 12.5, bold: true, color: T.sub } }],
+        { x: 0.7, y: 0.42, w: 7.3, h: 0.95, fit: 'shrink' });
+      txt(s2, `Gerada em ${geradaEm} por ${geradaPor}`, { x: 0.7, y: H - 0.5, w: 8, h: 0.3, fontSize: 9.5, color: T.rot });
+      logo(s2, !CLARO, W - 1.85, H - 0.6, 1.15);
+      return s2;
     };
-    const g3 = 0.42, x0 = (W - (3 * 3.78 + 2 * g3)) / 2;
-    bloco(x0, quem.length > 1 ? 'Avaliadores' : 'Avaliador', listaBR(quem) || '—', ro.checklists ? `${ro.checklists} checklist(s) enviado(s)` : '');
-    bloco(x0 + 3.78 + g3, 'Local', listaBR(locais), (ro.pontos || []).length ? `${ro.pontos.length} ponto(s) de apoio nesta rodada` : 'Somente a garagem nesta rodada');
-    bloco(x0 + 2 * (3.78 + g3), 'Inspeção', ro.datas && ro.datas.length ? ro.datas.map(fmtData).join(', ') : '—', ro.prazo ? `Escala liberada em ${fmtData(ro.liberacao)} · prazo ${fmtData(ro.prazo)}` : '');
-    logo(sl, true);
+    // rótulo pequeno em maiúsculas, como "RESPONSÁVEL" no plano
+    // no fundo escuro, as cores de destaque ficam um tom mais vivas para ler bem
+    const vivo = (cor) => CLARO ? cor : ({ D7263D: T.ruim, E39A1E: T.atn, '00A19B': '1CCFC9', '007A6E': T.sub })[cor] || cor;
+    const rotulo = (s2, t, x, y, w, cor) => txt(s2, t.toUpperCase(), { x, y, w, h: 0.26, fontSize: 9, bold: true, color: vivo(cor || T.rot), charSpacing: 1.5 });
+    // faixa colorida à esquerda de um cartão
+    const faixa = (s2, x, y, h, cor) => s2.addShape(S.rect, { x, y: y + 0.18, w: 0.08, h: h - 0.36, fill: { color: cor }, line: { color: cor } });
+
+    /* 2. Avaliador, locais e período */
+    sl = quadro('A rodada', `${f.nome} · ${semLongo}`, 'Rodada');
+    const quem = (ro.avaliadores && ro.avaliadores.length ? ro.avaliadores : ro.enviaram) || [];
+    // três cartões lado a lado: quem avaliou, onde e quando (o resultado vem mais à frente)
+    const bloco = (i, rot, val, sub, cor, linhas) => {
+      const w = (W - 1.4 - 2 * 0.3) / 3, x = 0.7 + i * (w + 0.3), y = 1.6, h = 5.1;
+      cartao(sl, x, y, w, h); faixa(sl, x, y, h, cor);
+      sl.addShape(S.ellipse, { x: x + 0.4, y: y + 0.4, w: 0.62, h: 0.62, fill: { color: cor }, line: { color: cor } });
+      txt(sl, String(i + 1).padStart(2, '0'), { x: x + 0.4, y: y + 0.4, w: 0.62, h: 0.62, fontSize: 15, bold: true, fontFace: FB, color: C.branco, align: 'center', valign: 'middle' });
+      rotulo(sl, rot, x + 1.2, y + 0.58, w - 1.4, cor);
+      txt(sl, val, { x: x + 0.4, y: y + 1.3, w: w - 0.8, h: 1.1, fontSize: 21, bold: true, color: T.tit, valign: 'top', fit: 'shrink' });
+      // detalhes em linhas, para o cartão não ficar vazio
+      (linhas || []).slice(0, 5).forEach((l, j) => { const yy = y + 2.5 + j * 0.42;
+        sl.addShape(S.ellipse, { x: x + 0.42, y: yy + 0.14, w: 0.1, h: 0.1, fill: { color: cor }, line: { color: cor } });
+        txt(sl, [{ text: l[0], options: { color: T.txt } }].concat(l[1] ? [{ text: '  ' + l[1], options: { color: T.rot } }] : []), { x: x + 0.62, y: yy, w: w - 1.0, h: 0.38, fontSize: 11.5, valign: 'middle', fit: 'shrink' });
+        if (j < Math.min(5, linhas.length) - 1) sl.addShape(S.line, { x: x + 0.42, y: yy + 0.4, w: w - 0.84, h: 0, line: { color: T.linha, width: 0.75 } }); });
+      sl.addShape(S.line, { x: x + 0.4, y: y + h - 1.05, w: w - 0.8, h: 0, line: { color: T.linha, width: 1 } });
+      if (sub) txt(sl, sub, { x: x + 0.4, y: y + h - 0.95, w: w - 0.8, h: 0.75, fontSize: 12, color: T.rot, valign: 'middle', fit: 'shrink' });
+    };
+    bloco(0, quem.length > 1 ? 'Avaliadores' : 'Avaliador', listaBR(quem) || '—', ro.checklists ? `${ro.checklists} checklist(s) enviado(s)` : '', C.teal,
+      ORDEM_CK.filter((k) => r.checklists[k].total).map((k) => [nomeCk(k), `${r.checklists[k].total} itens`]));
+    bloco(1, 'Locais', listaBR(locais.map((x) => x.replace(/^Garagem /, ''))), (ro.pontos || []).length ? `${ro.pontos.length} ponto(s) de apoio nesta rodada` : 'Somente a garagem nesta rodada', C.verde,
+      locais.map((l) => [l, l === f.garagem || /^Garagem /.test(l) ? 'garagem' : 'ponto de apoio']));
+    bloco(2, 'Inspeção', ro.datas && ro.datas.length ? ro.datas.map(fmtData).join(', ') : '—', `Filial ${f.nome} · ${semLongo}`, CLARO ? C.esc : C.aqua,
+      [ro.liberacao ? ['Escala liberada', fmtData(ro.liberacao)] : null, ro.prazo ? ['Prazo do avaliador', fmtData(ro.prazo)] : null, ro.datas && ro.datas.length ? ['Dias de inspeção', String(ro.datas.length)] : null,
+        ['Itens avaliados', String(ORDEM_CK.reduce((t, k) => t + (r.checklists[k].total || 0), 0))]].filter(Boolean));
 
     /* Aberturas de seção: número grande, título, resumo em números e a foto da frota ao lado */
     let nSecao = 0;
     const secao = (t, sub, chips, etapa) => {
       nSecao++;
       const s2 = pptx.addSlide(); s2.background = { color: C.esc };
-      if (fotoSecao) { s2.addImage({ data: fotoSecao, x: 7.9, y: 0, w: W - 7.9, h: H });
-        s2.addShape(S.rect, { x: 7.9, y: 0, w: W - 7.9, h: H, fill: { color: C.verde, transparency: 30 }, line: { color: C.verde, transparency: 100 } }); }
-      else ret(s2, 7.9, 0, W - 7.9, H, C.verde);
-      bola(s2, 6.4, -1.3, 3.4, C.aqua, 88); bola(s2, -1.1, 5.6, 2.8, C.aqua, 90);
+      // decoração de círculos no canto direito (sem foto)
+      bola(s2, W - 4.3, H - 3.9, 6.2, C.teal, CLARO ? 80 : 72);
+      bola(s2, W - 2.3, -1.2, 3.4, C.aqua, CLARO ? 86 : 84);
+      bola(s2, W - 6.1, H - 1.9, 1.5, C.aqua, CLARO ? 78 : 70);
+      s2.addShape(S.ellipse, { x: W - 5.6, y: H - 5.1, w: 3.6, h: 3.6, fill: { color: C.aqua, transparency: 100 }, line: { color: C.aqua, width: 1.5, transparency: CLARO ? 55 : 50 } });
+      s2.addShape(S.ellipse, { x: W - 3.05, y: 1.45, w: 0.32, h: 0.32, fill: { color: C.aqua, transparency: CLARO ? 40 : 30 }, line: { color: C.aqua, transparency: 100 } });
+      s2.addShape(S.ellipse, { x: W - 1.55, y: 3.05, w: 0.18, h: 0.18, fill: { color: C.verm, transparency: 15 }, line: { color: C.verm, transparency: 100 } });
+      bola(s2, -1.1, 5.6, 2.8, C.aqua, 90);
       txt(s2, String(nSecao).padStart(2, '0'), { x: 0.8, y: 1.15, w: 3.5, h: 1.7, fontSize: 110, bold: true, fontFace: FB, color: C.aqua });
       if (sub) txt(s2, sub.toUpperCase(), { x: 0.85, y: 2.95, w: 6.6, h: 0.35, fontSize: 12, bold: true, color: C.menta, charSpacing: 2 });
       txt(s2, t, { x: 0.8, y: 3.3, w: 6.9, h: 1.2, fontSize: 44, fontFace: FB, fit: 'shrink' });
@@ -3583,7 +3625,7 @@ window.CHECKLISTS = {
     const totais = ORDEM_CK.reduce((t, k) => { const c = r.checklists[k]; ['O', 'B', 'R', 'I'].forEach((n) => { t[n] += (c.contagem && c.contagem[n]) || 0; }); return t; }, { O: 0, B: 0, R: 0, I: 0 });
     const totalAval = totais.O + totais.B + totais.R + totais.I, positivoGeral = totalAval ? (totais.O + totais.B) / totalAval * 100 : null;
     const a = d.anterior;
-    secao('Checklists da rodada', 'Como cada área foi avaliada', [[String(ORDEM_CK.filter((k) => r.checklists[k].total).length), 'checklists avaliados'], [String(totalAval), 'itens avaliados'],
+    secao('Checklists da rodada', 'Como cada área foi avaliada e o que foi visto', [[String(ORDEM_CK.filter((k) => r.checklists[k].total).length), 'checklists avaliados'], [String(totalAval), 'itens avaliados'],
       [String(est.veiculos.filter((v) => CHECKLISTS[v.checklist] && CHECKLISTS[v.checklist].tipo === 'veiculo').length), 'veículos vistos']], 'Checklists');
 
     /* 3. Um slide por checklist, com rosca e cartões */
@@ -3592,59 +3634,42 @@ window.CHECKLISTS = {
     const slideRosca = (sl2, c, x, y, w) => {
       const ns = ['O', 'B', 'R', 'I'].filter((n) => c.contagem[n]);
       sl2.addChart(pptx.ChartType.doughnut, [{ name: 'Notas', labels: ns.map((n) => NOMES[n]), values: ns.map((n) => c.contagem[n]) }],
-        { x, y, w, h: w, holeSize: 64, chartColors: ns.map((n) => CN[n]), showLegend: false, showValue: false, showPercent: false, showTitle: false, dataBorder: { pt: 2.5, color: C.esc } });
-      txt(sl2, `${nf(c.positivo, c.positivo % 1 ? 1 : 0)}%`, { x, y: y + w / 2 - 0.6, w, h: 0.85, fontSize: 44, bold: true, align: 'center', fontFace: FB });
-      txt(sl2, 'positivo', { x, y: y + w / 2 + 0.25, w, h: 0.4, fontSize: 15, align: 'center', color: C.menta });
+        { x, y, w, h: w, holeSize: 72, chartColors: ns.map((n) => CN[n]), showLegend: false, showValue: false, showPercent: false, showTitle: false, dataBorder: { pt: 2, color: T.card } });
+      txt(sl2, `${nf(c.positivo, c.positivo % 1 ? 1 : 0)}%`, { x, y: y + w / 2 - 0.36, w, h: 0.5, fontSize: 20, bold: true, align: 'center', fontFace: FB, color: T.tit });
+      txt(sl2, 'Ótimo ou Bom', { x, y: y + w / 2 + 0.1, w, h: 0.26, fontSize: 9, align: 'center', color: T.rot });
     };
-    ORDEM_CK.forEach((k) => {
+    const slideChecklist = (k) => {
       const c = r.checklists[k]; if (!c.total) return;
-      const ts = TIT[k], veics = est.veiculos.filter((v) => v.checklist === k), ehVeic = CHECKLISTS[k].tipo === 'veiculo';
-      sl = pptx.addSlide(); sl.background = { color: C.esc };
-      ret(sl, 0, 0, 5.75, H, C.verde); bola(sl, 3.9, -1.3, 2.6, C.aqua, 90); trilha(sl, 'Checklists');
-      txt(sl, [{ text: ts[0], options: { fontSize: 30, breakLine: true } }].concat(ts[1] ? [{ text: ts[1], options: { fontSize: 28, bold: true, color: C.esc, breakLine: true } }] : []),
-        { x: 0.55, y: 0.4, w: 5, h: ts[1] ? 1.15 : 0.6, fit: 'shrink' });
-      txt(sl, listaBR(locaisCk(k)) || f.nome, { x: 0.55, y: ts[1] ? 1.62 : 1.1, w: 5, h: 0.4, fontSize: 17, bold: true, color: C.esc, fit: 'shrink' });
+      const veics = est.veiculos.filter((v) => v.checklist === k), ehVeic = CHECKLISTS[k].tipo === 'veiculo';
+      sl = quadro(nomeCk(k), listaBR(locaisCk(k)) || f.nome, 'Checklists');
+      // coluna da esquerda: distribuição das notas (rosca + linhas)
+      const xE = 0.7, wE = 4.1, yT = 1.6, hT = 5.15;
+      cartao(sl, xE, yT, wE, hT); rotulo(sl, 'Distribuição das notas', xE + 0.3, yT + 0.2, wE - 0.6);
+      slideRosca(sl, c, xE + (wE - 2.3) / 2, yT + 0.5, 2.3);
       const nsCk = ['O', 'B', 'R', 'I'].filter((n) => c.contagem[n]);
-      // as faixas das notas ocupam o espaço entre o título e o rodapé, sem encostar no número de itens
-      const yIni = 2.3, yFim = 6.22, passo = nsCk.length >= 3 ? (yFim - yIni) / nsCk.length : 1.12, hC = passo - 0.12;
       nsCk.forEach((n, i) => {
-        const y = yIni + i * passo;
-        sl.addShape(S.roundRect, { x: 0.55, y, w: 4.75, h: hC, rectRadius: 0.12, fill: { color: C.menta }, line: { color: C.menta } });
-        bola(sl, 0.78, y + hC * 0.18, 0.22, CN[n], 0);
-        txt(sl, NOMES[n], { x: 1.1, y: y + hC * 0.12, w: 3, h: 0.28, fontSize: 11.5, color: C.cinza });
-        txt(sl, `${nf(c.contagem[n] / c.total * 100, 1)}%`, { x: 0.78, y: y + hC * 0.42, w: 2.6, h: hC * 0.52, fontSize: hC < 0.85 ? 22 : 26, bold: true, color: C.esc, fontFace: FB, valign: 'middle' });
-        txt(sl, `${c.contagem[n]} ${c.contagem[n] === 1 ? 'item' : 'itens'}`, { x: 3.4, y: y + hC * 0.5, w: 1.7, h: 0.32, fontSize: 12, color: C.cinza, align: 'right' });
+        const y = yT + 3.0 + i * 0.5;
+        sl.addShape(S.ellipse, { x: xE + 0.35, y: y + 0.12, w: 0.17, h: 0.17, fill: { color: CN[n] }, line: { color: CN[n] } });
+        txt(sl, NOMES[n], { x: xE + 0.62, y, w: 1.7, h: 0.4, fontSize: 12, color: T.txt, valign: 'middle' });
+        txt(sl, `${nf(c.contagem[n] / c.total * 100, 1)}%`, { x: xE + 2.2, y, w: 0.95, h: 0.4, fontSize: 13, bold: true, color: T.tit, align: 'right', valign: 'middle' });
+        txt(sl, `${c.contagem[n]}`, { x: xE + 3.2, y, w: 0.6, h: 0.4, fontSize: 11, color: T.rot, align: 'right', valign: 'middle' });
+        if (i < nsCk.length - 1) sl.addShape(S.line, { x: xE + 0.35, y: y + 0.46, w: wE - 0.7, h: 0, line: { color: T.linha, width: 0.75 } });
       });
-      const locaisDoCk = est.locais.filter((l) => l.checklists[k]);
-      if (locaisDoCk.length > 1 && nsCk.length <= 2) { // aproveita o espaço do painel com a nota de cada local
-        const y0 = yIni + nsCk.length * passo + 0.1;
-        txt(sl, 'Nota por local', { x: 0.55, y: y0, w: 4.75, h: 0.3, fontSize: 12, bold: true, color: C.esc });
-        locaisDoCk.slice(0, Math.max(1, Math.floor((6.15 - (y0 + 0.36)) / 0.4))).forEach((l, i) => { // só as linhas que cabem acima do rodapé
-          const yy = y0 + 0.36 + i * 0.4, nota = l.checklists[k].nota;
-          txt(sl, l.local.replace(/^Garagem /, ''), { x: 0.55, y: yy, w: 2.3, h: 0.3, fontSize: 11.5 });
-          sl.addShape(S.roundRect, { x: 2.85, y: yy + 0.07, w: 1.6, h: 0.17, rectRadius: 0.08, fill: { color: C.esc, transparency: 60 }, line: { color: C.esc, transparency: 100 } });
-          sl.addShape(S.roundRect, { x: 2.85, y: yy + 0.07, w: Math.max(0.1, 1.6 * Math.max(0, (nota - 70) / 30)), h: 0.17, rectRadius: 0.08, fill: { color: C.aqua }, line: { color: C.aqua, transparency: 100 } });
-          txt(sl, nf(nota), { x: 4.5, y: yy, w: 0.8, h: 0.3, fontSize: 11.5, bold: true, align: 'right' });
-        });
-      }
-      const porUn = Math.round(c.total / Math.max(veics.length, 1));
-      txt(sl, String(porUn), { x: 0.55, y: 6.35, w: 1.0, h: 0.75, fontSize: 36, bold: true, color: C.aqua, fontFace: FB, valign: 'middle' });
-      txt(sl, `itens por\n${ehVeic ? 'carro' : 'local'}`, { x: 1.45, y: 6.4, w: 1.6, h: 0.65, fontSize: 11.5, color: C.menta, valign: 'middle' });
-      // rosca + três cartões de leitura rápida
-      slideRosca(sl, c, 6.05, 0.6, 4.15);
+      // à direita: três números, a leitura e de onde vieram as notas
+      const xD = 5.05, wD = W - 0.7 - xD, wK = (wD - 2 * 0.25) / 3;
       const antK = a && a.checklists ? a.checklists[k] : null, dK = deltaTxt(c.nota, antK);
       const critK = (est.itensCriticos || []).filter((it) => it.checklist === k), bonsK = (est.itensBons || []).filter((it) => it.checklist === k), nBons = bonsK.reduce((t, x) => t + x.B, 0);
       const cards = [
-        ['Nota do checklist', nf(c.nota), dK ? `${dK} vs ${a.semestre.replace(' Semestre/', 'º/').replace('ºº', 'º')}` : 'sem rodada anterior', dK ? corDelta(dK) : null],
-        ['Regular / Insatisf.', String(critK.length), critK.length ? (critK.length === 1 ? 'item a tratar' : 'itens a tratar') : 'nenhum item crítico', critK.length ? 'C8102E' : '007A6E'],
-        ['Notas Bom', String(nBons), nBons ? `em ${bonsK.length} ${bonsK.length === 1 ? 'item' : 'itens'} · atenção` : 'nenhuma nota Bom', nBons ? 'B07A00' : '007A6E']];
+        ['Nota do checklist', nf(c.nota), dK ? `${dK} vs ${a.semestre.replace(' Semestre/', 'º/').replace('ºº', 'º')}` : 'sem rodada anterior', null],
+        ['Regular / Insatisf.', String(critK.length), critK.length ? (critK.length === 1 ? 'item a tratar' : 'itens a tratar') : 'nenhum item crítico', critK.length ? 'D7263D' : C.verde],
+        ['Notas Bom', String(nBons), nBons ? `em ${bonsK.length} ${bonsK.length === 1 ? 'item' : 'itens'} · atenção` : 'nenhuma nota Bom', nBons ? 'E39A1E' : C.verde]];
       cards.forEach((cd, i) => {
-        const y = 0.6 + i * 1.42, x = 10.5;
-        if (i === 0) sl.addShape(S.roundRect, { x, y, w: 2.45, h: 1.28, rectRadius: 0.14, fill: { color: C.teal }, line: { color: C.teal } }); else vidro(sl, x, y, 2.45, 1.28);
-        if (cd[3] && i) sl.addShape(S.rect, { x, y: y + 0.22, w: 0.06, h: 0.84, fill: { color: cd[3] }, line: { color: cd[3] } });
-        txt(sl, cd[0], { x: x + 0.2, y: y + 0.08, w: 2.15, h: 0.28, fontSize: 10.5, bold: true, color: i ? C.menta : C.esc });
-        txt(sl, cd[1], { x: x + 0.2, y: y + 0.33, w: 2.15, h: 0.55, fontSize: 28, bold: true, fontFace: FB, color: C.branco });
-        txt(sl, cd[2], { x: x + 0.2, y: y + 0.88, w: 2.15, h: 0.3, fontSize: 9.5, color: i ? C.menta : C.branco, fit: 'shrink' });
+        const x = xD + i * (wK + 0.25), y = yT, h = 1.6;
+        if (i === 0) sl.addShape(S.roundRect, { x, y, w: wK, h, rectRadius: 0.16, fill: { color: C.teal }, line: { color: C.teal } });
+        else { cartao(sl, x, y, wK, h); faixa(sl, x, y, h, cd[3]); }
+        rotulo(sl, cd[0], x + 0.3, y + 0.18, wK - 0.5, i ? T.rot : C.esc);
+        txt(sl, cd[1], { x: x + 0.3, y: y + 0.45, w: wK - 0.5, h: 0.65, fontSize: 30, bold: true, fontFace: FB, color: i ? T.tit : C.branco });
+        txt(sl, cd[2], { x: x + 0.3, y: y + 1.12, w: wK - 0.5, h: 0.3, fontSize: 10.5, bold: !i && !!dK, color: i ? T.rot : C.branco, fit: 'shrink' });
       });
       // leitura: uma frase montada a partir dos números deste checklist
       const frases = [`${nf(c.positivo, c.positivo % 1 ? 1 : 0)}% das notas foram Ótimo ou Bom.`];
@@ -3654,47 +3679,55 @@ window.CHECKLISTS = {
       if (dK && antK !== null && antK !== undefined) frases.push(c.nota > antK + 0.004 ? `Melhorou em relação ao ${a.semestre}.` : c.nota < antK - 0.004 ? `Caiu em relação ao ${a.semestre}.` : `Igual ao ${a.semestre}.`);
       const locsK = est.locais.filter((l) => l.checklists[k]);
       if (locsK.length > 1) { const pl = locsK.slice().sort((x, y) => x.checklists[k].nota - y.checklists[k].nota)[0]; frases.push(`Menor nota por local: ${pl.local.replace(/^Garagem /, '')} (${nf(pl.checklists[k].nota)}).`); }
-      // a leitura termina na mesma linha das faixas de nota (à esquerda)
-      const yL = 4.98, hL = 1.12;
-      vidro(sl, 6.05, yL, 6.9, Math.max(1.0, hL));
-      sl.addShape(S.rect, { x: 6.05, y: yL + 0.18, w: 0.06, h: Math.max(1.0, hL) - 0.36, fill: { color: C.aqua }, line: { color: C.aqua } });
-      txt(sl, [{ text: 'LEITURA', options: { bold: true, color: C.aqua, fontSize: 10, charSpacing: 2, breakLine: true } }, { text: frases.join(' '), options: { color: C.branco, fontSize: 12.5 } }],
-        { x: 6.3, y: yL + 0.06, w: 6.5, h: Math.max(1.0, hL) - 0.12, valign: 'middle', fit: 'shrink' });
-      if (veics.length) {
+      const yL = yT + 1.85, hL = 1.55;
+      cartao(sl, xD, yL, wD, hL); faixa(sl, xD, yL, hL, C.aqua);
+      rotulo(sl, 'Leitura', xD + 0.35, yL + 0.2, 3, T.sub);
+      txt(sl, frases.join(' '), { x: xD + 0.35, y: yL + 0.45, w: wD - 0.65, h: hL - 0.6, fontSize: 13, color: T.txt, valign: 'middle', fit: 'shrink' });
+      // de onde vieram as notas: itens por carro/local e a lista de veículos (ou a nota de cada local)
+      const yB = yL + hL + 0.25, hB = yT + hT - yB;
+      cartao(sl, xD, yB, wD, hB);
+      const porUn = Math.round(c.total / Math.max(veics.length, 1));
+      txt(sl, String(porUn), { x: xD + 0.3, y: yB + 0.2, w: 1.1, h: hB - 0.4, fontSize: 34, bold: true, fontFace: FB, color: C.teal, valign: 'middle', align: 'center' });
+      txt(sl, `itens por\n${ehVeic ? 'carro' : 'local'}`, { x: xD + 1.35, y: yB + 0.2, w: 1.2, h: hB - 0.4, fontSize: 11, color: T.rot, valign: 'middle' });
+      sl.addShape(S.line, { x: xD + 2.6, y: yB + 0.25, w: 0, h: hB - 0.5, line: { color: T.linha, width: 1 } });
+      const xV = xD + 2.85, wV = wD - 3.1;
+      if (locsK.length > 1) {
+        rotulo(sl, 'Nota por local', xV, yB + 0.15, wV);
+        locsK.slice(0, 3).forEach((l, i) => { const yy = yB + 0.45 + i * 0.32, nota = l.checklists[k].nota;
+          txt(sl, l.local.replace(/^Garagem /, ''), { x: xV, y: yy, w: 2.4, h: 0.28, fontSize: 10.5, color: T.txt, fit: 'shrink' });
+          sl.addShape(S.roundRect, { x: xV + 2.5, y: yy + 0.08, w: wV - 3.4, h: 0.13, rectRadius: 0.06, fill: { color: T.linha }, line: { color: T.linha } });
+          sl.addShape(S.roundRect, { x: xV + 2.5, y: yy + 0.08, w: Math.max(0.1, (wV - 3.4) * Math.max(0, (nota - 70) / 30)), h: 0.13, rectRadius: 0.06, fill: { color: corNota(nota) }, line: { color: corNota(nota) } });
+          txt(sl, nf(nota), { x: xV + wV - 0.85, y: yy, w: 0.85, h: 0.28, fontSize: 10.5, bold: true, color: corNota(nota), align: 'right' }); });
+      } else if (veics.length) {
         const grupos = []; veics.forEach((v) => { let g = grupos.find((x) => x.g === v.grupo); if (!g) grupos.push(g = { g: v.grupo, c: [] }); g.c.push(v.coluna); });
-        const tx = ehVeic ? 'Veículos: ' + grupos.map((g) => grupos.length > 1 ? `(${listaBR(g.c)})` : listaBR(g.c)).join(' • ') : 'Locais: ' + listaBR(veics.map((v) => v.coluna));
-        txt(sl, tx, { x: 6.05, y: 6.5, w: 6.9, h: 0.5, fontSize: 11, align: 'left', valign: 'middle', color: C.menta, fit: 'shrink' });
+        rotulo(sl, ehVeic ? 'Veículos avaliados' : 'Locais avaliados', xV, yB + 0.15, wV);
+        txt(sl, ehVeic ? grupos.map((g) => grupos.length > 1 ? `${g.g.replace(/^Garagem /, '')}: ${listaBR(g.c)}` : listaBR(g.c)).join('  •  ') : listaBR(veics.map((v) => v.coluna)),
+          { x: xV, y: yB + 0.42, w: wV, h: hB - 0.55, fontSize: 12.5, color: T.txt, valign: 'top', fit: 'shrink' });
       }
-      logo(sl, true, 0.55 + 3.6, H - 0.62, 1.15);
-    });
+    };
 
     /* 4a. Observações registradas da rodada (como nos slides da Qualidade): um slide por observação, fotos na mesma disposição */
     const fotoEm = async (s2, id, x, y, w, h) => { try { const src = await cortar(await fotoBase64(id), w, h, 1200, 0.85); s2.addImage({ data: src, x, y, w, h }); } catch (e) {} };
-    if (obsRodada.length || (est.evidencias || []).length) {
-      const nFotos = obsRodada.length ? obsRodada.reduce((t, o) => t + o.fotos.length, 0) : (est.evidencias || []).reduce((t, e2) => t + (e2.fotos || []).length, 0);
-      secao('Observações de campo', 'O que foi visto e onde', [[String((est.itensCriticos || []).length), 'itens Regular/Insatisf.'],
-        [String((est.itensBons || []).reduce((t, x) => t + x.B, 0)), 'notas Bom (atenção)'], [String(nFotos), nFotos === 1 ? 'foto registrada' : 'fotos registradas']], 'Observações');
-    }
-    { // na ordem em que as observações foram registradas (a mesma dos slides)
-      for (const o of obsRodada) {
-        sl = pptx.addSlide(); sl.background = { color: C.esc };
-        ret(sl, 0, 0, 6.2, H, C.verde); trilha(sl, 'Observações', 0.1);
-        txt(sl, [{ text: 'Observações', options: { fontSize: 30, bold: true, fontFace: FB, breakLine: true } }, { text: o.local, options: { fontSize: 22, bold: true, color: C.esc } }], { x: 0.55, y: 0.45, w: 5.4, h: 1.5 });
+    // a observação registrada diz de qual checklist é (pela chave ou pelo nome)
+    const casaCk = (v, k) => { const t = String(v || '').trim().toLowerCase(); return !!t && (t === k || t === nomeCk(k).toLowerCase() || t === String(CHECKLISTS[k].titulo || '').toLowerCase()); };
+    const obsRegistradas = async (lista) => { // na ordem em que as observações foram registradas
+      for (const o of lista) {
+        const kO = ORDEM_CK.find((k) => casaCk(o.checklist, k));
+        sl = quadro('Observações', [o.local, kO ? nomeCk(kO) : ''].filter(Boolean).join(' · '), 'Checklists');
+        cartao(sl, 0.7, 1.6, 5.3, 5.15); faixa(sl, 0.7, 1.6, 5.15, C.teal);
         const corpo = [];
-        if (o.intro) corpo.push({ text: o.intro, options: { color: C.branco, breakLine: true, paraSpaceAfter: 14 } });
-        o.topicos.forEach((t) => { if (t[0]) corpo.push({ text: t[0] + ':', options: { bold: true, color: C.esc, breakLine: true } }); corpo.push({ text: t[1], options: { color: C.branco, breakLine: true, paraSpaceAfter: 12 } }); });
-        txt(sl, corpo, { x: 0.55, y: 2.15, w: 5.4, h: H - 2.7, fontSize: 14, valign: 'top' });
-        // moldura clara com as fotos, como no original
-        sl.addShape(S.roundRect, { x: 6.55, y: 0.5, w: 6.3, h: 6.5, rectRadius: 0.25, fill: { color: 'D6F0ED' }, line: { color: 'D6F0ED' } });
-        const fx = 6.8, fy = 0.75, fw = 5.8, fh = 6.0, g = 0.12, fs = o.fotos;
+        if (o.intro) corpo.push({ text: o.intro, options: { color: T.txt, breakLine: true, paraSpaceAfter: 12 } });
+        o.topicos.forEach((t) => { if (t[0]) corpo.push({ text: t[0] + ':', options: { bold: true, color: T.tit, breakLine: true } }); corpo.push({ text: t[1], options: { color: T.txt, breakLine: true, paraSpaceAfter: 10 } }); });
+        txt(sl, corpo, { x: 1.0, y: 1.85, w: 4.8, h: 4.7, fontSize: 13.5, valign: 'top', fit: 'shrink' });
+        cartao(sl, 6.2, 1.6, W - 0.7 - 6.2, 5.15);
+        const fx = 6.4, fy = 1.8, fw = W - 0.7 - 6.2 - 0.4, fh = 4.75, g = 0.12, fs = o.fotos;
         if (fs.length === 1) await fotoEm(sl, fs[0], fx, fy, fw, fh);
         else if (fs.length === 2) { await fotoEm(sl, fs[0], fx, fy, (fw - g) / 2, fh); await fotoEm(sl, fs[1], fx + (fw + g) / 2, fy, (fw - g) / 2, fh); }
         else if (fs.length === 3) { const lw = fw * 0.55; await fotoEm(sl, fs[0], fx, fy, lw, fh); await fotoEm(sl, fs[1], fx + lw + g, fy, fw - lw - g, (fh - g) / 2); await fotoEm(sl, fs[2], fx + lw + g, fy + (fh + g) / 2, fw - lw - g, (fh - g) / 2); }
-        else { const cw = (fw - g) / 2, ch = (fh - g) / 2; // ordem: coluna da esquerda (cima, baixo), depois a da direita
+        else { const cw = (fw - g) / 2, ch = (fh - g) / 2;
           for (let i = 0; i < Math.min(4, fs.length); i++) await fotoEm(sl, fs[i], fx + Math.floor(i / 2) * (cw + g), fy + (i % 2) * (ch + g), cw, ch); }
-        logo(sl, true);
       }
-    }
+    };
 
     /* 4b. Observações (quando a rodada não tem observações registradas): como nos slides da Qualidade,
        um slide por local, à esquerda o que foi visto (item, nota e motivo) e à direita as fotos, cada uma com
@@ -3708,17 +3741,17 @@ window.CHECKLISTS = {
         { x: x + 0.14, y: y + h - hb + 0.02, w: w - 0.2, h: hb - 0.04, valign: 'middle', fit: 'shrink', margin: 0 });
     };
     const fotosComLegenda = async (s2, fs) => {
-      s2.addShape(S.roundRect, { x: 6.55, y: 0.5, w: 6.3, h: 6.5, rectRadius: 0.25, fill: { color: 'D6F0ED' }, line: { color: 'D6F0ED' } });
-      const fx = 6.8, fy = 0.75, fw = 5.8, fh = 6.0, g = 0.12, caixas = [];
+      cartao(s2, 6.2, 1.6, W - 0.7 - 6.2, 5.15);
+      const fx = 6.4, fy = 1.8, fw = W - 0.7 - 6.2 - 0.4, fh = 4.75, g = 0.12, caixas = [];
       if (fs.length === 1) caixas.push([fx, fy, fw, fh]);
       else if (fs.length === 2) caixas.push([fx, fy, (fw - g) / 2, fh], [fx + (fw + g) / 2, fy, (fw - g) / 2, fh]);
       else if (fs.length === 3) { const lw = fw * 0.55; caixas.push([fx, fy, lw, fh], [fx + lw + g, fy, fw - lw - g, (fh - g) / 2], [fx + lw + g, fy + (fh + g) / 2, fw - lw - g, (fh - g) / 2]); }
       else { const cw = (fw - g) / 2, ch = (fh - g) / 2; for (let i = 0; i < 4; i++) caixas.push([fx + Math.floor(i / 2) * (cw + g), fy + (i % 2) * (ch + g), cw, ch]); }
       for (let i = 0; i < Math.min(4, fs.length); i++) { const [x, y, w, h] = caixas[i]; await fotoEm(s2, fs[i].id, x, y, w, h); legendaFoto(s2, x, y, w, h, fs[i]); }
     };
-    if (!obsRodada.length) {
+    const obsEvidencias = async (kCk) => {
       const ordemLocal = est.locais.map((l) => l.local), grupos = new Map();
-      (est.evidencias || []).forEach((e2) => { const k2 = e2.checklist + '|' + e2.grupo; if (!grupos.has(k2)) grupos.set(k2, { checklist: e2.checklist, local: e2.grupo, itens: [] }); grupos.get(k2).itens.push(e2); });
+      (est.evidencias || []).filter((e2) => e2.checklist === kCk).forEach((e2) => { const k2 = e2.checklist + '|' + e2.grupo; if (!grupos.has(k2)) grupos.set(k2, { checklist: e2.checklist, local: e2.grupo, itens: [] }); grupos.get(k2).itens.push(e2); });
       const lista = [...grupos.values()].sort((a, b) => ORDEM_CK.indexOf(a.checklist) - ORDEM_CK.indexOf(b.checklist) || ordemLocal.indexOf(a.local) - ordemLocal.indexOf(b.local));
       const pesoNota = { I: 0, R: 1, B: 2, O: 3, NA: 4 };
       for (const gr of lista) {
@@ -3732,46 +3765,51 @@ window.CHECKLISTS = {
           const simples = (e2) => e2.nota === 'B' && !e2.motivo && !(e2.fotos || []).length;
           const topicos = gr.itens.filter((e2) => !simples(e2) && (donos.has(e2) || (pi === 0 && !(e2.fotos || []).length)));
           const atencao = pi === 0 ? gr.itens.filter(simples) : [];
-          sl = pptx.addSlide(); sl.background = { color: C.esc };
-          ret(sl, 0, 0, 6.2, H, C.verde); trilha(sl, 'Observações', 0.1);
-          txt(sl, [{ text: 'Observações' + (paginas.length > 1 ? ` (${pi + 1}/${paginas.length})` : ''), options: { fontSize: 30, bold: true, fontFace: FB, breakLine: true } },
-            { text: gr.local, options: { fontSize: 22, bold: true, color: '0B3B3C', breakLine: true } },
-            { text: nomeCk(gr.checklist), options: { fontSize: 13, color: C.branco } }], { x: 0.55, y: 0.45, w: 5.4, h: 1.75 });
+          sl = quadro('Observações' + (paginas.length > 1 ? ` (${pi + 1}/${paginas.length})` : ''), `${gr.local} · ${nomeCk(gr.checklist)}`, 'Checklists');
+          cartao(sl, 0.7, 1.6, 5.3, 5.15); faixa(sl, 0.7, 1.6, 5.15, C.teal);
           const corpo = [];
           topicos.forEach((e2) => {
-            corpo.push({ text: `${e2.item}${onde(e2) ? ' · ' + onde(e2) : ''} `, options: { bold: true, color: C.branco } });
-            corpo.push({ text: `(${NOMES[e2.nota] || e2.nota})`, options: { bold: true, color: { I: 'FFB3BC', R: 'FFD58A', B: 'BFEDE8' }[e2.nota] || C.branco, breakLine: true } });
-            corpo.push({ text: e2.motivo || (e2.nota === 'B' ? 'Oportunidade de melhoria.' : 'Sem motivo registrado.'), options: { color: 'E3F6F3', breakLine: true, paraSpaceAfter: 9 } });
+            corpo.push({ text: `${e2.item}${onde(e2) ? ' · ' + onde(e2) : ''} `, options: { bold: true, color: T.tit } });
+            corpo.push({ text: `(${NOMES[e2.nota] || e2.nota})`, options: { bold: true, color: { I: T.ruim, R: T.atn, B: T.ok }[e2.nota] || T.tit, breakLine: true } });
+            corpo.push({ text: e2.motivo || (e2.nota === 'B' ? 'Oportunidade de melhoria.' : 'Sem motivo registrado.'), options: { color: T.txt, breakLine: true, paraSpaceAfter: 9 } });
           });
           if (atencao.length) {
-            corpo.push({ text: `Atenção (nota Bom, pode cair para Regular): `, options: { bold: true, color: 'BFEDE8' } });
-            corpo.push({ text: atencao.map((e2) => e2.item + (onde(e2) ? ' · ' + onde(e2) : '')).join('; ') + '.', options: { color: C.branco, breakLine: true } });
+            corpo.push({ text: `Atenção (nota Bom, pode cair para Regular): `, options: { bold: true, color: T.atn } });
+            corpo.push({ text: atencao.map((e2) => e2.item + (onde(e2) ? ' · ' + onde(e2) : '')).join('; ') + '.', options: { color: T.txt, breakLine: true } });
           }
-          txt(sl, corpo, { x: 0.55, y: 2.3, w: 5.4, h: H - 2.85, fontSize: topicos.length + (atencao.length ? 2 : 0) > 5 ? 11.5 : 13.5, valign: 'top', fit: 'shrink' });
+          txt(sl, corpo, { x: 1.0, y: 1.85, w: 4.8, h: 4.7, fontSize: topicos.length + (atencao.length ? 2 : 0) > 5 ? 11.5 : 13, valign: 'top', fit: 'shrink' });
           if (pf.length) await fotosComLegenda(sl, pf);
-          else { sl.addShape(S.roundRect, { x: 6.55, y: 0.5, w: 6.3, h: 6.5, rectRadius: 0.25, fill: { color: 'D6F0ED' }, line: { color: 'D6F0ED' } });
-            txt(sl, 'Sem fotos registradas para estes itens.', { x: 6.55, y: 3.4, w: 6.3, h: 0.6, fontSize: 14, color: C.esc, align: 'center' }); }
-          logo(sl, true);
+          else { cartao(sl, 6.2, 1.6, W - 0.7 - 6.2, 5.15);
+            txt(sl, 'Sem fotos registradas para estes itens.', { x: 6.2, y: 3.85, w: W - 0.7 - 6.2, h: 0.6, fontSize: 13, color: T.rot, align: 'center', italic: true }); }
         }
       }
+    };
+
+    // cada checklist seguido das suas observações (o que foi pontuado nele)
+    for (const k of ORDEM_CK) {
+      slideChecklist(k);
+      if (obsRodada.length) await obsRegistradas(obsRodada.filter((o) => casaCk(o.checklist, k)));
+      else await obsEvidencias(k);
     }
+    if (obsRodada.length) await obsRegistradas(obsRodada.filter((o) => !ORDEM_CK.some((k) => casaCk(o.checklist, k)))); // sem checklist definido: no fim
 
     secao('Resultados por categoria', 'Nota final e comparação', [[nf(r.final), 'nota final'], a && a.final !== null ? [deltaTxt(r.final, a.final), 'vs ' + a.semestre] : null,
       [nf(positivoGeral, 1) + '%', 'notas Ótimo ou Bom']], 'Resultados');
 
     /* 5b. Resumo executivo: números grandes e o que eles dizem */
     {
-      sl = pptx.addSlide(); sl.background = { color: C.esc }; trilha(sl, 'Resultados');
-      txt(sl, [{ text: 'Resumo da rodada', options: { fontSize: 30, fontFace: FB, breakLine: true } }, { text: `${f.nome} · ${semLongo}`, options: { fontSize: 14, bold: true, color: C.aqua } }], { x: 0.6, y: 0.45, w: 7, h: 1.1 });
+      sl = quadro('Resumo da rodada', `${f.nome} · ${semLongo}`, 'Resultados');
       const kpis = [[nf(r.final), 'Nota final', a && a.final !== null ? deltaTxt(r.final, a.final) + ' vs ' + a.semestre.replace(' Semestre/', 'º/').replace('ºº', 'º') : ''],
-        [nf(positivoGeral, 1) + '%', 'Ótimo ou Bom', `${totais.O} Ótimo · ${totais.B} Bom`], [String(totalAval), 'Itens avaliados', `${ORDEM_CK.filter((k) => r.checklists[k].total).length} checklists`],
-        [String(totais.R + totais.I), 'Regular ou Insatisfatório', `${(est.itensCriticos || []).length} item(ns) diferentes`]];
+        [nf(positivoGeral, 1) + '%', 'Ótimo ou Bom', `${totais.O} Ótimo · ${totais.B} Bom`, C.verde], [String(totalAval), 'Itens avaliados', `${ORDEM_CK.filter((k) => r.checklists[k].total).length} checklists`, C.teal],
+        [String(totais.R + totais.I), 'Regular ou Insatisf.', `${(est.itensCriticos || []).length} item(ns) diferentes`, totais.R + totais.I ? 'D7263D' : C.verde]];
+      const wK = (W - 1.4 - 3 * 0.25) / 4;
       kpis.forEach((k, i) => {
-        const x = 0.6 + i * 3.08, dest = i === 0;
-        if (dest) sl.addShape(S.roundRect, { x, y: 1.75, w: 2.88, h: 1.75, rectRadius: 0.16, fill: { color: C.teal }, line: { color: C.teal } }); else vidro(sl, x, 1.75, 2.88, 1.75, 0.16);
-        txt(sl, k[0], { x: x + 0.22, y: 1.9, w: 2.5, h: 0.75, fontSize: 34, bold: true, fontFace: FB, color: C.branco, fit: 'shrink' });
-        txt(sl, k[1], { x: x + 0.22, y: 2.65, w: 2.5, h: 0.32, fontSize: 12, bold: true, color: dest ? C.esc : C.menta });
-        if (k[2]) txt(sl, k[2], { x: x + 0.22, y: 2.97, w: 2.5, h: 0.32, fontSize: 10, color: dest ? C.branco : C.menta, fit: 'shrink' });
+        const x = 0.7 + i * (wK + 0.25), y = 1.6, h = 1.6;
+        if (!i) sl.addShape(S.roundRect, { x, y, w: wK, h, rectRadius: 0.16, fill: { color: C.teal }, line: { color: C.teal } });
+        else { cartao(sl, x, y, wK, h); faixa(sl, x, y, h, k[3]); }
+        rotulo(sl, k[1], x + 0.3, y + 0.18, wK - 0.5, i ? T.rot : C.esc);
+        txt(sl, k[0], { x: x + 0.3, y: y + 0.45, w: wK - 0.5, h: 0.65, fontSize: 30, bold: true, fontFace: FB, color: i ? T.tit : C.branco, fit: 'shrink' });
+        if (k[2]) txt(sl, k[2], { x: x + 0.3, y: y + 1.12, w: wK - 0.5, h: 0.3, fontSize: 10.5, color: i ? T.rot : C.branco, fit: 'shrink' });
       });
       // o que os números dizem (gerado dos resultados)
       const cks = ORDEM_CK.filter((k) => r.checklists[k].total && r.checklists[k].nota !== null);
@@ -3779,45 +3817,42 @@ window.CHECKLISTS = {
       const quedas = a ? cks.filter((k) => a.checklists[k] !== null && a.checklists[k] !== undefined && r.checklists[k].nota < a.checklists[k] - 0.004) : [];
       const crit = (est.itensCriticos || []).slice(0, 3), bons = est.itensBons || [], recs0 = ((d.recorrentes && d.recorrentes.itens) || []).filter((it) => it.seguidas >= 2);
       const ins = [];
-      if (melhor) ins.push(['007A6E', 'Ponto forte', `${nomeCk(melhor)} teve a maior nota da rodada: ${nf(r.checklists[melhor].nota)}.`]);
+      if (melhor) ins.push([C.verde, 'Ponto forte', `${nomeCk(melhor)} teve a maior nota da rodada: ${nf(r.checklists[melhor].nota)}.`]);
       if (quedas.length) { const q = quedas.sort((x, y) => (r.checklists[x].nota - a.checklists[x]) - (r.checklists[y].nota - a.checklists[y]))[0];
-        ins.push(['C8102E', 'Maior queda', `${nomeCk(q)} caiu de ${nf(a.checklists[q])} para ${nf(r.checklists[q].nota)} em relação ao ${a.semestre}.`]); }
+        ins.push(['D7263D', 'Maior queda', `${nomeCk(q)} caiu de ${nf(a.checklists[q])} para ${nf(r.checklists[q].nota)} em relação ao ${a.semestre}.`]); }
       else if (pior && pior !== melhor) ins.push(['E39A1E', 'Menor nota', `${nomeCk(pior)} ficou com ${nf(r.checklists[pior].nota)}: é onde há mais espaço para melhorar.`]);
       if (crit.length) ins.push(['D7263D', 'Itens críticos', `${listaBR(crit.map((it) => it.item))} tiveram nota Regular ou Insatisfatório.`]);
-      else ins.push(['007A6E', 'Itens críticos', 'Nenhum item ficou Regular ou Insatisfatório nesta rodada.']);
-      if (bons.length) ins.push(['3FB8AE', 'Atenção aos Bons', `${bons.reduce((t, x) => t + x.B, 0)} nota(s) Bom em ${bons.length} item(ns): podem cair para Regular se não forem tratados.`]);
+      else ins.push([C.verde, 'Itens críticos', 'Nenhum item ficou Regular ou Insatisfatório nesta rodada.']);
+      if (bons.length) ins.push(['E39A1E', 'Atenção aos Bons', `${bons.reduce((t, x) => t + x.B, 0)} nota(s) Bom em ${bons.length} item(ns): podem cair para Regular se não forem tratados.`]);
       if (recs0.length) ins.push(['E39A1E', 'Recorrência', `${listaBR(recs0.slice(0, 2).map((it) => it.item))} falhou em rodadas seguidas.`]);
-      txt(sl, 'O que os números dizem', { x: 0.6, y: 3.85, w: 6, h: 0.4, fontSize: 15, bold: true, color: C.aqua });
+      rotulo(sl, 'O que os números dizem', 0.7, 3.42, 5, T.sub);
+      const wI = (W - 1.4 - 0.25) / 2;
       ins.slice(0, 4).forEach((it, i) => {
-        const x = 0.6 + (i % 2) * 6.16, y = 4.35 + Math.floor(i / 2) * 1.2;
-        vidro(sl, x, y, 5.96, 1.05, 0.12);
-        sl.addShape(S.rect, { x, y: y + 0.18, w: 0.07, h: 0.69, fill: { color: it[0] }, line: { color: it[0] } });
-        txt(sl, [{ text: it[1], options: { bold: true, color: C.aqua, fontSize: 11, breakLine: true } }, { text: it[2], options: { color: C.branco, fontSize: 12.5 } }], { x: x + 0.25, y: y + 0.1, w: 5.55, h: 0.85, valign: 'middle', fit: 'shrink' });
+        const x = 0.7 + (i % 2) * (wI + 0.25), y = 3.75 + Math.floor(i / 2) * 1.55, h = 1.38;
+        cartao(sl, x, y, wI, h); faixa(sl, x, y, h, it[0]);
+        rotulo(sl, it[1], x + 0.35, y + 0.2, wI - 0.6, it[0] === C.verde ? T.sub : it[0]);
+        txt(sl, it[2], { x: x + 0.35, y: y + 0.45, w: wI - 0.6, h: h - 0.6, fontSize: 13, color: T.txt, valign: 'middle', fit: 'shrink' });
       });
-      logo(sl, true, W - 1.75, H - 0.55, 1.2);
     }
 
     /* 6. Resultado com comparação */
-    sl = pptx.addSlide(); sl.background = { color: C.esc };
-    ret(sl, 7.0, 0, W - 7.0, H, C.verde);
-    // à esquerda, o bloco começa na altura da tabela e termina na mesma linha dela
-    txt(sl, semLongo.replace(' • ', ' '), { x: 0.7, y: 0.7, w: 5.8, h: 0.4, fontSize: 14, bold: true, color: C.aqua });
-    txt(sl, [{ text: 'Avaliação do\nServiço de Limpeza', options: { fontSize: 32, breakLine: true } }, { text: listaBR(locais.map((x) => x.replace(/^Garagem /, ''))), options: { fontSize: 24, bold: true, color: C.teal } }],
-      { x: 0.7, y: 1.1, w: 6.0, h: 2.4, valign: 'top' });
-    sl.addShape(S.roundRect, { x: 0.7, y: 4.9, w: 3.3, h: 1.5, rectRadius: 0.15, fill: { color: C.teal }, line: { color: C.teal } });
-    txt(sl, 'Nota final', { x: 0.95, y: 5.02, w: 3, h: 0.3, fontSize: 12, bold: true, color: C.esc });
-    txt(sl, nf(r.final), { x: 0.95, y: 5.3, w: 3, h: 0.75, fontSize: 40, bold: true, fontFace: FB });
-    if (a && a.final !== null) txt(sl, `${deltaTxt(r.final, a.final)} vs ${a.semestre}`, { x: 0.95, y: 6.0, w: 3.0, h: 0.3, fontSize: 10.5, color: C.branco });
-    [[nf(positivoGeral, 1) + '%', 'notas Ótimo ou Bom'], [String(totalAval), 'itens avaliados']].forEach((k2, i) => {
-      vidro(sl, 4.15, 4.9 + i * 0.78, 2.55, 0.72);
-      txt(sl, [{ text: k2[0] + '  ', options: { bold: true, fontSize: 18, fontFace: FB, color: C.branco } }, { text: k2[1], options: { fontSize: 10.5, color: C.menta } }], { x: 4.3, y: 4.9 + i * 0.78, w: 2.35, h: 0.72, valign: 'middle', fit: 'shrink' });
+    sl = quadro('Resultado por categoria', `${listaBR(locais.map((x) => x.replace(/^Garagem /, '')))} · ${semLongo}`, 'Resultados');
+    // à esquerda: nota final e dois números; à direita: a tabela, tudo na mesma altura
+    sl.addShape(S.roundRect, { x: 0.7, y: 1.6, w: 3.9, h: 2.55, rectRadius: 0.16, fill: { color: C.teal }, line: { color: C.teal } });
+    rotulo(sl, 'Nota final', 1.0, 1.8, 3.3, C.esc);
+    txt(sl, nf(r.final), { x: 1.0, y: 2.1, w: 3.4, h: 1.05, fontSize: 54, bold: true, fontFace: FB, color: C.branco });
+    if (a && a.final !== null) txt(sl, `${deltaTxt(r.final, a.final)} vs ${a.semestre}`, { x: 1.0, y: 3.3, w: 3.4, h: 0.4, fontSize: 12, bold: true, color: C.branco });
+    [[nf(positivoGeral, 1) + '%', 'notas Ótimo ou Bom', C.verde], [String(totalAval), 'itens avaliados', C.teal]].forEach((k2, i) => {
+      const y = 4.35 + i * 1.25; cartao(sl, 0.7, y, 3.9, 1.1); faixa(sl, 0.7, y, 1.1, k2[2]);
+      txt(sl, k2[0], { x: 1.0, y, w: 1.6, h: 1.1, fontSize: 24, bold: true, fontFace: FB, color: T.tit, valign: 'middle' });
+      txt(sl, k2[1], { x: 2.55, y, w: 1.95, h: 1.1, fontSize: 11.5, color: T.rot, valign: 'middle' });
     });
     // tabela com acabamento de relatório: cabeçalho escuro, grupos discretos, nota colorida pela faixa e coluna de variação
     const comA = !!(a && a.final !== null && a.final !== undefined);
-    const hd = (t, al) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: C.esc }, align: al || 'left', fontSize: 10.5 } });
-    const grp = (t) => [{ text: t.toUpperCase(), options: { bold: true, color: C.verde, fill: { color: 'EAF5F3' }, fontSize: 9, charSpacing: 1.5, colspan: comA ? 4 : 2 } }];
+    const hd = (t, al) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: T.cab }, align: al || 'left', fontSize: 10.5 } });
+    const grp = (t) => [{ text: t.toUpperCase(), options: { bold: true, color: T.sub, fill: { color: T.grupo }, fontSize: 9, charSpacing: 1.5, colspan: comA ? 4 : 2 } }];
     const lin = (t, n, ant) => [{ text: t, options: { fontSize: 11.5 } }, { text: nf(n), options: { align: 'right', bold: true, color: corNota(n), fontSize: 13 } }]
-      .concat(comA ? [{ text: ant === null || ant === undefined ? '—' : nf(ant), options: { align: 'right', color: C.cinza, fontSize: 11 } },
+      .concat(comA ? [{ text: ant === null || ant === undefined ? '—' : nf(ant), options: { align: 'right', color: T.rot, fontSize: 11 } },
         { text: deltaTxt(n, ant) || '—', options: { align: 'right', bold: true, color: corDelta(deltaTxt(n, ant)), fontSize: 10.5 } }] : []);
     const linhasT = [[hd('Item avaliado'), hd('Nota', 'right')].concat(comA ? [hd(a.semestre.replace(' Semestre/', 'º/').replace('ºº', 'º'), 'right'), hd('Var.', 'right')] : []),
       grp('Limpeza Geral'), lin('Veículos - Geral', r.checklists.geral.nota, a && a.checklists.geral),
@@ -3828,67 +3863,57 @@ window.CHECKLISTS = {
       grp('EPIs'), lin('Uso adequado de EPIs', r.epi.nota, a && a.epi),
       [{ text: 'NOTA FINAL', options: { bold: true, color: C.branco, fill: { color: C.teal } } }, { text: nf(r.final), options: { bold: true, color: C.branco, fill: { color: C.teal }, align: 'right', fontSize: 15 } }]
         .concat(comA ? [{ text: nf(a.final), options: { bold: true, color: C.branco, fill: { color: C.teal }, align: 'right' } }, { text: deltaTxt(r.final, a.final), options: { bold: true, color: C.branco, fill: { color: C.teal }, align: 'right', fontSize: 10.5 } }] : [])];
-    cartao(sl, 7.25, 0.7, 5.8, 0.45 * linhasT.length + 0.3);
-    sl.addTable(linhasT, { x: 7.4, y: 0.85, w: 5.5, colW: comA ? [2.75, 0.85, 1.0, 0.9] : [4.2, 1.3], fontFace: FT, fontSize: 12, color: C.tinta, fill: { color: C.branco },
-      border: BORDA, rowH: 0.45, valign: 'middle', margin: [0, 0.08, 0, 0.08] });
-    trilha(sl, 'Resultados', 0.2);
-    logo(sl, true, 0.7, H - 0.62);
+    const xTb = 4.85, wTb = W - 0.7 - xTb, rT = 5.15 / linhasT.length;
+    cartao(sl, xTb, 1.6, wTb, 5.15);
+    sl.addTable(linhasT, { x: xTb + 0.15, y: 1.6, w: wTb - 0.3, colW: comA ? [wTb - 0.3 - 3.1, 0.95, 1.15, 1.0] : [wTb - 0.3 - 1.4, 1.4], fontFace: FT, fontSize: 12, color: T.txt, fill: { color: T.card },
+      border: BORDA, rowH: rT, valign: 'middle', margin: [0, 0.1, 0, 0.1] });
 
     /* 7. Estratificado por local */
     if (est.locais.length) {
-      sl = pptx.addSlide(); sl.background = { color: C.claro };
-      ret(sl, 0, 0, W, 1.25, C.esc); bola(sl, W - 1.6, -0.7, 2.2, C.aqua, 80); trilha(sl, 'Resultados');
-      txt(sl, [{ text: 'Estratificado por local', options: { fontSize: 28, bold: true, breakLine: true } }, { text: `Nota de limpeza de cada local visto na rodada · ${sem}`, options: { fontSize: 13, color: C.aqua } }], { x: 0.6, y: 0.22, w: 10, h: 0.95 });
+      sl = quadro('Estratificado por local', `Nota de limpeza de cada local visto na rodada · ${semLongo}`, 'Resultados');
       const cks = ORDEM_CK.filter((k) => est.locais.some((l) => l.checklists[k]));
-      const cabT = [{ text: 'Local', options: { bold: true, color: C.branco, fill: { color: C.teal } } }].concat(cks.map((k) => ({ text: nomeCk(k), options: { bold: true, color: C.branco, fill: { color: C.teal }, align: 'center' } })))
-        .concat(['Uniforme', 'EPI', 'Nota do local'].map((t) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: t === 'Nota do local' ? C.esc : C.teal }, align: 'center' } })));
+      const cabT = [{ text: 'Local', options: { bold: true, color: C.branco, fill: { color: T.cab } } }].concat(cks.map((k) => ({ text: nomeCk(k), options: { bold: true, color: C.branco, fill: { color: T.cab }, align: 'center' } })))
+        .concat(['Uniforme', 'EPI', 'Nota do local'].map((t) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: t === 'Nota do local' ? C.verde : T.cab }, align: 'center' } })));
       const corN = corNota;
       const celN = (n) => ({ text: nf(n), options: { align: 'center', bold: true, color: corN(n) } });
-      const linhasL = [cabT].concat(est.locais.map((l, i) => [{ text: [{ text: l.local, options: { bold: true, breakLine: true } }, { text: (l.tipo === 'garagem' ? 'Garagem' : 'Ponto de apoio') + ` · ${l.total} itens`, options: { fontSize: 9, color: C.cinza } }], options: { fill: { color: i % 2 ? 'F7FCFC' : C.branco } } }]
+      const linhasL = [cabT].concat(est.locais.map((l, i) => [{ text: [{ text: l.local, options: { bold: true, breakLine: true } }, { text: (l.tipo === 'garagem' ? 'Garagem' : 'Ponto de apoio') + ` · ${l.total} itens`, options: { fontSize: 9, color: T.rot } }], options: { fill: { color: i % 2 ? T.zebra : T.card } } }]
         .concat(cks.map((k) => Object.assign(celN(l.checklists[k] ? l.checklists[k].nota : null), {})))
         .concat([celN(l.uniforme), celN(l.epi), { text: nf(l.nota), options: { align: 'center', bold: true, color: C.branco, fill: { color: C.verde } } }])));
-      const colL = 3.2, resto = (W - 1.2 - colL) / (cks.length + 3);
-      const altL = Math.min(0.62, 3.0 / (est.locais.length + 1));
-      sl.addTable(linhasL, { x: 0.6, y: 1.5, w: W - 1.2, colW: [colL].concat(Array(cks.length + 3).fill(resto)), fontFace: FT, fontSize: 12, color: C.tinta, fill: { color: C.branco },
+      const colL = 3.2, wTL = W - 1.4 - 0.3, resto = (wTL - colL) / (cks.length + 3);
+      const altL = Math.min(0.58, 2.6 / (est.locais.length + 1)), hTL = altL * (est.locais.length + 1);
+      cartao(sl, 0.7, 1.6, W - 1.4, hTL + 0.3);
+      sl.addTable(linhasL, { x: 0.85, y: 1.75, w: wTL, colW: [colL].concat(Array(cks.length + 3).fill(resto)), fontFace: FT, fontSize: 12, color: T.txt, fill: { color: T.card },
         border: BORDA, rowH: altL, valign: 'middle' });
-      const yG = 1.5 + altL * (est.locais.length + 1) + 0.3, hG = H - 1.25 - yG;
+      const yG = 1.6 + hTL + 0.3 + 0.25, hG = 6.75 - yG;
       if (hG > 1.4) { // gráfico de barras: nota de cada local por checklist
-        const PAL = ['00A19B', 'D7263D', 'F2A93B', '023D3A'];
+        const PAL = ['00A19B', 'D7263D', 'F2A93B', T.escuroSerie];
+        cartao(sl, 0.7, yG, W - 1.4, hG); rotulo(sl, 'Nota de cada local por checklist', 1.0, yG + 0.15, 6, T.sub);
         sl.addChart(pptx.ChartType.bar, cks.map((k) => ({ name: nomeCk(k), labels: est.locais.map((l) => l.local.replace(/^Garagem /, '')), values: est.locais.map((l) => l.checklists[k] ? Math.round(l.checklists[k].nota * 100) / 100 : 0) })),
-          { x: 0.6, y: yG, w: W - 1.2, h: hG, barDir: 'col', barGrouping: 'clustered', chartColors: PAL.slice(0, cks.length), valAxisMinVal: 70, valAxisMaxVal: 100, valAxisLabelFontSize: 9,
-            catAxisLabelFontSize: 11, showLegend: true, legendPos: 'r', legendFontSize: 10, showValue: true, dataLabelFontSize: 8, dataLabelFormatCode: '0.0', valGridLine: { color: 'DDEBEA', size: 0.5 } });
+          { x: 0.85, y: yG + 0.4, w: W - 1.7, h: hG - 0.5, barDir: 'col', barGrouping: 'clustered', chartColors: PAL.slice(0, cks.length), valAxisMinVal: 70, valAxisMaxVal: 100, valAxisLabelFontSize: 9, valAxisLabelColor: T.rot, catAxisLabelColor: T.txt,
+            catAxisLabelFontSize: 11, showLegend: true, legendPos: 'r', legendFontSize: 10, showValue: true, dataLabelFontSize: 8, dataLabelFormatCode: '0.0', valGridLine: { color: T.linha, size: 0.5 }, valAxisLineShow: false });
       }
-      const top = est.itensCriticos.slice(0, 3);
-      if (top.length) txt(sl, [{ text: 'Pontos de atenção: ', options: { bold: true, color: C.esc } }, { text: top.map((it) => `${it.item} (${it.locais.join(', ')})`).join(' • '), options: { color: C.tinta } }],
-        { x: 0.6, y: H - 0.9, w: W - 3, h: 0.5, fontSize: 12, color: C.tinta });
-      logo(sl, false, W - 1.75, H - 0.7, 1.3);
     }
 
     /* 7b. Itens recorrentes (se repetiram em rodadas seguidas) */
     const recs = ((d.recorrentes && d.recorrentes.itens) || []).filter((it) => it.seguidas >= 2 || it.nivel === 'voltou').slice(0, 8);
     if (recs.length) {
-      sl = pptx.addSlide(); sl.background = { color: C.claro };
-      ret(sl, 0, 0, W, 1.25, C.esc); bola(sl, W - 1.6, -0.7, 2.2, C.aqua, 80); trilha(sl, 'Resultados');
-      txt(sl, [{ text: 'Itens recorrentes', options: { fontSize: 28, bold: true, breakLine: true } }, { text: 'Regular ou Insatisfatório em rodadas seguidas · ponto de melhoria e atenção', options: { fontSize: 13, color: C.aqua } }], { x: 0.6, y: 0.22, w: 11, h: 0.95 });
+      sl = quadro('Itens recorrentes', 'Regular ou Insatisfatório em rodadas seguidas · ponto de melhoria e atenção', 'Resultados');
       const semsR = d.recorrentes.semestres, corNv = { critico: 'D7263D', atencao: 'E39A1E', voltou: 'E39A1E' };
-      const cabR = [{ text: 'Item', options: { bold: true, color: C.branco, fill: { color: C.teal } } }].concat(semsR.map((x) => ({ text: x.replace(' Semestre/', 'º/').replace('ºº', 'º'), options: { bold: true, color: C.branco, fill: { color: C.teal }, align: 'center' } })))
-        .concat([{ text: 'Seguidas', options: { bold: true, color: C.branco, fill: { color: C.esc }, align: 'center' } }, { text: 'Situação', options: { bold: true, color: C.branco, fill: { color: C.esc }, align: 'center' } }]);
-      const linhasR = [cabR].concat(recs.map((it) => [{ text: [{ text: it.item, options: { bold: true, breakLine: true } }, { text: nomeCk(it.checklist), options: { fontSize: 9, color: C.cinza } }] }]
+      const cabR = [{ text: 'Item', options: { bold: true, color: C.branco, fill: { color: T.cab } } }].concat(semsR.map((x) => ({ text: x.replace(' Semestre/', 'º/').replace('ºº', 'º'), options: { bold: true, color: C.branco, fill: { color: T.cab }, align: 'center' } })))
+        .concat([{ text: 'Seguidas', options: { bold: true, color: C.branco, fill: { color: T.cab }, align: 'center' } }, { text: 'Situação', options: { bold: true, color: C.branco, fill: { color: T.cab }, align: 'center' } }]);
+      const linhasR = [cabR].concat(recs.map((it) => [{ text: [{ text: it.item, options: { bold: true, breakLine: true } }, { text: nomeCk(it.checklist), options: { fontSize: 9, color: T.rot } }] }]
         .concat(it.historico.map((h) => ({ text: h.ocorreu ? '●' : '○', options: { align: 'center', fontSize: 16, color: h.ocorreu ? 'D7263D' : 'B0CAC4' } })))
         .concat([{ text: String(it.seguidas), options: { align: 'center', bold: true } }, { text: (NIVEL_REC[it.nivel] || [''])[0], options: { align: 'center', bold: true, color: C.branco, fill: { color: corNv[it.nivel] || C.teal } } }])));
-      const rhR = Math.min(0.8, 3.6 / linhasR.length);
-      cartao(sl, 0.45, 1.45, W - 0.9, rhR * linhasR.length + 0.3);
-      // leitura logo abaixo da tabela, para não sobrar um vazio solto
-      const yLR = 1.45 + rhR * linhasR.length + 0.55, pior = recs.slice().sort((x, y) => y.seguidas - x.seguidas)[0];
-      vidro(sl, 0.45, yLR, W - 0.9, 1.0);
-      sl.addShape(S.rect, { x: 0.45, y: yLR + 0.18, w: 0.06, h: 0.64, fill: { color: 'E39A1E' }, line: { color: 'E39A1E' } });
-      txt(sl, [{ text: 'LEITURA', options: { bold: true, color: C.verde, fontSize: 10, charSpacing: 2, breakLine: true } },
-        { text: `${recs.length} ${recs.length === 1 ? 'item voltou' : 'itens voltaram'} a ficar Regular ou Insatisfatório. ${pior.item} (${nomeCk(pior.checklist)}) falhou em ${pior.seguidas} rodadas seguidas: tratar a causa, não só a limpeza do dia.`, options: { color: C.tinta, fontSize: 13 } }],
-        { x: 0.7, y: yLR + 0.05, w: W - 1.4, h: 0.9, valign: 'middle', fit: 'shrink' });
-      sl.addTable(linhasR, { x: 0.6, y: 1.6, w: W - 1.2, colW: [4.6].concat(Array(semsR.length).fill((W - 1.2 - 4.6 - 3.2) / semsR.length)).concat([1.4, 1.8]), fontFace: FT, fontSize: 12, color: C.tinta,
-        fill: { color: C.branco }, border: BORDA, rowH: rhR, valign: 'middle' });
-      txt(sl, '● falhou na rodada   ○ sem falha', { x: 0.6, y: 1.45 + rhR * linhasR.length + 0.08, w: 6, h: 0.35, fontSize: 10.5, color: C.cinza });
-      logo(sl, false, W - 1.75, H - 0.7, 1.3);
+      const rhR = Math.min(0.7, 3.2 / linhasR.length), wTR = W - 1.4 - 0.3, hTR = rhR * linhasR.length;
+      cartao(sl, 0.7, 1.6, W - 1.4, hTR + 0.65);
+      sl.addTable(linhasR, { x: 0.85, y: 1.75, w: wTR, colW: [4.6].concat(Array(semsR.length).fill((wTR - 4.6 - 3.2) / semsR.length)).concat([1.4, 1.8]), fontFace: FT, fontSize: 12, color: T.txt,
+        fill: { color: T.card }, border: BORDA, rowH: rhR, valign: 'middle' });
+      txt(sl, '● falhou na rodada   ○ sem falha', { x: 0.95, y: 1.75 + hTR + 0.05, w: 6, h: 0.3, fontSize: 10, color: T.rot });
+      // leitura logo abaixo, no mesmo estilo dos outros cartões
+      const yLR = 1.6 + hTR + 0.65 + 0.25, hLR = Math.min(1.5, 6.75 - yLR), pior = recs.slice().sort((x, y) => y.seguidas - x.seguidas)[0];
+      if (hLR > 0.8) { cartao(sl, 0.7, yLR, W - 1.4, hLR); faixa(sl, 0.7, yLR, hLR, 'E39A1E'); rotulo(sl, 'Leitura', 1.05, yLR + 0.18, 3, T.atn);
+        txt(sl, `${recs.length} ${recs.length === 1 ? 'item voltou' : 'itens voltaram'} a ficar Regular ou Insatisfatório. ${pior.item} (${nomeCk(pior.checklist)}) falhou em ${pior.seguidas} rodadas seguidas: tratar a causa, não só a limpeza do dia.`,
+          { x: 1.05, y: yLR + 0.42, w: W - 2.1, h: hLR - 0.55, fontSize: 13, color: T.txt, valign: 'middle', fit: 'shrink' }); }
     }
 
     /* 8. Acumulado */
@@ -3896,32 +3921,28 @@ window.CHECKLISTS = {
       secao('Acumulado', 'Visão consolidada do período', [[String(acS.length), 'semestres comparados'], acS.length > 1 ? [deltaTxt(acS[acS.length - 1].final, acS[0].final), 'desde ' + acS[0].semestre] : null], 'Resultados'); }
     const ac = (d.acumulado || []).filter((x) => x.final !== null && x.final !== undefined).slice(-3);
     if (ac.length) {
-      sl = pptx.addSlide(); sl.background = { color: C.esc };
-      trilha(sl, 'Resultados', 0.08);
-      txt(sl, [{ text: 'Acumulado', options: { fontSize: 32, breakLine: true } }, { text: 'Visão consolidada do período', options: { fontSize: 18, bold: true, color: C.teal } }], { x: 0.5, y: 0.5, w: 3.8, h: 1.4 });
+      sl = quadro('Acumulado', `Visão consolidada dos últimos ${ac.length} semestre(s) · ${f.nome}`, 'Resultados');
       const rotSem = ac.map((x) => x.semestre.replace(' Semestre/', ' Sem. '));
       const serie = (nome, fn) => { const v = ac.map(fn); return v.every((n) => n !== null && n !== undefined) ? { name: nome, labels: rotSem, values: v.map((n) => Math.round(n * 100) / 100) } : null; };
       const series = [serie('Nota final', (x) => x.final), serie('Geral Veículo', (x) => x.checklists.geral), serie('Predial Garagem', (x) => x.checklists.predial_garagem), serie('Parcial', (x) => x.checklists.parcial)].filter(Boolean);
-      const hTabA = 0.43 * 13 + 0.2; // mesma altura do cartão da tabela
-      vidro(sl, 0.45, 1.95, 3.85, 0.45 + hTabA - 1.95);
+      cartao(sl, 0.7, 1.6, 4.4, 5.15); rotulo(sl, 'Evolução das notas', 1.0, 1.78, 3.8, T.sub);
       sl.addChart(pptx.ChartType.line, series,
-        { x: 0.55, y: 2.05, w: 3.65, h: 0.45 + hTabA - 1.95 - 0.2, chartColors: ['1CCFC9', 'F2A93B', 'E4572E', 'A79BFF'].slice(0, series.length), lineSize: 3, lineDataSymbolSize: 8, valAxisMinVal: 70, valAxisMaxVal: 100,
-          valAxisLabelColor: 'D6F0ED', catAxisLabelColor: 'D6F0ED', valAxisLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: true, legendPos: 'b', legendColor: 'D6F0ED', legendFontSize: 9,
-          valGridLine: { color: '1E5A56', size: 0.5 }, catAxisLineShow: false, valAxisLineShow: false });
-      const hc = (t, al) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: C.esc }, align: al || 'center' } });
-      const g = (t) => [{ text: t.toUpperCase(), options: { bold: true, color: C.verde, fill: { color: 'EAF5F3' }, fontSize: 8.5, charSpacing: 1.5, colspan: ac.length + 1 } }];
+        { x: 0.8, y: 2.05, w: 4.2, h: 4.6, chartColors: [CLARO ? '00A19B' : '1CCFC9', 'F2A93B', 'D7263D', T.escuroSerie].slice(0, series.length), lineSize: 3, lineDataSymbolSize: 8, valAxisMinVal: 70, valAxisMaxVal: 100,
+          valAxisLabelColor: T.rot, catAxisLabelColor: T.txt, valAxisLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: true, legendPos: 'b', legendColor: T.txt, legendFontSize: 9,
+          valGridLine: { color: T.linha, size: 0.5 }, catAxisLineShow: false, valAxisLineShow: false });
+      const hc = (t, al) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: T.cab }, align: al || 'center' } });
+      const g = (t) => [{ text: t.toUpperCase(), options: { bold: true, color: T.sub, fill: { color: T.grupo }, fontSize: 8.5, charSpacing: 1.5, colspan: ac.length + 1 } }];
       const l = (t, fn) => [{ text: t }].concat(ac.map((x) => ({ text: nf(fn(x)), options: { align: 'center', bold: x === ac[ac.length - 1], color: corNota(fn(x)) } })));
       const linhasA = [[hc('Item avaliado', 'left')].concat(ac.map((x) => hc(x.semestre.replace(' Semestre/', ' Sem. '))))
-        , [{ text: 'Locais vistos', options: { color: C.cinza, fontSize: 9 } }].concat(ac.map((x) => ({ text: [f.garagem.replace(/^Garagem /, '')].concat(x.pontos || []).join('\n'), options: { fontSize: 8.5, color: C.cinza, align: 'center' } })))
+        , [{ text: 'Locais vistos', options: { color: T.rot, fontSize: 9 } }].concat(ac.map((x) => ({ text: [f.garagem.replace(/^Garagem /, '')].concat(x.pontos || []).join('\n'), options: { fontSize: 8.5, color: T.rot, align: 'center' } })))
         , g('Limpeza Geral'), l('Nível de limpeza dos veículos - Geral', (x) => x.checklists.geral), l('Nível de limpeza Predial - Garagem', (x) => x.checklists.predial_garagem),
         l('Nível de limpeza Predial - Ponto de Apoio', (x) => x.checklists.predial_pa), g('Limpeza parcial'), l('Nível de limpeza dos veículos parcial', (x) => x.checklists.parcial),
         g('Apresentação'), l('Higiene pessoal e Uniforme', (x) => x.uniforme), g('EPIs'), l('Uso adequado de EPIs', (x) => x.epi),
         [{ text: 'NOTA FINAL', options: { bold: true, color: C.branco, fill: { color: C.teal } } }].concat(ac.map((x) => ({ text: nf(x.final), options: { bold: true, color: C.branco, fill: { color: C.teal }, align: 'center', fontSize: 13 } })))];
-      const wT = 8.3;
-      cartao(sl, 4.5, 0.45, wT + 0.4, 0.43 * linhasA.length + 0.2);
-      sl.addTable(linhasA, { x: 4.6, y: 0.55, w: wT + 0.2, colW: [3.3].concat(Array(ac.length).fill((wT + 0.2 - 3.3) / ac.length)), fontFace: FT, fontSize: 11, color: C.tinta, fill: { color: C.branco },
-        border: BORDA, rowH: 0.43, valign: 'middle' });
-      logo(sl, true, W - 1.75, H - 0.55, 1.2);
+      const xA = 5.35, wA = W - 0.7 - xA, rA = 4.95 / linhasA.length;
+      cartao(sl, xA, 1.6, wA, 5.15);
+      sl.addTable(linhasA, { x: xA + 0.15, y: 1.7, w: wA - 0.3, colW: [3.3].concat(Array(ac.length).fill((wA - 0.3 - 3.3) / ac.length)), fontFace: FT, fontSize: 11, color: T.txt, fill: { color: T.card },
+        border: BORDA, rowH: rA, valign: 'middle' });
     }
 
     /* 9. Plano de ação (pré-preenchido, para completar) */
@@ -3934,29 +3955,63 @@ window.CHECKLISTS = {
         .concat(acoesBons(est.itensBons || []).map((a) => ({ t: a.acao, r: '', p: '' })));
     secao('Plano de ação', 'Do resultado para a prática', [[String(acoes.length), acoes.length === 1 ? 'ação' : 'ações'], [String((est.itensCriticos || []).length), 'itens críticos'],
       [doPlano ? String(acoes.filter((x) => x.r).length) : '—', doPlano ? 'com responsável' : 'a completar']], 'Plano');
-    for (let i = 0; i < acoes.length; i += 4) {
-      sl = pptx.addSlide(); sl.background = { color: C.teal }; fundoFoto(sl, fundoLeve, C.teal, 10); trilha(sl, 'Plano', 0.1);
-      bola(sl, -1.2, 5.2, 3.4, C.esc, 80); bola(sl, 11.4, -1.0, 3.0, C.aqua, 75);
-      txt(sl, `Plano de Ação • ${m ? m[1] + 'º Semestre' : sem}`, { x: 0.9, y: 0.4, w: 6.4, h: 0.65, fontSize: 28, fontFace: FB });
-      if (ro.fluig) txt(sl, `Item de controle no Fluig nº ${ro.fluig}`, { x: 0.9, y: 0.98, w: 8, h: 0.35, fontSize: 13, bold: true, color: C.esc });
-      const hc = (t) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: C.esc }, align: 'center' } });
-      const linhasP = [[hc('Ação'), hc('Responsável'), hc('Prazo')]].concat(acoes.slice(i, i + 4).map((a, j) => [{ text: [{ text: String(i + j + 1).padStart(2, '0') + '   ', options: { bold: true, color: C.teal, fontSize: 14 } }, { text: a.t }], options: { align: 'left' } }, { text: a.r, options: { align: 'center', bold: !!a.r } },
-        { text: a.p, options: { align: 'center', bold: !!a.p } }]))
-        .concat(!doPlano && i + 4 >= acoes.length ? [[{ text: '' }, { text: '' }, { text: '' }]] : []);
-      sl.addTable(linhasP, { x: 0.9, y: 1.45, w: W - 1.8, colW: [7.9, 2.1, W - 1.8 - 10.0], fontFace: FT, fontSize: 11, color: C.tinta, fill: { color: C.branco },
-        border: BORDA, rowH: 0.95, valign: 'middle', margin: [0.04, 0.12, 0.04, 0.12] });
-      txt(sl, `Gerada em ${geradaEm} por ${geradaPor}${doPlano ? '' : ' · ações sugeridas: complete responsável e prazo'}`, { x: 0.9, y: H - 0.55, w: 8, h: 0.3, fontSize: 10, color: C.esc });
-      logo(sl, true);
+    // cada ação vira um cartão: número, tipo (crítico / atenção aos Bons / geral), texto e os campos de responsável e prazo
+    const nomesCrit = (est.itensCriticos || []).map((it) => it.item.toLowerCase());
+    const tipoAcao = (a) => /nota Bom/i.test(a.t) ? ['Atenção · nota Bom', 'E39A1E'] : (/^Tratar /.test(a.t) || nomesCrit.some((n) => a.t.toLowerCase().indexOf(n) >= 0)) ? ['Item crítico', 'D7263D'] : ['Ação geral', C.teal];
+    // até 3 por slide, distribuídos por igual (ex.: 7 ações = 3 + 2 + 2), e os cartões crescem para ocupar o espaço
+    const nPag = Math.ceil(acoes.length / 3), paginas = []; { let k = 0; for (let pg = 0; pg < nPag; pg++) { const q = Math.ceil((acoes.length - k) / (nPag - pg)); paginas.push([k, q]); k += q; } }
+    for (const [i, qtd] of paginas) {
+      sl = pptx.addSlide(); sl.background = { color: CLARO ? BEGE : C.esc }; trilha(sl, 'Plano', 0.16, CLARO);
+      bola(sl, W - 2.2, H - 1.6, 3.2, T.deco, T.decoT);
+      // cabeçalho
+      ret(sl, 0, 0, 0.16, H, T.sub);
+      txt(sl, [{ text: 'Plano de ação', options: { fontSize: 28, fontFace: FB, color: T.tit, breakLine: true } },
+        { text: `${semLongo}${ro.fluig ? '  ·  Fluig nº ' + ro.fluig : ''}`, options: { fontSize: 12.5, bold: true, color: T.sub } }], { x: 0.7, y: 0.42, w: 7.5, h: 0.95 });
+      // legenda
+      [['Item crítico', 'D7263D'], ['Atenção · nota Bom', 'E39A1E'], ['Ação geral', C.teal]].forEach((lg, j) => {
+        const x = 8.15 + j * 1.6; sl.addShape(S.ellipse, { x, y: 1.0, w: 0.14, h: 0.14, fill: { color: lg[1] }, line: { color: lg[1] } });
+        txt(sl, lg[0], { x: x + 0.2, y: 0.93, w: 1.4, h: 0.28, fontSize: 9.5, color: T.rot, valign: 'middle' }); });
+      const gap = 0.17, h = Math.min(2.6, (5.25 - gap * (qtd - 1)) / qtd);
+      acoes.slice(i, i + qtd).forEach((a, j) => {
+        const n = i + j + 1, y = 1.55 + j * (h + gap), x = 0.7, w = W - 1.4, tp = tipoAcao(a);
+        cartao(sl, x, y, w, h);
+        sl.addShape(S.rect, { x, y: y + 0.18, w: 0.08, h: h - 0.36, fill: { color: tp[1] }, line: { color: tp[1] } });
+        sl.addShape(S.ellipse, { x: x + 0.3, y: y + (h - 0.62) / 2, w: 0.62, h: 0.62, fill: { color: tp[1] }, line: { color: tp[1] } });
+        txt(sl, String(n).padStart(2, '0'), { x: x + 0.3, y: y + (h - 0.62) / 2, w: 0.62, h: 0.62, fontSize: 15, bold: true, fontFace: FB, color: C.branco, align: 'center', valign: 'middle' });
+        txt(sl, [{ text: tp[0].toUpperCase(), options: { fontSize: 9, bold: true, color: vivo(tp[1]), charSpacing: 1.5, breakLine: true } }, { text: a.t, options: { fontSize: 12.5, color: T.txt } }],
+          { x: x + 1.15, y: y + 0.1, w: 7.75, h: h - 0.2, valign: 'middle', fit: 'shrink', paraSpaceAfter: 2 });
+        // campos
+        sl.addShape(S.line, { x: x + 9.1, y: y + 0.25, w: 0, h: h - 0.5, line: { color: T.linha, width: 1 } });
+        [['RESPONSÁVEL', a.r], ['PRAZO', a.p]].forEach((cpo, k) => {
+          const yy = y + (h - 1.16) / 2 + k * 0.62;
+          txt(sl, cpo[0], { x: x + 9.35, y: yy, w: 2.5, h: 0.22, fontSize: 8.5, bold: true, color: T.rot, charSpacing: 1.5 });
+          if (cpo[1]) txt(sl, cpo[1], { x: x + 9.35, y: yy + 0.2, w: 2.5, h: 0.34, fontSize: 13, bold: true, color: T.tit, fit: 'shrink' });
+          else { sl.addShape(S.roundRect, { x: x + 9.35, y: yy + 0.22, w: 2.2, h: 0.3, rectRadius: 0.06, fill: { color: T.vazio }, line: { color: T.vazioLinha, width: 0.75, dashType: 'dash' } });
+            txt(sl, 'a definir', { x: x + 9.45, y: yy + 0.22, w: 2.0, h: 0.3, fontSize: 9.5, italic: true, color: T.vazioTxt, valign: 'middle' }); }
+        });
+      });
+      txt(sl, `Gerada em ${geradaEm} por ${geradaPor}${doPlano ? '' : ' · ações sugeridas: complete responsável e prazo'}`, { x: 0.7, y: H - 0.5, w: 8, h: 0.3, fontSize: 9.5, color: T.rot });
+      if (nPag > 1) txt(sl, `${paginas.findIndex((pg) => pg[0] === i) + 1} / ${nPag}`, { x: W - 2.2, y: H - 0.5, w: 1.5, h: 0.3, fontSize: 10, bold: true, color: T.sub, align: 'right' });
     }
 
-    /* 10. Encerramento */
+    /* 10. Encerramento: o mesmo efeito da capa (foto inteira, faixa verde e o ônibus "saindo" da faixa),
+       com a despedida, a logo e os contatos organizados na faixa */
     sl = pptx.addSlide(); sl.background = { color: C.esc };
-    if (FOTO.frota) fundoFoto(sl, await cortar(FOTO.frota, W, H, 1280, 0.62), C.esc, 28); else { bola(sl, -2, -2.2, 6, C.teal, 75); bola(sl, 9.8, 3.4, 5.2, C.aqua, 85); }
-    logo(sl, true, W / 2 - 2.3, 1.55, 4.6);
-    txt(sl, '“Se importa a gente transporta”', { x: 0, y: 3.65, w: W, h: 0.7, fontSize: 28, align: 'center', color: C.aqua, italic: true });
-    txt(sl, 'Matriz: Coronel Fabriciano – MG\nFiliais: Ipatinga / Santa Bárbara / Mariana / Itaúna – MG · Dias D’Ávila / Camaçari / Salvador – BA · Vitória – ES\nTelefone: (31) 3865-1600',
-      { x: 0.8, y: 4.75, w: W - 1.6, h: 1.1, fontSize: 12, align: 'center', color: C.menta });
-    bola(sl, W / 2 - 0.07, 6.35, 0.14, C.verm, 0);
+    if (FOTO.onibus) {
+      sl.addImage({ data: FOTO.onibus, x: -0.14, y: 0, w: 16.86, h: 7.59 });
+      sl.addShape(S.rect, { x: 0, y: 0, w: 4.77, h: H, fill: { color: C.teal, transparency: 18 }, line: { color: C.teal, transparency: 100 } });
+      if (FOTO.onibusRecorte) sl.addImage({ data: FOTO.onibusRecorte, x: 2.65, y: 0.65, w: 9.55, h: 6.54 });
+    } else { bola(sl, 7.2, -1.6, 7.6, C.teal, 70); bola(sl, 9.6, 3.6, 4.6, C.aqua, 82); }
+    logo(sl, true, 0.4, 0.6, 2.6);
+    txt(sl, [{ text: 'Obrigado!', options: { fontSize: 40, bold: true, color: C.branco, breakLine: true } }, { text: 'Qualidade · Avaliação de Limpeza', options: { fontSize: 13, bold: true, color: C.esc } }],
+      { x: 0.34, y: 2.0, w: 4.1, h: 1.35, fontFace: FB, valign: 'bottom' });
+    sl.addShape(S.rect, { x: 0.36, y: 3.5, w: 0.9, h: 0.07, fill: { color: C.aqua }, line: { color: C.aqua } });
+    txt(sl, '“Se importa a gente\ntransporta”', { x: 0.34, y: 3.68, w: 3.3, h: 0.7, fontSize: 15, italic: true, bold: true, color: C.branco });
+    txt(sl, [{ text: 'Matriz', options: { bold: true, color: C.branco, breakLine: true } }, { text: 'Coronel Fabriciano – MG', options: { color: C.menta, breakLine: true, paraSpaceAfter: 6 } },
+      { text: 'Filiais', options: { bold: true, color: C.branco, breakLine: true } }, { text: 'Ipatinga, Santa Bárbara, Mariana e Itaúna – MG\nDias D’Ávila, Camaçari e Salvador – BA\nVitória – ES', options: { color: C.menta, breakLine: true, paraSpaceAfter: 6 } },
+      { text: 'Telefone  ', options: { bold: true, color: C.branco } }, { text: '(31) 3865-1600', options: { color: C.menta } }],
+      { x: 0.34, y: 4.6, w: 3.4, h: 2.2, fontSize: 10.5, valign: 'top' });
+    bola(sl, 0.36, 6.95, 0.14, C.verm, 0);
     return pptx;
   }
 
