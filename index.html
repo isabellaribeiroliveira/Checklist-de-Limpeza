@@ -1438,16 +1438,18 @@ li.bom-linha:first-child { border-top: 0; }
 .modo-aud { display: inline-flex; align-items: center; gap: .35rem; align-self: flex-start; margin-top: .3rem; font-size: .76rem; font-weight: 800; letter-spacing: .04em; padding: .25rem .65rem; border-radius: 999px; background: var(--fundo-2); color: var(--suave); }
 .modo-aud.preenche { background: var(--o-claro); color: var(--petroleo-txt); }
 .modo-aud .ic { width: 14px; height: 14px; }
+.futuras summary { display: flex; align-items: center; gap: .5rem; font-weight: 700; cursor: pointer; }
+.futuras summary .ic { width: 18px; height: 18px; color: var(--petroleo-txt); }
 </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 71)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 72)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwZQ9O6ZFV4blN1_zZNJ1UyAU9IeMeoL6bZrLm5ruT-wjPH8eaZFb09sC8bgEF5BZY/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1463,12 +1465,12 @@ li.bom-linha:first-child { border-top: 0; }
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 5033, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 5042, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>71</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>72</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1617,7 +1619,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '71';
+  const VERSAO_SITE = '72';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -2094,7 +2096,7 @@ window.CHECKLISTS = {
           : a.finalizada ? '<span class="badge">Aguardando validação</span>'
           : `<span class="badge st-${a.situacao === 'atrasada' ? 'CANCELADO' : 'PLANEJADO'}">${SITUACAO[a.situacao] || STATUS[a.status]}</span>`;
         return `<button class="aud-card st-${a.finalizada ? 'REALIZADO' : a.status} ${a.situacao === 'atrasada' ? 'atrasada' : ''}" data-auditoria="${esc(a.id)}">
-          <span class="aud-ciclo">${ciclo(a)}${a.teste ? ' <span class="badge-teste">TESTE</span>' : ''}</span>
+          <span class="aud-ciclo">${a.ciclo}º Semestre/${String(a.ano).slice(2)} · ${ciclo(a)}${a.teste ? ' <span class="badge-teste">TESTE</span>' : ''}</span>
           <strong>${esc(a.filial_nome)}</strong>
           <span class="aud-locais">${ic('map-pin')}${locaisAud(a).map(esc).join(' · ')}</span>
           ${prazoHTML(a)}
@@ -2103,14 +2105,21 @@ window.CHECKLISTS = {
           ${q ? `<small>Avaliador: ${esc(a.auditores.join(', '))}</small><span class="modo-aud ${podePreencher(a) ? 'preenche' : ''}">${ic(podePreencher(a) ? 'pen-line' : 'eye')}${podePreencher(a) ? 'Você preenche' : 'Acompanhar'}</span>` : a.minha === false ? `<small class="colega">Rodada da filial realizada por ${esc(a.auditores.join(', '))}</small>` : ''}
         </button>`;
       };
-      const afazer = lista.filter((a) => !a.finalizada), feitas = lista.filter((a) => a.finalizada);
+      let afazer = lista.filter((a) => !a.finalizada); const feitas = lista.filter((a) => a.finalizada);
+      // Qualidade: as rodadas de semestres que ainda não chegaram ficam separadas (são planejamento, não estão em curso)
+      const hj = (lista[0] && lista[0].hoje) || hojeISO(), semHoje = Number(hj.slice(0, 4)) * 2 + (Number(hj.slice(5, 7)) <= 6 ? 0 : 1);
+      const futuras = q ? afazer.filter((a) => !a.teste && seq(a) > semHoje) : [];
+      afazer = afazer.filter((a) => !futuras.includes(a));
       el.innerHTML = `<h2 class="titulo-sec">${q ? 'Em andamento' : 'Para fazer'}</h2>
         ${afazer.length ? `<div class="auditorias">${afazer.map(card).join('')}</div>`
           : !q && (d.programadas || []).length ? `<div class="auditorias">${d.programadas.map((p) => `<div class="aud-card programada"><span class="aud-ciclo">${ciclo(p)}</span><strong>${esc(p.filial_nome)}</strong>
               <span class="aud-locais">${ic('map-pin')}${[p.filial_nome].concat(p.pontos || []).map(esc).join(' · ')}</span>
               <span class="aviso-programada">${ic('clock')}${esc(p.motivo)}</span></div>`).join('')}</div>
               <p class="suave" style="margin-top:.6rem">Ela aparece para preencher assim que a escala estiver confirmada e chegar a data de liberação.</p>`
-          : `<div class="bloco vazio-curto"><p class="suave">${q ? 'Nenhuma auditoria planejada.' : 'Nenhuma auditoria liberada para você agora. Quando a Qualidade confirmar a escala e chegar a data de liberação, ela aparece aqui.'}</p></div>`}
+          : `<div class="bloco vazio-curto"><p class="suave">${q ? 'Nenhuma auditoria em andamento neste semestre.' : 'Nenhuma auditoria liberada para você agora. Quando a Qualidade confirmar a escala e chegar a data de liberação, ela aparece aqui.'}</p></div>`}
+        ${futuras.length ? `<details class="mapa bloco futuras"><summary>${ic('calendar-days')}Próximas rodadas planejadas (${futuras.length}) · ${esc([...new Set(futuras.map((a) => a.ciclo + 'º Semestre/' + a.ano))].join(', '))}</summary>
+          <p class="suave" style="margin:.6rem 0 1rem">Ainda não estão em curso: são o planejamento do Cronograma. Aparecem em "Em andamento" quando o semestre chegar.</p>
+          <div class="auditorias">${futuras.map(card).join('')}</div></details>` : ''}
         ${q ? '' : `<h2 class="titulo-sec">Finalizadas</h2>
         ${feitas.length ? `<div class="auditorias">${feitas.map(card).join('')}</div>` : '<div class="bloco vazio-curto"><p class="suave">Você ainda não tem auditorias finalizadas.</p></div>'}`}`;
     }, '#lista');
