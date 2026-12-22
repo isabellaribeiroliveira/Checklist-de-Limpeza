@@ -1165,16 +1165,248 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
 .ck-linha.fechado .ck-ic { background: var(--fundo-2); color: var(--suave); }
 .ck-linha.na-fila { cursor: default; }
 .ck-linha em { align-self: flex-start; margin-top: .3rem; }
-  </style>
+  
+/* ============ Acabamento visual v67: só aparência, a disposição das telas e do checklist continua igual ============ */
+:root { --raio: 18px; --raio-p: 12px; --campo: #FAFCFB;
+  --sombra: 0 1px 1px rgba(2, 61, 58, .04), 0 2px 6px rgba(2, 61, 58, .05), 0 10px 28px rgba(2, 61, 58, .07);
+  --sombra-forte: 0 2px 8px rgba(2, 61, 58, .10), 0 22px 50px rgba(2, 61, 58, .16); }
+:root[data-tema='escuro'] { --campo: #0F2422; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema='claro']) { --campo: #0F2422; } }
+body { background-color: var(--fundo); background-image: radial-gradient(1100px 600px at 100% -10%, color-mix(in srgb, var(--aqua) 10%, transparent), transparent 70%),
+  radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, var(--verde-marca) 8%, transparent), transparent 70%); background-attachment: fixed; }
+
+/* cabeçalho verde-escuro institucional */
+.topo { background: linear-gradient(100deg, #023D3A 0%, #03504B 55%, #04665E 100%) !important; color: #EAF6F4; border-bottom: 0 !important;
+  box-shadow: 0 8px 26px rgba(2, 61, 58, .22) !important; backdrop-filter: none !important; }
+.topo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--aqua) 0 82%, var(--vermelho-marca) 82% 100%); pointer-events: none; }
+.topo .marca-texto strong { color: #fff; }
+.topo .marca-texto small { color: #9FD9D3; }
+.topo .marca-ic { background: #1CCFC9; color: #023D3A; box-shadow: 0 4px 14px rgba(28, 207, 201, .35); }
+.topo .nav { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+.topo .nav-link { color: #CFE7E3; }
+.topo .nav-link .ic { opacity: .85; }
+.topo .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.topo .nav-link.ativo { background: #F3F8F6; color: #023D3A; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+.topo .nav-link.ativo .ic { opacity: 1; color: #007A6E; }
+.topo .logo-topo.cor { display: none !important; }
+.topo .logo-topo.branca { display: block !important; }
+.topo .sep-usuario { background: rgba(255, 255, 255, .2) !important; }
+.topo .perfil-btn { color: #fff; }
+.topo .perfil-btn:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .14); }
+.topo .perfil-txt small { color: #9FD9D3; }
+.topo .avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+.topo .icone-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: #EAF6F4; }
+.topo .icone-btn:hover { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .3); }
+
+/* títulos com acabamento */
+.pagina h1 { letter-spacing: -.01em; color: var(--tinta); }
+:root:not([data-tema='escuro']) .pagina h1 { color: #023D3A; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema='claro']) .pagina h1 { color: var(--tinta); } }
+.titulo-sec { color: var(--tinta); }
+
+/* blocos e cartões: cantos maiores, borda mais leve e sombra em camadas */
+.bloco, .card, .secao, .aud-card, .escolha-item, .crono-filial, .rodada, .barra-planilha, .lista-ck, .ciclo, .critico, .obs { border-color: color-mix(in srgb, var(--linha) 75%, transparent) !important; }
+.bloco, .card, .secao, .crono-filial, .lista-ck { border-radius: var(--raio); box-shadow: var(--sombra); }
+.aud-card, .escolha-item, .card.clicavel, .clicavel.card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s; }
+.aud-card:hover, .escolha-item:not(.fechado):hover { transform: translateY(-3px); box-shadow: var(--sombra-forte); }
+@media (prefers-reduced-motion: reduce) { .aud-card:hover, .escolha-item:hover { transform: none; } }
+
+/* botões */
+.btn { border-radius: var(--raio-p); letter-spacing: .01em; transition: transform .12s, box-shadow .18s, background-color .18s, filter .18s; }
+.btn.primario { background: linear-gradient(180deg, #0A9C8F, #007A6E); box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 6px 16px rgba(0, 122, 110, .28); }
+.btn.primario:hover { filter: brightness(1.06); box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 10px 22px rgba(0, 122, 110, .34); }
+.btn.sec { background: var(--superficie); border: 1.5px solid color-mix(in srgb, var(--verde-marca) 35%, var(--linha)); color: var(--petroleo-txt); }
+.btn.sec:hover { background: color-mix(in srgb, var(--menta) 55%, var(--superficie)); border-color: var(--verde-marca); }
+.btn:active { transform: translateY(1px) scale(.99); }
+
+/* campos */
+input, select, textarea { background-color: var(--campo) !important; border: 1.5px solid var(--linha) !important; border-radius: var(--raio-p); transition: border-color .15s, box-shadow .15s; }
+input:hover, select:hover, textarea:hover { border-color: var(--linha-forte) !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--petroleo) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--aqua) 22%, transparent) !important; outline: none; }
+label { color: var(--tinta-2); }
+
+/* tabelas */
+table { border-radius: 14px; overflow: hidden; }
+thead th { background: color-mix(in srgb, var(--menta) 45%, var(--superficie)); color: var(--petroleo-txt); font-size: .74rem; letter-spacing: .08em; }
+tbody tr:hover td { background: color-mix(in srgb, var(--menta) 30%, var(--superficie)); }
+th, td { border-bottom-color: color-mix(in srgb, var(--linha) 70%, transparent); }
+
+/* chips e selos */
+.badge { letter-spacing: .02em; padding: .25em .75em; }
+.faixa-email { border-radius: 16px; background: linear-gradient(90deg, color-mix(in srgb, var(--r-claro) 85%, var(--superficie)), var(--superficie) 70%); }
+
+/* formulário: mesma lista, acabamento mais caprichado */
+.secao { overflow: hidden; }
+.secao h3 { position: relative; padding-left: 1.45rem; font-size: 1.12rem; letter-spacing: .01em; color: var(--petroleo-txt);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--menta) 85%, var(--superficie)), color-mix(in srgb, var(--menta) 25%, var(--superficie))); border-bottom: 1px solid color-mix(in srgb, var(--linha) 70%, transparent); }
+.secao h3::before { content: ""; position: absolute; left: .8rem; top: 50%; width: 4px; height: 1.1em; transform: translateY(-50%); border-radius: 4px; background: var(--verde-marca); }
+.item { transition: background-color .2s; }
+.item:hover { background: color-mix(in srgb, var(--menta) 18%, var(--superficie)); }
+.item-nome { font-weight: 600; color: var(--tinta); }
+.item.feito .item-nome { color: var(--tinta-2); }
+.notas { background: color-mix(in srgb, var(--fundo-2) 80%, var(--superficie)); border: 1px solid color-mix(in srgb, var(--linha) 60%, transparent); border-radius: 16px; gap: 5px; padding: 5px; }
+.nota { border-radius: 12px; min-height: 52px; }
+.nota:not(.sel):hover { background: var(--superficie); box-shadow: 0 1px 4px rgba(2, 61, 58, .08); }
+.nota b { font-size: 1.32rem; }
+.nota.sel { box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25); transform: translateY(-1px); }
+.nota.sel span { font-weight: 600; }
+.tab { border-radius: 14px; transition: transform .15s, box-shadow .15s; }
+.tab:not(.ativa):hover { transform: translateY(-1px); box-shadow: var(--sombra); }
+.tab.ativa { background: linear-gradient(180deg, #0A9C8F, #007A6E); border-color: #007A6E; }
+.barra-envio { border-radius: 18px !important; box-shadow: 0 -2px 10px rgba(2, 61, 58, .06), 0 18px 40px rgba(2, 61, 58, .22) !important; border: 1px solid color-mix(in srgb, var(--linha) 70%, transparent) !important; }
+.prog { border-radius: 999px; overflow: hidden; }
+.prog span { background: linear-gradient(90deg, var(--aqua), var(--verde-marca)) !important; }
+.evidencia { border-radius: 14px; }
+
+/* modais */
+.modal { border-radius: 22px; box-shadow: 0 30px 80px rgba(2, 30, 28, .35); }
+.modal-fundo { backdrop-filter: blur(3px); }
+
+/* tela de entrada: fundo verde-escuro inteiro e cartão de acesso flutuante */
+.login { background: radial-gradient(120% 90% at 0% 0%, #0E6B64 0%, #023D3A 55%, #01302D 100%); grid-template-columns: 1.15fr 1fr; align-items: center; overflow: hidden; }
+.login::before { content: ""; position: absolute; left: -160px; bottom: -220px; width: 560px; height: 560px; border-radius: 50%; background: rgba(28, 207, 201, .08); pointer-events: none; }
+.login::after { content: ""; position: absolute; right: 16%; top: -150px; width: 360px; height: 360px; border-radius: 50%; border: 40px solid rgba(255, 255, 255, .04); pointer-events: none; }
+.login .login-lado { background: none !important; justify-content: center; gap: 1.4rem; }
+.login .login-lado::before, .login .login-lado::after, .login .bola-extra { display: none !important; }
+.login .login-lado h1 { margin: 0; line-height: 1; }
+.login .login-lado > p { margin: 0; color: #CFE7E3; max-width: 30ch; }
+.login .login-form { position: relative; z-index: 1; background: #F3F8F6; color: #13272A; border-radius: 24px; border: 0; box-shadow: 0 30px 80px rgba(0, 0, 0, .32); padding: 2.1rem 1.9rem; }
+.login .login-form h2 { color: #023D3A; font-size: 1.85rem; margin: 0; }
+.login .login-form .suave { color: #5A7470; }
+.login .login-form label { color: #34494D; font-weight: 700; }
+.login .login-form input { background: #FAFCFB !important; color: #13272A; border-color: #CADCD7 !important; min-height: 50px; }
+.login .login-form .btn.primario { min-height: 52px; font-size: 1.05rem; border-radius: 14px; }
+.login .login-form .link, .login .login-form a { color: #007A6E; }
+.ficha-exemplo { position: relative; width: 360px; max-width: 100%; background: #F3F8F6; color: #13272A; border-radius: 18px; padding: 18px 18px 16px; margin: .6rem 0 .4rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28); transform: rotate(-2deg); animation: ficha-entra .7s cubic-bezier(.2, .8, .2, 1) both; }
+.ficha-exemplo::before { content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 90px; height: 22px; border-radius: 8px; background: #9FD9D3; }
+.ficha-exemplo header { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 800; letter-spacing: .1em; color: #007A6E; }
+.ficha-exemplo header span:last-child { color: #5A7470; }
+.ficha-exemplo ul { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .45rem; font-size: .9rem; }
+.ficha-exemplo li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-bottom: .4rem; border-bottom: 1px dashed #D3E3DF; }
+.ficha-exemplo li:last-child { border-bottom: 0; }
+.ficha-exemplo li b { font: 800 .78rem/1 var(--fonte-titulo); padding: .3em .6em; border-radius: 6px; color: #fff; background: #007A6E; }
+.ficha-exemplo li b.n-B { background: #3FB8AE; color: #023D3A; }
+.ficha-exemplo .carimbo { position: absolute; right: 14px; bottom: 16px; border: 2.5px solid #007A6E; color: #007A6E; font-weight: 800; font-size: .92rem; letter-spacing: .14em;
+  padding: .2rem .65rem; border-radius: 999px; transform: rotate(-12deg); background: rgba(243, 248, 246, .9); animation: carimbo 1s .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes ficha-entra { from { opacity: 0; transform: translateY(14px) rotate(-4deg); } }
+@keyframes carimbo { from { opacity: 0; transform: rotate(-12deg) scale(1.8); } }
+@media (prefers-reduced-motion: reduce) { .ficha-exemplo, .ficha-exemplo .carimbo { animation: none; } }
+.login .escala { margin-top: .2rem; }
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; align-items: start; }
+  .login .login-lado { padding-bottom: 1rem; gap: 1rem; }
+  .ficha-exemplo { display: none; }
+  .login .login-form { margin: 0 auto 2rem; }
+}
+
+/* ============ Layout v67: no computador o menu vai para uma barra lateral verde-escura ============ */
+@media (min-width: 1100px) {
+  :root { --lateral: 84px; }
+  #app:has(> .topo) { padding-left: var(--lateral); }
+  .topo { position: fixed !important; inset: 0 auto 0 0; width: var(--lateral); transition: width .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s; overflow-x: hidden; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 1.6rem;
+    padding: 1.5rem 1rem 1.2rem !important; overflow-y: auto; scrollbar-width: none; z-index: 30;
+    background: linear-gradient(180deg, #023D3A 0%, #03504B 60%, #04665E 100%) !important; box-shadow: 6px 0 30px rgba(2, 61, 58, .18) !important; }
+  .topo::after { left: auto; right: 0; top: 0; bottom: 0; width: 3px; height: auto; background: linear-gradient(180deg, var(--aqua) 0 82%, var(--vermelho-marca) 82% 100%); }
+  .topo .marca { padding: 0 .4rem; }
+  .topo .marca-texto small { display: block !important; }
+  .topo .nav { flex-direction: column; flex: 1; max-width: none; background: none; box-shadow: none; -webkit-mask-image: none; mask-image: none; padding: 0; gap: .3rem; overflow: visible; }
+  .topo .nav::before { content: "MENU"; font-size: .68rem; font-weight: 800; letter-spacing: .18em; color: #7FBDB6; padding: 0 1rem .35rem; }
+  .topo .nav-link { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .72em 1rem; border-radius: 12px; font-size: .98rem; text-align: left; position: relative; }
+  .topo .nav-link .ic { width: 20px; height: 20px; flex: none; display: inline-block !important; }
+  .topo .nav-link.ativo::after { left: auto; right: .9rem; top: 50%; bottom: auto; margin: -3px 0 0; width: 6px; height: 6px; }
+  .topo .usuario { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: .7rem .5rem; margin: 0; padding: 1rem .2rem 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .topo .usuario .logo-topo { grid-column: 1 / -1; height: 30px !important; margin: 0 0 .3rem .4rem; display: block !important; }
+  .topo .usuario .logo-topo.cor { display: none !important; }
+  .topo .sep-usuario { display: none !important; }
+  .topo .perfil-btn { grid-column: 1 / -1; width: 100%; padding: .35rem .6rem .35rem .35rem; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .1); border-radius: 14px; }
+  .topo .perfil-txt { display: flex !important; }
+  .faixa-email { max-width: 1200px; }
+  .barra-envio { left: calc(50% + var(--lateral) / 2) !important; width: min(1160px, calc(100% - var(--lateral) - 32px)) !important; }
+  .pagina { padding-top: 2.2rem; }
+}
+
+/* ============ Layout v67 no celular: menu embaixo, ao alcance do polegar ============ */
+@media (max-width: 760px) {
+  .topo .usuario .logo-topo, .topo .usuario .logo-topo.branca { display: none !important; }
+  .topo { flex-wrap: nowrap !important; }
+  .topo .usuario { margin-left: auto; gap: .45rem; }
+  .topo .marca { min-width: 0; }
+  .topo { padding-top: calc(.6rem + env(safe-area-inset-top, 0px)) !important; padding-bottom: .6rem !important; }
+  .topo .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; max-width: none; border-radius: 20px 20px 0 0; margin: 0; gap: .15rem;
+    padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, #03504B, #023D3A) !important;
+    box-shadow: 0 -8px 26px rgba(2, 61, 58, .28) !important; -webkit-mask-image: none; mask-image: none; justify-content: space-around; }
+  .topo .nav-link { flex: 1 0 68px; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .45em .3em; font-size: .7rem; border-radius: 14px; }
+  .topo .nav-link .ic { display: inline-block !important; width: 21px; height: 21px; }
+  .topo .nav-link.ativo { background: rgba(28, 207, 201, .16); color: #fff; box-shadow: none; }
+  .topo .nav-link.ativo .ic { color: #1CCFC9; }
+  .topo .nav-link.ativo::after { bottom: auto; top: 3px; }
+  #app:has(> .topo) { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  html:has(.barra-envio) .topo .nav { display: none; }
+  html:has(.barra-envio) #app { padding-bottom: 0; }
+}
+
+/* barra lateral estreita (só ícones); ao passar o mouse ela abre por cima do conteúdo, sem empurrar a página */
+@media (min-width: 1100px) {
+  .topo { padding: 1.3rem .9rem 1.1rem !important; }
+  .topo .marca { padding: 0; justify-content: flex-start; }
+  .topo .marca-ic { flex: none; }
+  .topo .marca-texto, .topo .nav-link span, .topo .nav::before, .topo .perfil-txt, .topo .usuario .logo-topo.branca { opacity: 0; white-space: nowrap; transition: opacity .15s; }
+  .topo .nav::before { height: 0; padding: 0; overflow: hidden; }
+  .topo .nav-link { padding: .72em .95rem; }
+  .topo .usuario { grid-template-columns: 1fr; justify-items: start; }
+  .topo .usuario .logo-topo.branca { height: 0 !important; margin: 0 !important; }
+  .topo .perfil-btn { width: auto; background: none; border-color: transparent; padding: .2rem; }
+  .topo:hover, .topo:focus-within { width: 252px; box-shadow: 14px 0 40px rgba(2, 30, 28, .35) !important; }
+  .topo:hover .marca-texto, .topo:focus-within .marca-texto, .topo:hover .nav-link span, .topo:focus-within .nav-link span,
+  .topo:hover .nav::before, .topo:focus-within .nav::before, .topo:hover .perfil-txt, .topo:focus-within .perfil-txt,
+  .topo:hover .usuario .logo-topo.branca, .topo:focus-within .usuario .logo-topo.branca { opacity: 1; transition-delay: .08s; }
+  .topo:hover .nav::before, .topo:focus-within .nav::before { height: auto; padding: 0 1rem .35rem; }
+  .topo:hover .usuario, .topo:focus-within .usuario { grid-template-columns: auto auto 1fr; }
+  .topo:hover .usuario .logo-topo.branca, .topo:focus-within .usuario .logo-topo.branca { height: 30px !important; margin: 0 0 .3rem .4rem !important; }
+  .topo:hover .perfil-btn, .topo:focus-within .perfil-btn { width: 100%; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .1); padding: .35rem .6rem .35rem .35rem; }
+  .topo .nav-link.ativo::after { opacity: 0; }
+  .topo:hover .nav-link.ativo::after { opacity: 1; }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .topo { transition: none; } }
+
+/* tela de entrada v68: informação em blocos alinhados, sem a ficha de exemplo */
+.login .login-lado { align-items: flex-start; gap: 2.2rem; padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 6vw, 5.5rem); }
+.login .logo-login { width: 150px; margin: 0; }
+.login-texto { display: flex; flex-direction: column; gap: .9rem; max-width: 560px; }
+.login-rotulo { display: inline-flex; align-items: center; gap: .5rem; align-self: flex-start; padding: .35rem .85rem .35rem .45rem; border-radius: 999px;
+  background: rgba(28, 207, 201, .12); border: 1px solid rgba(28, 207, 201, .28); color: #9FE3DE; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.login-rotulo .ic { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: #1CCFC9; color: #023D3A; }
+.login .login-texto h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0; }
+.login .login-texto p { margin: 0; font-size: 1.12rem; color: #CFE7E3; max-width: 36ch; }
+.login-passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; width: 100%; max-width: 600px; }
+.login-passos li { display: flex; flex-direction: column; gap: .2rem; padding: 1rem; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .09); }
+.login-passos li span { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(28, 207, 201, .16); color: #1CCFC9; margin-bottom: .45rem; }
+.login-passos li span .ic { width: 20px; height: 20px; }
+.login-passos li b { color: #fff; font-size: 1rem; }
+.login-passos li small { color: #A9CFCA; font-size: .82rem; line-height: 1.35; }
+.login-escala { display: flex; flex-direction: column; gap: .55rem; }
+.login-escala > small { color: #7FBDB6; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.login .login-escala .escala { margin: 0; gap: .5rem .9rem; font-size: .9rem; color: #DCEFEC; }
+@media (max-width: 900px) {
+  .login .login-lado { gap: 1.3rem; padding-bottom: 1.2rem; }
+  .login .logo-login { width: 120px; }
+  .login-passos, .login-escala { display: none; }
+}
+
+html:has(.login), html:has(.login) body { background: #01302D !important; }
+.login { min-height: 100vh; min-height: 100dvh; }
+</style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 67)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 68)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbzViljTAP1dDDcfjQ6Tj3LbUQb8wbHStpLpRB78mIWiL4QMgMWHWX-SdX2lutoRezCq/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1190,12 +1422,12 @@ body::after { width: 340px; height: 340px; left: -130px; bottom: -110px; backgro
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 4715, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 4973, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>67</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>68</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1344,7 +1576,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '67';
+  const VERSAO_SITE = '68';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1619,7 +1851,7 @@ window.CHECKLISTS = {
     };
     window.scrollTo(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)); tenta();
   }
-  function medirTopo() { const h = $('.topo'); if (h) document.documentElement.style.setProperty('--topo', h.offsetHeight + 'px'); }
+  function medirTopo() { const h = $('.topo'); if (h) document.documentElement.style.setProperty('--topo', (matchMedia('(min-width: 1100px)').matches ? 0 : h.offsetHeight) + 'px'); } // no computador o menu fica na lateral
   window.addEventListener('resize', medirTopo);
 
   function topo(ativo) {
@@ -1640,16 +1872,16 @@ window.CHECKLISTS = {
   VIEWS.login = function () {
     app.innerHTML = `<main class="login">
       <section class="login-lado"><span class="bola-extra" aria-hidden="true"></span>
-        <div class="login-topo"><span class="marca-ic grande">${ic('clipboard-check')}</span><img class="logo-login" src="${LOGO_BRANCA}" alt="Univale"></div>
-        <h1>Checklist de limpeza</h1>
-        <p>Inspeção de veículos, garagens e pontos de apoio.</p>
-        <ul class="destaques">
-          <li>${ic('smartphone')}<div><b>Preenchimento no celular</b><span>Veículo por veículo, local por local</span></div></li>
-          <li>${ic('camera')}<div><b>Evidência com foto</b><span>Motivo e foto quando a nota é baixa</span></div></li>
-          <li>${ic('badge-check')}<div><b>Resultado validado</b><span>Notas, estratificado e apresentação</span></div></li>
-          <li>${ic('bell-ring')}<div><b>Avisos por e-mail</b><span>Auditorias, prazos e resultados</span></div></li>
+        <img class="logo-login" src="${LOGO_BRANCA}" alt="Univale">
+        <div class="login-texto"><span class="login-rotulo">${ic('clipboard-check')} Qualidade · REG-UTL-176</span>
+          <h1>Checklist de limpeza</h1>
+          <p>Inspeção de veículos, garagens e pontos de apoio, do celular ao resultado validado.</p></div>
+        <ul class="login-passos">
+          <li><span>${ic('smartphone')}</span><b>Preencha</b><small>no celular, item por item</small></li>
+          <li><span>${ic('camera')}</span><b>Registre</b><small>foto e motivo quando a nota é baixa</small></li>
+          <li><span>${ic('badge-check')}</span><b>Acompanhe</b><small>resultado validado pela Qualidade</small></li>
         </ul>
-        <ul class="escala">${ORDEM.map((n) => `<li><b class="chip n-${n}">${n}</b>${NOMES[n]}</li>`).join('')}</ul>
+        <div class="login-escala"><small>Escala de notas</small><ul class="escala">${ORDEM.map((n) => `<li><b class="chip n-${n}">${n}</b>${NOMES[n]}</li>`).join('')}</ul></div>
       </section>
       <form class="login-form" id="fLogin" autocomplete="on">
         <div class="login-form-cab"><span class="marca-ic">${ic('lock')}</span><div><h2>Entrar</h2><p class="suave">Use o usuário e a senha recebidos da Qualidade.</p></div></div>
@@ -3109,7 +3341,15 @@ window.CHECKLISTS = {
     // a foto de fundo se repete em vários slides: versão menor para o arquivo não pesar
     const reduzir = (src, larg, q) => new Promise((ok) => { if (!src) return ok(src); const im = new Image(); im.onload = () => { const k = Math.min(1, larg / im.width), cv = document.createElement('canvas');
       cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL('image/jpeg', q)); }; im.onerror = () => ok(src); im.src = src; });
-    const fundoLeve = FOTO.onibus ? (state.fundoLeve || (state.fundoLeve = await reduzir(FOTO.onibus, 960, 0.55))) : '';
+    // recorta a foto no formato exato do espaço (corta as sobras do centro para fora), para nunca esticar nem achatar
+    const cortar = (src, w, h, larg = 1400, q = 0.8) => new Promise((ok) => { if (!src) return ok(src); const im = new Image();
+      im.onload = () => { const ar = w / h, iar = im.width / im.height; let sw = im.width, sh = im.height, sx = 0, sy = 0;
+        if (iar > ar) { sw = sh * ar; sx = (im.width - sw) / 2; } else { sh = sw / ar; sy = (im.height - sh) / 2; }
+        const cv = document.createElement('canvas'); cv.width = Math.round(Math.min(larg, sw)); cv.height = Math.round(cv.width / ar);
+        cv.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); ok(cv.toDataURL('image/jpeg', q)); };
+      im.onerror = () => ok(src); im.src = src; });
+    const fundoLeve = FOTO.onibus ? (state.fundoLeve || (state.fundoLeve = await cortar(FOTO.onibus, W, H, 960, 0.55))) : '';
+    const fotoSecao = (FOTO.frota || FOTO.onibus) ? (state.fotoSecao || (state.fotoSecao = await cortar(FOTO.frota || FOTO.onibus, W - 7.9, H, 900, 0.7))) : '';
     // fotos das evidências: busca várias ao mesmo tempo antes de montar os slides
     const obsRodada = d.observacoesRodada || [];
     const idsFotos = [...new Set((est.itensCriticos || []).flatMap((it) => it.fotos || []).concat(obsRodada.flatMap((o) => o.fotos))
@@ -3118,7 +3358,7 @@ window.CHECKLISTS = {
     const fila = idsFotos.slice();
     await Promise.all([0, 1, 2, 3].map(async () => { while (fila.length) { const id = fila.shift(); try { await fotoBase64(id); } catch (e) {} feitas++; carregando(`Buscando as fotos das evidências (${feitas}/${idsFotos.length})…`); } }));
     carregando('Montando os slides…');
-    const fundoFoto = (s2, src, cor, transp) => { if (CLARO && cor === C.teal) { cor = BEGE; transp = 9; } if (!src) return; s2.addImage({ data: src, x: 0, y: 0, w: W, h: H, sizing: { type: 'cover', w: W, h: H } });
+    const fundoFoto = (s2, src, cor, transp) => { if (CLARO && cor === C.teal) { cor = BEGE; transp = 9; } if (!src) return; s2.addImage({ data: src, x: 0, y: 0, w: W, h: H });
       s2.addShape(S.rect, { x: 0, y: 0, w: W, h: H, fill: { color: cor, transparency: transp }, line: { color: cor, transparency: 100 } }); };
 
     /* 1. Capa: foto do ônibus inteira, faixa verde à esquerda e o ônibus "saindo" da faixa (como nas apresentações da Qualidade) */
@@ -3165,7 +3405,7 @@ window.CHECKLISTS = {
     const secao = (t, sub, chips, etapa) => {
       nSecao++;
       const s2 = pptx.addSlide(); s2.background = { color: C.esc };
-      if (fundoLeve) { s2.addImage({ data: fundoLeve, x: 7.9, y: 0, w: W - 7.9, h: H, sizing: { type: 'cover', w: W - 7.9, h: H } });
+      if (fotoSecao) { s2.addImage({ data: fotoSecao, x: 7.9, y: 0, w: W - 7.9, h: H });
         s2.addShape(S.rect, { x: 7.9, y: 0, w: W - 7.9, h: H, fill: { color: C.verde, transparency: 30 }, line: { color: C.verde, transparency: 100 } }); }
       else ret(s2, 7.9, 0, W - 7.9, H, C.verde);
       bola(s2, 6.4, -1.3, 3.4, C.aqua, 88); bola(s2, -1.1, 5.6, 2.8, C.aqua, 90);
@@ -3207,7 +3447,7 @@ window.CHECKLISTS = {
       txt(sl, listaBR(locaisCk(k)) || f.nome, { x: 0.55, y: ts[1] ? 1.62 : 1.1, w: 5, h: 0.4, fontSize: 17, bold: true, color: C.esc, fit: 'shrink' });
       const nsCk = ['O', 'B', 'R', 'I'].filter((n) => c.contagem[n]);
       // as faixas das notas ocupam o espaço entre o título e o rodapé, sem encostar no número de itens
-      const yIni = 2.3, yFim = 6.1, passo = Math.min(1.12, (yFim - yIni) / Math.max(nsCk.length, 1)), hC = passo - 0.12;
+      const yIni = 2.3, yFim = 6.22, passo = nsCk.length >= 3 ? (yFim - yIni) / nsCk.length : 1.12, hC = passo - 0.12;
       nsCk.forEach((n, i) => {
         const y = yIni + i * passo;
         sl.addShape(S.roundRect, { x: 0.55, y, w: 4.75, h: hC, rectRadius: 0.12, fill: { color: C.menta }, line: { color: C.menta } });
@@ -3229,10 +3469,10 @@ window.CHECKLISTS = {
         });
       }
       const porUn = Math.round(c.total / Math.max(veics.length, 1));
-      txt(sl, String(porUn), { x: 0.55, y: 6.3, w: 1.3, h: 0.9, fontSize: 44, bold: true, color: C.aqua, fontFace: FB });
-      txt(sl, `Itens por\n${ehVeic ? 'carro' : 'local'}`, { x: 1.8, y: 6.48, w: 1.6, h: 0.6, fontSize: 12, color: C.menta });
+      txt(sl, String(porUn), { x: 0.55, y: 6.35, w: 1.0, h: 0.75, fontSize: 36, bold: true, color: C.aqua, fontFace: FB, valign: 'middle' });
+      txt(sl, `itens por\n${ehVeic ? 'carro' : 'local'}`, { x: 1.45, y: 6.4, w: 1.6, h: 0.65, fontSize: 11.5, color: C.menta, valign: 'middle' });
       // rosca + três cartões de leitura rápida
-      slideRosca(sl, c, 6.05, 0.75, 4.15);
+      slideRosca(sl, c, 6.05, 0.6, 4.15);
       const antK = a && a.checklists ? a.checklists[k] : null, dK = deltaTxt(c.nota, antK);
       const critK = (est.itensCriticos || []).filter((it) => it.checklist === k), bonsK = (est.itensBons || []).filter((it) => it.checklist === k), nBons = bonsK.reduce((t, x) => t + x.B, 0);
       const cards = [
@@ -3240,7 +3480,7 @@ window.CHECKLISTS = {
         ['Regular / Insatisf.', String(critK.length), critK.length ? (critK.length === 1 ? 'item a tratar' : 'itens a tratar') : 'nenhum item crítico', critK.length ? 'C8102E' : '007A6E'],
         ['Notas Bom', String(nBons), nBons ? `em ${bonsK.length} ${bonsK.length === 1 ? 'item' : 'itens'} · atenção` : 'nenhuma nota Bom', nBons ? 'B07A00' : '007A6E']];
       cards.forEach((cd, i) => {
-        const y = 0.75 + i * 1.42, x = 10.5;
+        const y = 0.6 + i * 1.42, x = 10.5;
         if (i === 0) sl.addShape(S.roundRect, { x, y, w: 2.45, h: 1.28, rectRadius: 0.14, fill: { color: C.teal }, line: { color: C.teal } }); else vidro(sl, x, y, 2.45, 1.28);
         if (cd[3] && i) sl.addShape(S.rect, { x, y: y + 0.22, w: 0.06, h: 0.84, fill: { color: cd[3] }, line: { color: cd[3] } });
         txt(sl, cd[0], { x: x + 0.2, y: y + 0.08, w: 2.15, h: 0.28, fontSize: 10.5, bold: true, color: i ? C.menta : C.esc });
@@ -3255,20 +3495,22 @@ window.CHECKLISTS = {
       if (dK && antK !== null && antK !== undefined) frases.push(c.nota > antK + 0.004 ? `Melhorou em relação ao ${a.semestre}.` : c.nota < antK - 0.004 ? `Caiu em relação ao ${a.semestre}.` : `Igual ao ${a.semestre}.`);
       const locsK = est.locais.filter((l) => l.checklists[k]);
       if (locsK.length > 1) { const pl = locsK.slice().sort((x, y) => x.checklists[k].nota - y.checklists[k].nota)[0]; frases.push(`Menor nota por local: ${pl.local.replace(/^Garagem /, '')} (${nf(pl.checklists[k].nota)}).`); }
-      vidro(sl, 6.05, 5.12, 6.9, 1.42);
-      sl.addShape(S.rect, { x: 6.05, y: 5.34, w: 0.06, h: 0.98, fill: { color: C.aqua }, line: { color: C.aqua } });
+      // a leitura termina na mesma linha das faixas de nota (à esquerda)
+      const yL = 4.98, hL = 1.12;
+      vidro(sl, 6.05, yL, 6.9, Math.max(1.0, hL));
+      sl.addShape(S.rect, { x: 6.05, y: yL + 0.18, w: 0.06, h: Math.max(1.0, hL) - 0.36, fill: { color: C.aqua }, line: { color: C.aqua } });
       txt(sl, [{ text: 'LEITURA', options: { bold: true, color: C.aqua, fontSize: 10, charSpacing: 2, breakLine: true } }, { text: frases.join(' '), options: { color: C.branco, fontSize: 12.5 } }],
-        { x: 6.3, y: 5.2, w: 6.5, h: 1.26, valign: 'middle', fit: 'shrink' });
+        { x: 6.3, y: yL + 0.06, w: 6.5, h: Math.max(1.0, hL) - 0.12, valign: 'middle', fit: 'shrink' });
       if (veics.length) {
         const grupos = []; veics.forEach((v) => { let g = grupos.find((x) => x.g === v.grupo); if (!g) grupos.push(g = { g: v.grupo, c: [] }); g.c.push(v.coluna); });
         const tx = ehVeic ? 'Veículos: ' + grupos.map((g) => grupos.length > 1 ? `(${listaBR(g.c)})` : listaBR(g.c)).join(' • ') : 'Locais: ' + listaBR(veics.map((v) => v.coluna));
-        txt(sl, tx, { x: 6.05, y: 6.72, w: 6.9, h: 0.4, fontSize: 10.5, align: 'left', color: C.menta, fit: 'shrink' });
+        txt(sl, tx, { x: 6.05, y: 6.5, w: 6.9, h: 0.5, fontSize: 11, align: 'left', valign: 'middle', color: C.menta, fit: 'shrink' });
       }
       logo(sl, true, 0.55 + 3.6, H - 0.62, 1.15);
     });
 
     /* 4a. Observações registradas da rodada (como nos slides da Qualidade): um slide por observação, fotos na mesma disposição */
-    const fotoEm = async (s2, id, x, y, w, h) => { try { const src = await fotoBase64(id); s2.addImage({ data: src, x, y, w, h, sizing: { type: 'cover', w, h } }); } catch (e) {} };
+    const fotoEm = async (s2, id, x, y, w, h) => { try { const src = await cortar(await fotoBase64(id), w, h, 1200, 0.85); s2.addImage({ data: src, x, y, w, h }); } catch (e) {} };
     if (obsRodada.length || (est.evidencias || []).length) {
       const nFotos = obsRodada.length ? obsRodada.reduce((t, o) => t + o.fotos.length, 0) : (est.evidencias || []).reduce((t, e2) => t + (e2.fotos || []).length, 0);
       secao('Observações de campo', 'O que foi visto e onde', [[String((est.itensCriticos || []).length), 'itens Regular/Insatisf.'],
@@ -3399,13 +3641,18 @@ window.CHECKLISTS = {
     /* 6. Resultado com comparação */
     sl = pptx.addSlide(); sl.background = { color: C.esc };
     ret(sl, 7.0, 0, W - 7.0, H, C.verde);
-    txt(sl, semLongo.replace(' • ', ' '), { x: 0.7, y: 1.6, w: 5.8, h: 0.4, fontSize: 14, bold: true, color: C.aqua });
+    // à esquerda, o bloco começa na altura da tabela e termina na mesma linha dela
+    txt(sl, semLongo.replace(' • ', ' '), { x: 0.7, y: 0.7, w: 5.8, h: 0.4, fontSize: 14, bold: true, color: C.aqua });
     txt(sl, [{ text: 'Avaliação do\nServiço de Limpeza', options: { fontSize: 32, breakLine: true } }, { text: listaBR(locais.map((x) => x.replace(/^Garagem /, ''))), options: { fontSize: 24, bold: true, color: C.teal } }],
-      { x: 0.7, y: 2.05, w: 6.0, h: 2.6 });
-    sl.addShape(S.roundRect, { x: 0.7, y: 4.95, w: 3.4, h: 1.5, rectRadius: 0.15, fill: { color: C.teal }, line: { color: C.teal } });
-    txt(sl, 'Nota final', { x: 0.95, y: 5.08, w: 3, h: 0.3, fontSize: 12, color: C.menta });
-    txt(sl, nf(r.final), { x: 0.95, y: 5.35, w: 3, h: 0.8, fontSize: 40, bold: true, fontFace: FB });
-    if (a && a.final !== null) txt(sl, `${a.semestre}: ${nf(a.final)}  (${r.final >= a.final ? '▲ +' : '▼ −'}${nf(Math.abs(r.final - a.final))})`, { x: 0.95, y: 6.05, w: 3.1, h: 0.3, fontSize: 10.5, color: C.menta });
+      { x: 0.7, y: 1.1, w: 6.0, h: 2.4, valign: 'top' });
+    sl.addShape(S.roundRect, { x: 0.7, y: 4.9, w: 3.3, h: 1.5, rectRadius: 0.15, fill: { color: C.teal }, line: { color: C.teal } });
+    txt(sl, 'Nota final', { x: 0.95, y: 5.02, w: 3, h: 0.3, fontSize: 12, bold: true, color: C.esc });
+    txt(sl, nf(r.final), { x: 0.95, y: 5.3, w: 3, h: 0.75, fontSize: 40, bold: true, fontFace: FB });
+    if (a && a.final !== null) txt(sl, `${deltaTxt(r.final, a.final)} vs ${a.semestre}`, { x: 0.95, y: 6.0, w: 3.0, h: 0.3, fontSize: 10.5, color: C.branco });
+    [[nf(positivoGeral, 1) + '%', 'notas Ótimo ou Bom'], [String(totalAval), 'itens avaliados']].forEach((k2, i) => {
+      vidro(sl, 4.15, 4.9 + i * 0.78, 2.55, 0.72);
+      txt(sl, [{ text: k2[0] + '  ', options: { bold: true, fontSize: 18, fontFace: FB, color: C.branco } }, { text: k2[1], options: { fontSize: 10.5, color: C.menta } }], { x: 4.3, y: 4.9 + i * 0.78, w: 2.35, h: 0.72, valign: 'middle', fit: 'shrink' });
+    });
     // tabela com acabamento de relatório: cabeçalho escuro, grupos discretos, nota colorida pela faixa e coluna de variação
     const comA = !!(a && a.final !== null && a.final !== undefined);
     const hd = (t, al) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: C.esc }, align: al || 'left', fontSize: 10.5 } });
@@ -3470,9 +3717,18 @@ window.CHECKLISTS = {
       const linhasR = [cabR].concat(recs.map((it) => [{ text: [{ text: it.item, options: { bold: true, breakLine: true } }, { text: nomeCk(it.checklist), options: { fontSize: 9, color: C.cinza } }] }]
         .concat(it.historico.map((h) => ({ text: h.ocorreu ? '●' : '○', options: { align: 'center', fontSize: 16, color: h.ocorreu ? 'D7263D' : 'B0CAC4' } })))
         .concat([{ text: String(it.seguidas), options: { align: 'center', bold: true } }, { text: (NIVEL_REC[it.nivel] || [''])[0], options: { align: 'center', bold: true, color: C.branco, fill: { color: corNv[it.nivel] || C.teal } } }])));
+      const rhR = Math.min(0.8, 3.6 / linhasR.length);
+      cartao(sl, 0.45, 1.45, W - 0.9, rhR * linhasR.length + 0.3);
+      // leitura logo abaixo da tabela, para não sobrar um vazio solto
+      const yLR = 1.45 + rhR * linhasR.length + 0.55, pior = recs.slice().sort((x, y) => y.seguidas - x.seguidas)[0];
+      vidro(sl, 0.45, yLR, W - 0.9, 1.0);
+      sl.addShape(S.rect, { x: 0.45, y: yLR + 0.18, w: 0.06, h: 0.64, fill: { color: 'E39A1E' }, line: { color: 'E39A1E' } });
+      txt(sl, [{ text: 'LEITURA', options: { bold: true, color: C.verde, fontSize: 10, charSpacing: 2, breakLine: true } },
+        { text: `${recs.length} ${recs.length === 1 ? 'item voltou' : 'itens voltaram'} a ficar Regular ou Insatisfatório. ${pior.item} (${nomeCk(pior.checklist)}) falhou em ${pior.seguidas} rodadas seguidas: tratar a causa, não só a limpeza do dia.`, options: { color: C.tinta, fontSize: 13 } }],
+        { x: 0.7, y: yLR + 0.05, w: W - 1.4, h: 0.9, valign: 'middle', fit: 'shrink' });
       sl.addTable(linhasR, { x: 0.6, y: 1.6, w: W - 1.2, colW: [4.6].concat(Array(semsR.length).fill((W - 1.2 - 4.6 - 3.2) / semsR.length)).concat([1.4, 1.8]), fontFace: FT, fontSize: 12, color: C.tinta,
-        fill: { color: C.branco }, border: BORDA, rowH: 0.55, valign: 'middle' });
-      txt(sl, '● falhou na rodada   ○ sem falha', { x: 0.6, y: H - 0.9, w: 6, h: 0.4, fontSize: 11, color: C.cinza });
+        fill: { color: C.branco }, border: BORDA, rowH: rhR, valign: 'middle' });
+      txt(sl, '● falhou na rodada   ○ sem falha', { x: 0.6, y: 1.45 + rhR * linhasR.length + 0.08, w: 6, h: 0.35, fontSize: 10.5, color: C.cinza });
       logo(sl, false, W - 1.75, H - 0.7, 1.3);
     }
 
@@ -3487,8 +3743,10 @@ window.CHECKLISTS = {
       const rotSem = ac.map((x) => x.semestre.replace(' Semestre/', ' Sem. '));
       const serie = (nome, fn) => { const v = ac.map(fn); return v.every((n) => n !== null && n !== undefined) ? { name: nome, labels: rotSem, values: v.map((n) => Math.round(n * 100) / 100) } : null; };
       const series = [serie('Nota final', (x) => x.final), serie('Geral Veículo', (x) => x.checklists.geral), serie('Predial Garagem', (x) => x.checklists.predial_garagem), serie('Parcial', (x) => x.checklists.parcial)].filter(Boolean);
+      const hTabA = 0.43 * 13 + 0.2; // mesma altura do cartão da tabela
+      vidro(sl, 0.45, 1.95, 3.85, 0.45 + hTabA - 1.95);
       sl.addChart(pptx.ChartType.line, series,
-        { x: 0.3, y: 2.0, w: 4.1, h: 4.6, chartColors: ['1CCFC9', 'F2A93B', 'E4572E', 'A79BFF'].slice(0, series.length), lineSize: 3, lineDataSymbolSize: 8, valAxisMinVal: 70, valAxisMaxVal: 100,
+        { x: 0.55, y: 2.05, w: 3.65, h: 0.45 + hTabA - 1.95 - 0.2, chartColors: ['1CCFC9', 'F2A93B', 'E4572E', 'A79BFF'].slice(0, series.length), lineSize: 3, lineDataSymbolSize: 8, valAxisMinVal: 70, valAxisMaxVal: 100,
           valAxisLabelColor: 'D6F0ED', catAxisLabelColor: 'D6F0ED', valAxisLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: true, legendPos: 'b', legendColor: 'D6F0ED', legendFontSize: 9,
           valGridLine: { color: '1E5A56', size: 0.5 }, catAxisLineShow: false, valAxisLineShow: false });
       const hc = (t, al) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: C.esc }, align: al || 'center' } });
@@ -3520,8 +3778,8 @@ window.CHECKLISTS = {
     for (let i = 0; i < acoes.length; i += 4) {
       sl = pptx.addSlide(); sl.background = { color: C.teal }; fundoFoto(sl, fundoLeve, C.teal, 10); trilha(sl, 'Plano', 0.1);
       bola(sl, -1.2, 5.2, 3.4, C.esc, 80); bola(sl, 11.4, -1.0, 3.0, C.aqua, 75);
-      txt(sl, `Plano de Ação • ${m ? m[1] + 'º Semestre' : sem}`, { x: 0, y: 0.45, w: W, h: 0.7, fontSize: 30, align: 'center' });
-      if (ro.fluig) txt(sl, `Item de controle no Fluig nº ${ro.fluig}`, { x: 0, y: 0.98, w: W, h: 0.35, fontSize: 14, align: 'center', bold: true, color: C.esc });
+      txt(sl, `Plano de Ação • ${m ? m[1] + 'º Semestre' : sem}`, { x: 0.9, y: 0.4, w: 6.4, h: 0.65, fontSize: 28, fontFace: FB });
+      if (ro.fluig) txt(sl, `Item de controle no Fluig nº ${ro.fluig}`, { x: 0.9, y: 0.98, w: 8, h: 0.35, fontSize: 13, bold: true, color: C.esc });
       const hc = (t) => ({ text: t, options: { bold: true, color: C.branco, fill: { color: C.esc }, align: 'center' } });
       const linhasP = [[hc('Ação'), hc('Responsável'), hc('Prazo')]].concat(acoes.slice(i, i + 4).map((a, j) => [{ text: [{ text: String(i + j + 1).padStart(2, '0') + '   ', options: { bold: true, color: C.teal, fontSize: 14 } }, { text: a.t }], options: { align: 'left' } }, { text: a.r, options: { align: 'center', bold: !!a.r } },
         { text: a.p, options: { align: 'center', bold: !!a.p } }]))
@@ -3534,7 +3792,7 @@ window.CHECKLISTS = {
 
     /* 10. Encerramento */
     sl = pptx.addSlide(); sl.background = { color: C.esc };
-    if (FOTO.frota) fundoFoto(sl, await reduzir(FOTO.frota, 1280, 0.62), C.esc, 28); else { bola(sl, -2, -2.2, 6, C.teal, 75); bola(sl, 9.8, 3.4, 5.2, C.aqua, 85); }
+    if (FOTO.frota) fundoFoto(sl, await cortar(FOTO.frota, W, H, 1280, 0.62), C.esc, 28); else { bola(sl, -2, -2.2, 6, C.teal, 75); bola(sl, 9.8, 3.4, 5.2, C.aqua, 85); }
     logo(sl, true, W / 2 - 2.3, 1.55, 4.6);
     txt(sl, '“Se importa a gente transporta”', { x: 0, y: 3.65, w: W, h: 0.7, fontSize: 28, align: 'center', color: C.aqua, italic: true });
     txt(sl, 'Matriz: Coronel Fabriciano – MG\nFiliais: Ipatinga / Santa Bárbara / Mariana / Itaúna – MG · Dias D’Ávila / Camaçari / Salvador – BA · Vitória – ES\nTelefone: (31) 3865-1600',
