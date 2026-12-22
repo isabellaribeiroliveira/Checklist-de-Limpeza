@@ -1428,16 +1428,26 @@ li.bom-linha:first-child { border-top: 0; }
 .bons-unico .bons-lista > li, .bons-unico li.bom-linha { break-inside: avoid; }
 .bons-unico .bons-lista > li, .bons-unico li.bom-linha { border-top: 0 !important; }
 .bons-unico .bom-linha { padding: .5rem .5rem; }
+
+/* Qualidade acompanhando uma auditoria de filial */
+.ck-linha.acompanhar { cursor: default; }
+.selo-acomp { flex: none; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .38rem .75rem; border-radius: 999px; background: var(--fundo-2); color: var(--suave); }
+.selo-acomp.andando { background: var(--r-claro); color: #9A5B00; }
+.aviso-acomp { display: flex; gap: .55rem; align-items: center; margin: -.3rem 0 .9rem; padding: .65rem .9rem; border-radius: 12px; background: color-mix(in srgb, var(--menta) 55%, var(--superficie)); color: var(--petroleo-txt); font-size: .92rem; font-weight: 500; }
+.aviso-acomp .ic { flex: none; width: 18px; height: 18px; }
+.modo-aud { display: inline-flex; align-items: center; gap: .35rem; align-self: flex-start; margin-top: .3rem; font-size: .76rem; font-weight: 800; letter-spacing: .04em; padding: .25rem .65rem; border-radius: 999px; background: var(--fundo-2); color: var(--suave); }
+.modo-aud.preenche { background: var(--o-claro); color: var(--petroleo-txt); }
+.modo-aud .ic { width: 14px; height: 14px; }
 </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 69)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 71)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbzViljTAP1dDDcfjQ6Tj3LbUQb8wbHStpLpRB78mIWiL4QMgMWHWX-SdX2lutoRezCq/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1453,12 +1463,12 @@ li.bom-linha:first-child { border-top: 0; }
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 5012, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 5033, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>69</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>71</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1607,7 +1617,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '69';
+  const VERSAO_SITE = '71';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1695,13 +1705,15 @@ window.CHECKLISTS = {
   // cada checklist pode ter o seu prazo (a Qualidade pode prorrogar só alguns)
   const prazoDoCk = (a, k) => (a && a.prazos && k && a.prazos[k]) || (a && a.prazo);
   // usa a data do servidor (não depende do relógio do celular)
+  // a Qualidade preenche só a auditoria de teste (ou uma em que esteja escalada); nas das filiais ela acompanha
+  const podePreencher = (a) => !a || (a.preencher !== undefined ? a.preencher !== false : !(ehQualidade() && !a.teste));
   const prazoEncerrado = (a, k) => { if (!a || a.finalizada) return false; const p = prazoDoCk(a, k); return !!(p && (a.hoje || hojeISO()) > p); };
 
   function lerSessao() { try { return JSON.parse(localStorage.getItem('ck_sessao')); } catch (e) { return null; } }
   function salvarSessao(s) { state.sessao = s; try { s ? localStorage.setItem('ck_sessao', JSON.stringify(s)) : localStorage.removeItem('ck_sessao'); } catch (e) {} }
 
   /* ---------- API ---------- */
-  const VERSAO_API_MIN = 58; // versão do Code.gs que este site espera
+  const VERSAO_API_MIN = 60; // versão do Code.gs que este site espera
   let avisouVersao = false;
   function avisoVersao() {
     if (avisouVersao || !ehQualidade()) return; // só a Qualidade, que publica o script, recebe o aviso
@@ -1887,7 +1899,7 @@ window.CHECKLISTS = {
 
   function topo(ativo) {
     const q = ehQualidade();
-    const links = q ? [['painel', 'Painel'], ['avaliacoes', 'Avaliações'], ['cronograma', 'Cronograma'], ['inicio', 'Preencher'], ['formulario', 'Formulário'], ['filiais', 'Filiais'], ['usuarios', 'Usuários'], ['teste', 'Teste']]
+    const links = q ? [['painel', 'Painel'], ['avaliacoes', 'Avaliações'], ['cronograma', 'Cronograma'], ['inicio', 'Em curso'], ['formulario', 'Formulário'], ['filiais', 'Filiais'], ['usuarios', 'Usuários'], ['teste', 'Teste']]
       : ehGestor() ? [['resultados', 'Resultados']] : [['inicio', 'Minhas auditorias']];
     return `<header class="topo">
       <div class="marca">${MARCA}<div class="marca-texto"><strong>Checklist de limpeza</strong><small>REG-UTL-176</small></div></div>
@@ -2066,8 +2078,8 @@ window.CHECKLISTS = {
   VIEWS.inicio = function () {
     const q = ehQualidade();
     app.innerHTML = topo('inicio') + `<main class="pagina">
-      <h1>${q ? 'Preencher checklist' : 'Minhas auditorias'}</h1>
-      <p class="suave">${q ? 'Auditorias planejadas no cronograma. Escolha uma para preencher os checklists.' : 'Auditorias em que você foi escalado pela Qualidade.'}</p>
+      <h1>${q ? 'Auditorias em curso' : 'Minhas auditorias'}</h1>
+      <p class="suave">${q ? 'Acompanhe o preenchimento dos avaliadores em cada filial. A Qualidade preenche só a auditoria de teste.' : 'Auditorias em que você foi escalado pela Qualidade.'}</p>
       <div id="lista">${esqueleto()}</div></main>`;
     carregarVista('minhasAuditorias', {}, (d) => {
       const lista = d.auditorias; state.auditorias = new Map(lista.map((a) => [a.id, a]));
@@ -2088,11 +2100,11 @@ window.CHECKLISTS = {
           ${prazoHTML(a)}
           <span class="aud-rodape">${selo}<span>${a.sem_checklists ? 'Registrada nas planilhas' : feitos + ' de ' + a.aplicaveis.length + ' checklists enviados'}</span></span>
           ${q && !a.teste && a.status === 'PLANEJADO' && !a.enviados.length && (!a.confirmado || (a.liberacao && a.hoje < a.liberacao)) ? `<small class="aviso-programada">${ic('eye-off')}${!a.confirmado ? 'O avaliador ainda não vê: confirme a escala no Cronograma.' : 'O avaliador vê a partir de ' + fmtData(a.liberacao) + '.'}</small>` : ''}
-          ${q ? `<small>Avaliador: ${esc(a.auditores.join(', '))}</small>` : a.minha === false ? `<small class="colega">Rodada da filial realizada por ${esc(a.auditores.join(', '))}</small>` : ''}
+          ${q ? `<small>Avaliador: ${esc(a.auditores.join(', '))}</small><span class="modo-aud ${podePreencher(a) ? 'preenche' : ''}">${ic(podePreencher(a) ? 'pen-line' : 'eye')}${podePreencher(a) ? 'Você preenche' : 'Acompanhar'}</span>` : a.minha === false ? `<small class="colega">Rodada da filial realizada por ${esc(a.auditores.join(', '))}</small>` : ''}
         </button>`;
       };
       const afazer = lista.filter((a) => !a.finalizada), feitas = lista.filter((a) => a.finalizada);
-      el.innerHTML = `<h2 class="titulo-sec">Para fazer</h2>
+      el.innerHTML = `<h2 class="titulo-sec">${q ? 'Em andamento' : 'Para fazer'}</h2>
         ${afazer.length ? `<div class="auditorias">${afazer.map(card).join('')}</div>`
           : !q && (d.programadas || []).length ? `<div class="auditorias">${d.programadas.map((p) => `<div class="aud-card programada"><span class="aud-ciclo">${ciclo(p)}</span><strong>${esc(p.filial_nome)}</strong>
               <span class="aud-locais">${ic('map-pin')}${[p.filial_nome].concat(p.pontos || []).map(esc).join(' · ')}</span>
@@ -2119,10 +2131,13 @@ window.CHECKLISTS = {
         ${statusPrazo(a)}
         ${statusResultado(a)}
         ${a.sem_checklists ? '' : '<h2 class="titulo-sec">Checklists desta auditoria</h2>'}
+        ${!a.sem_checklists && !podePreencher(a) ? `<p class="aviso-acomp">${ic('eye')}Você está acompanhando: quem preenche é ${esc(a.auditores.join(', ') || 'o avaliador escalado')}. Os checklists enviados abrem para ver as respostas e, se precisar, corrigir.</p>` : ''}
         <div class="lista-ck">${a.sem_checklists ? '' : a.aplicaveis.map((k) => {
           const c = CHECKLISTS[k]; const env = a.enviados.includes(k); const rl = !env && lerRascunho(a.id, k), rs = !env && a.rascunhos && a.rascunhos[k];
           const r = rs && (!rl || rs.em > (rl.servidorEm || '')) ? { salvoEm: rs.em, outro: rs.aparelho !== meuAparelho() ? nomeAparelho(rs.aparelho) : '', progresso: rs.progresso } : rl;
-          const fechado = !env && (a.finalizada || prazoEncerrado(a, k));
+          const q = ehQualidade(), fechado = !env && (a.finalizada || (!q && prazoEncerrado(a, k)));
+          const foraPrazo = q && !env && prazoEncerrado(a, k);
+          const ra = (a.rascunhos_avaliador || {})[k];
           const prorrogado = !env && a.prazos && a.prazos[k] && a.prazo_original && a.prazos[k] > a.prazo_original;
           const cols = locaisDoModelo(c, a), icone = ic(c.tipo === 'veiculo' ? 'bus' : 'building');
           const idEnvio = env && a.envios ? a.envios[k] : '';
@@ -2132,10 +2147,15 @@ window.CHECKLISTS = {
           if (env) return `<${idEnvio ? 'button' : 'div'} class="ck-linha enviado" ${idEnvio ? `data-ver-envio="${esc(idEnvio)}" aria-label="${esc(c.titulo)}: enviado, ver respostas"` : ''}>
             <span class="ck-ic">${icone}</span><span class="ck-txt"><strong>${esc(c.titulo)}</strong><small>${idEnvio ? 'Enviado · ver respostas' : 'Enviado'}</small></span>
             <span class="selo-conf">Conferido</span></${idEnvio ? 'button' : 'div'}>`;
+          // Qualidade numa auditoria de filial: só acompanha o que o avaliador está fazendo
+          if (!podePreencher(a)) return `<div class="ck-linha acompanhar"><span class="ck-ic">${ra ? ic('pen-line') : icone}</span><span class="ck-txt"><strong>${esc(c.titulo)}</strong>
+            <small>${ra ? `${esc(ra.por)} está preenchendo${ra.progresso ? ' · ' + esc(ra.progresso) : ''} · ${fmtLocal(ra.em)}` : 'O avaliador ainda não começou'}${foraPrazo ? ' · prazo encerrado' : ''}</small></span>
+            <span class="selo-acomp ${ra ? 'andando' : ''}">${ra ? 'Em preenchimento' : 'Aguardando'}</span></div>`;
           return `<button class="ck-linha ${r ? 'rascunho' : ''}" data-abrir="${k}"><span class="ck-ic">${r ? ic('pen-line') : icone}</span>
             <span class="ck-txt"><strong>${esc(c.titulo)}</strong>
               <small>${r ? `Rascunho${r.progresso ? ' · ' + esc(r.progresso) : ''} · ${fmtLocal(r.salvoEm)}${r.outro ? ` · salvo no ${r.outro}` : ''}` : esc(cols.join(' · '))}</small>
-              ${prorrogado ? `<em class="prorrogado">${ic('clock')}Prazo prorrogado até ${fmtData(a.prazos[k])}</em>` : ''}</span>
+              ${prorrogado ? `<em class="prorrogado">${ic('clock')}Prazo prorrogado até ${fmtData(a.prazos[k])}</em>` : ''}
+              ${foraPrazo ? `<em class="prorrogado">${ic('clock')}Prazo encerrado · como é teste, a Qualidade pode preencher</em>` : ''}</span>
             <span class="ck-acao">${r ? 'Continuar' : 'Preencher'}</span></button>`; }).join('')}</div>`;
       marcarFila(a.id);
     });
@@ -2176,7 +2196,8 @@ window.CHECKLISTS = {
   }
 
   async function abrirForm(cid, k) {
-    if (prazoEncerrado(state.auditorias.get(cid), k)) { toast('O prazo deste checklist terminou. Fale com a Qualidade para prorrogar.', 'erro'); return; }
+    if (!podePreencher(state.auditorias.get(cid))) { toast('A Qualidade preenche só a auditoria de teste. Esta é do avaliador escalado.', 'aviso'); return; }
+    if (!ehQualidade() && prazoEncerrado(state.auditorias.get(cid), k)) { toast('O prazo deste checklist terminou. Fale com a Qualidade para prorrogar.', 'erro'); return; }
     carregando('Abrindo o checklist…');
     const conferencia = navigator.onLine === false ? Promise.resolve(null)
       : Promise.race([api('minhasAuditorias').catch(() => null), new Promise((ok) => setTimeout(() => ok(null), 8000))]);
