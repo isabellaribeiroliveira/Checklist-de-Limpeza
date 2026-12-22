@@ -1440,16 +1440,63 @@ li.bom-linha:first-child { border-top: 0; }
 .modo-aud .ic { width: 14px; height: 14px; }
 .futuras summary { display: flex; align-items: center; gap: .5rem; font-weight: 700; cursor: pointer; }
 .futuras summary .ic { width: 18px; height: 18px; color: var(--petroleo-txt); }
+
+/* ============ Movimento v73: trocas de tela, janelas, detalhes e avisos ============ */
+:root { --mola: cubic-bezier(.2, .9, .25, 1.08); --suave-saida: cubic-bezier(.4, 0, .2, 1); }
+/* troca de tela: o menu fica parado; o conteúdo novo entra deslizando */
+html[data-trans] #app > main, html[data-trans] #app > .pagina { animation: tela-entra .38s cubic-bezier(.2, .8, .2, 1) both; }
+html[data-trans='avanca'] #app > main { animation-name: tela-entra-dir; }
+html[data-trans='volta'] #app > main { animation-name: tela-entra-esq; }
+@keyframes tela-entra { from { opacity: 0; transform: translateY(14px); } }
+@keyframes tela-entra-dir { from { opacity: 0; transform: translateX(40px); } }
+@keyframes tela-entra-esq { from { opacity: 0; transform: translateX(-40px); } }
+/* cartões das listas entram em cascata */
+.auditorias > *, .bons-unico .bons-grupo, .criticos > *, .lista-ck > * { animation: entrar .4s cubic-bezier(.2, .8, .2, 1) both; }
+.auditorias > :nth-child(2), .lista-ck > :nth-child(2), .criticos > :nth-child(2) { animation-delay: .04s; }
+.auditorias > :nth-child(3), .lista-ck > :nth-child(3), .criticos > :nth-child(3) { animation-delay: .08s; }
+.auditorias > :nth-child(4), .lista-ck > :nth-child(4), .criticos > :nth-child(4) { animation-delay: .12s; }
+.auditorias > :nth-child(5), .lista-ck > :nth-child(5), .criticos > :nth-child(5) { animation-delay: .16s; }
+.auditorias > :nth-child(n+6), .lista-ck > :nth-child(n+6), .criticos > :nth-child(n+6) { animation-delay: .2s; }
+/* janelas: abrem com uma leve mola e fecham encolhendo */
+.modal-fundo { animation: surgirFundo .22s ease-out both; }
+.modal { animation: modal-abre .36s var(--mola) both; transform-origin: 50% 60%; }
+.modal-fundo.saindo { animation: modal-fundo-sai .19s var(--suave-saida) both; }
+.modal-fundo.saindo .modal { animation: modal-fecha .19s var(--suave-saida) both; }
+@keyframes modal-abre { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+@keyframes modal-fecha { to { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes modal-fundo-sai { to { opacity: 0; } }
+@media (max-width: 600px) { /* no celular a janela sobe de baixo */
+  .modal { animation-name: modal-sobe; }
+  .modal-fundo.saindo .modal { animation-name: modal-desce; }
+  @keyframes modal-sobe { from { opacity: .4; transform: translateY(60px); } }
+  @keyframes modal-desce { to { opacity: 0; transform: translateY(50px); } }
+}
+/* blocos que abrem e fecham (detalhes): altura animada e seta girando */
+:root { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow-y: clip; transition: block-size .32s cubic-bezier(.2, .8, .2, 1), content-visibility .32s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+details[open] > :not(summary) { animation: entrar .3s cubic-bezier(.2, .8, .2, 1) both; }
+summary { transition: color .15s; }
+summary:hover { color: var(--petroleo-txt); }
+/* aviso flutuante: sobe com mola e some deslizando */
+#toast { transition: opacity .25s var(--suave-saida), transform .35s var(--mola) !important; }
+#toast:not(.mostrar) { transform: translate(-50%, 24px) scale(.96) !important; }
+/* menu, abas e botões respondem ao toque */
+.nav-link, .tab, .ck-linha, .bom-linha, .aud-card, .nota { transition: background-color .18s, color .18s, box-shadow .2s, transform .18s var(--mola); }
+.ck-linha:not(.fechado):not(.acompanhar):active, .bom-linha.abre:active, .aud-card:active { transform: scale(.985); }
+.nota.sel { animation: nota-marca .3s var(--mola); }
+@keyframes nota-marca { 0% { transform: scale(.9); } 100% { transform: translateY(-1px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
 </style>
 </head>
 <body>
   <!-- ==========================================================================
-       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 72)
+       CHECKLIST DE LIMPEZA · REG-UTL-176 · Univale · site (versão 73)
        Só para o GitHub Pages: cole abaixo, entre as aspas, o link da implantação do Apps Script (termina em /exec).
        Pelo link do Apps Script não é preciso preencher nada.
        ========================================================================== -->
   <script>
-    window.CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwZQ9O6ZFV4blN1_zZNJ1UyAU9IeMeoL6bZrLm5ruT-wjPH8eaZFb09sC8bgEF5BZY/exec' };
+    window.CONFIG = { API_URL: '' };
   </script>
 
   <div id="app"></div>
@@ -1465,12 +1512,12 @@ li.bom-linha:first-child { border-top: 0; }
       var onde = /github\.io/.test(location.host) ? 'site do GitHub (' + location.host + ')' : /google/.test(location.host) ? 'link do Apps Script' : location.host || 'arquivo no computador';
       var linhas = [], trecho = '';
       try { linhas = document.documentElement.outerHTML.split('\n'); if (e.lineno) trecho = linhas.slice(Math.max(0, e.lineno - 4), e.lineno).map(function (l) { return l.trim().slice(0, 150); }).filter(Boolean).join('\n'); } catch (x) {}
-      var esperado = 5042, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
+      var esperado = 5096, total = linhas.length, dif = esperado && total && Math.abs(total - esperado) > 15;
       app.innerHTML = '<div style="max-width:620px;margin:10vh auto;padding:28px;border-radius:18px;background:#F3F8F6;color:#13272A;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(2,61,58,.12)">' +
         '<h2 style="margin:0 0 8px;color:#023D3A">O site não conseguiu abrir</h2>' +
         '<p style="margin:0 0 10px">Mensagem técnica: <b>' + esc(e.message || 'erro') + '</b>' + (e.lineno ? ' (linha ' + e.lineno + ')' : '') + '</p>' +
         (trecho ? '<p style="margin:0 0 10px;font-size:13px">Trecho onde o navegador parou:<br><code style="display:block;background:#E3EEEB;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all">' + esc(trecho) + '</code></p>' : '') +
-        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>72</b></p>' +
+        '<p style="margin:0 0 10px;font-size:14px">Aberto pelo: <b>' + esc(onde) + '</b> · versão do arquivo: <b>73</b></p>' +
         (dif ? '<p style="margin:0 0 10px;padding:10px;border-radius:10px;background:#FFF4DE;color:#5C3E00;font-size:14px"><b>O arquivo no ar está diferente do original:</b> ele tem ' + total + ' linhas e o certo tem cerca de ' + esperado + '. Provavelmente foi colado pela metade ou por cima do antigo. Abra o arquivo, selecione tudo (Ctrl+A), apague, cole o index.html inteiro e salve.</p>' : '') +
         '<p style="margin:0;color:#5A7470;font-size:14px">Se você acabou de editar a linha da API_URL no início do arquivo, confira se o link está entre aspas simples retas: API_URL: \'https://...\'</p></div>';
     });
@@ -1619,7 +1666,7 @@ window.CHECKLISTS = {
   const ic = (nome, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
   const MARCA = `<span class="marca-ic">${ic('clipboard-check')}</span>`;
   const ICONE_ROTA = { teste: 'flask-conical', painel: 'layout-dashboard', avaliacoes: 'clipboard-list', cronograma: 'calendar-days', inicio: 'pen-line', formulario: 'list-checks', filiais: 'building-2', usuarios: 'users', resultados: 'chart-column' };
-  const VERSAO_SITE = '72';
+  const VERSAO_SITE = '73';
   // site atualizado: descarta dados guardados pela versão anterior
   try {
     if (localStorage.getItem('ck_versao_site') !== VERSAO_SITE) {
@@ -1855,7 +1902,8 @@ window.CHECKLISTS = {
   }
   function fecharModal() {
     state.chartsModal.forEach((c) => c.destroy()); state.chartsModal = [];
-    const m = $('#modal'); if (m) m.remove(); document.body.classList.remove('sem-rolagem');
+    const m = $('#modal'); document.body.classList.remove('sem-rolagem');
+    if (m) { m.id = ''; m.classList.add('saindo'); m.style.pointerEvents = 'none'; setTimeout(() => m.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 190); }
   }
   function confirmar(titulo, texto, ok = 'Confirmar', cancelar = 'Cancelar') {
     return new Promise((resolve) => {
@@ -1880,10 +1928,16 @@ window.CHECKLISTS = {
     // mesma tela sendo atualizada (salvar, filtrar, validar…): mantém a posição; tela nova: vai para o topo
     const mesma = state.rota === nome && JSON.stringify(state.rotaArg === undefined ? null : state.rotaArg) === JSON.stringify(arg === undefined ? null : arg);
     const y = window.scrollY;
+    const de = state.rota;
     state.rota = nome; state.rotaArg = arg; state.nav = (state.nav || 0) + 1;
-    VIEWS[nome](arg);
-    medirTopo();
-    if (!mesma || !y) { window.scrollTo(0, 0); return; }
+    const montar = () => { VIEWS[nome](arg); medirTopo(); if (!mesma || !y) window.scrollTo(0, 0); };
+    // tela nova: entra deslizando (da direita ao entrar numa auditoria/checklist, da esquerda ao voltar)
+    const html = document.documentElement; clearTimeout(state.transT);
+    if (!mesma && de) { const nivel = (r) => ({ form: 2, auditoria: 1 })[r] || 0;
+      html.dataset.trans = nivel(nome) > nivel(de) ? 'avanca' : nivel(nome) < nivel(de) ? 'volta' : 'troca';
+      state.transT = setTimeout(() => { delete html.dataset.trans; }, 600); }
+    montar();
+    if (!mesma || !y) return;
     manterRolagem(y, state.nav);
   }
   // o conteúdo pode chegar um pouco depois (servidor): tenta voltar à mesma altura até a página crescer o suficiente
